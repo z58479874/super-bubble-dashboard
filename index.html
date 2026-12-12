@@ -124,6 +124,8 @@ function renderFamilies(period){
     ['member','老会员家庭',n(period.members)+' 户','',rateLine('老会员家庭占比',ratio(period.members,period.families))],
     ['conversion','非会员办卡率',p(period.card_rate),'办卡 '+n(period.new)+' 户 ÷ 非会员 '+n(period.non)+' 户'],
     ['revenue','门店业绩',m(period.rev),'全店日报总业绩',rateLine('线上入账占比',period.online_share)],
+    ['card-revenue','办卡金额',m(period.cards),'同期办卡金额 ÷ 门店总业绩',
+      rateLine('办卡金额占总营收',ratio(period.cards,period.rev))],
     ['card-aov','办卡会员客单价',period.card_aov==null?'—':n(period.card_aov,1)+' 元','办卡金额 ÷ 办卡家庭数'],
     ['small-card','299 元小卡占比',p(ratio(period.card_299,period.card_count)),
       '299 元卡 '+n(period.card_299)+' 张 ÷ 三档卡合计 '+n(period.card_count)+' 张'],
