@@ -84,6 +84,10 @@ section[aria-labelledby="storeTitle"] {border-top:3px solid var(--store)}
 .family-cards .metric-rate b {color:var(--store-strong);background:var(--store-tint)}
 .metric-rate b.rate-muted,.family-cards .metric-rate b.rate-muted {background:#eef2f7;color:var(--muted)}
 .metric-value {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;min-width:0}
+.funnel .buyer-lines {display:grid;gap:1px;margin-top:3px}
+.buyer-line {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;min-width:0}
+.funnel .buyer-line .buyer-label {font-size:12px;font-weight:600;color:var(--muted)}
+.funnel .buyer-line strong {font-size:clamp(19px,1.85vw,26px);margin:1px 0}
 .funnel .card .metric-change {display:inline-block;font-size:11.5px;line-height:1.6;font-weight:700;padding:2px 6px;border-radius:5px;white-space:nowrap;margin:2px 0}
 .funnel .card .metric-change.change-good,.change-cell.change-good {color:var(--change-good);background:var(--change-good-tint)}
 .funnel .card .metric-change.change-bad,.change-cell.change-bad {color:var(--change-bad);background:var(--change-bad-tint)}
@@ -266,11 +270,13 @@ function changeInfo(value,before,label,rate=false,inverse=false,unit=''){
   const text=(flat?'→ ':diff>0?'↑ ':'↓ ')+n(flat?0:Math.abs(diff),1)+(rate?' 个百分点':'%');
   return {text,tone:flat?'flat':((inverse?diff<0:diff>0)?'good':'bad'),tip};
 }
-function changeBadge(value,before,label,rate=false,inverse=false,unit=''){
+function changeBadge(value,before,label,rate=false,inverse=false,unit='',neutral=false){
   const a=changeInfo(value,before,label,rate,inverse,unit);
+  if(a&&neutral)a.tone='flat';
   return a?'<span class="metric-change change-'+a.tone+'" title="'+esc(a.tip)+'">'+esc(a.text)+'</span>':'';
 }
 function renderFunnel(s, scope){
+  const priorPeriod=s.selected?.previous;
   const previous=s.selected?.previous?withChannel(s.selected.previous,s.channel):null;
   const label=s.selected?.comparison_label;
   const ratesBefore=s.selected?.previous?funnelRates(s.selected.previous,s.channel):{};
@@ -280,8 +286,9 @@ function renderFunnel(s, scope){
   const short=shortScope?s.period.short:null;
   const rates=funnelRates(s.period,s.channel);
   const people=[];
-  if(live)people.push('<span><small>直播</small>'+n(live.buyers)+'</span>');
-  if(short)people.push('<span><small>短视频</small>'+n(short.buyers)+'</span>');
+  const buyerLine=(name,key,now,before)=>'<div class="buyer-line" data-buyer="'+key+'"><span class="buyer-label">'+name+'</span><strong>'+n(now)+' 人</strong>'+changeBadge(now,before,label,false,false,'人')+'</div>';
+  if(live)people.push(buyerLine('直播','live',live.buyers,priorPeriod?.live?.buyers));
+  if(short)people.push(buyerLine('短视频','short',short.buyers,priorPeriod?.short?.buyers));
   const person=v=>v==null?'—':n(v)+' 人';
   const cards=[
     ['gmv','成交 GMV',m(scope.gmv),'付费 '+n(scope.orders)+' 单 · 净成交 '+n(scope.net_orders)+' 单',
@@ -300,10 +307,13 @@ function renderFunnel(s, scope){
   ];
   const comparison={gmv:changeBadge(scope.gmv,previous?.gmv,label,false,false,'元'),
     'refund-rate':changeBadge(scope.return_rate,previous?.return_rate,label,true,true),
-    redemptions:changeBadge(scope.red,previous?.red,label,false,false,'单')};
+    redemptions:changeBadge(scope.red,previous?.red,label,false,false,'单'),
+    exposure:changeBadge(live?.exp,liveScope?priorPeriod?.live?.exp:null,label,false,false,'人'),
+    'product-exposure':changeBadge(short?.exp,shortScope?priorPeriod?.short?.exp:null,label,false,false,'人'),
+    'product-click':changeBadge(short?.clicks,shortScope?priorPeriod?.short?.clicks:null,label,false,false,'人')};
   $('funnel').innerHTML=cards.map(([key,label,value,hint,rates=''],index)=>
-    '<article class="card'+(index<3?' summary-card':'')+'" data-metric="'+key+'"><span>'+label+'</span><div class="metric-value"><strong'+
-    (key==='buyers'?' class="buyer-lines"':'')+'>'+value+'</strong>'+(comparison[key]||'')+'</div>'+rates+'<small class="note">'+hint+'</small></article>'
+    '<article class="card'+(index<3?' summary-card':'')+'" data-metric="'+key+'"><span>'+label+'</span>'+
+    (key==='buyers'?'<div class="buyer-lines">'+value+'</div>':'<div class="metric-value"><strong>'+value+'</strong>'+(comparison[key]||'')+'</div>')+rates+'<small class="note">'+hint+'</small></article>'
   ).join('');
 }
 function renderFamilies(period,previous){
@@ -321,10 +331,11 @@ function renderFamilies(period,previous){
     ['small-card','299 元小卡占比',p(ratio(period.card_299,period.card_count)),
       '299 元卡 '+n(period.card_299)+' 张 ÷ 三档卡合计 '+n(period.card_count)+' 张'],
   ];
-  const comparisons={revenue:['rev',false,'元'], 'card-revenue':['cards',false,'元'],conversion:['card_rate',true],total:['families',false,'户'],'card-aov':['card_aov',false,'元']};
+  const comparisons={revenue:['rev',false,'元'], 'card-revenue':['cards',false,'元'],conversion:['card_rate',true],total:['families',false,'户'],nonmember:['non',false,'户'],member:['members',false,'户'],'card-aov':['card_aov',false,'元']};
   $('families').innerHTML=fields.map(([key,label,value,hint,rate=''])=>'<article class="card" data-family="'+key+
     '"><span>'+label+'</span><div class="metric-value"><strong>'+value+'</strong>'+
-    (comparisons[key]?changeBadge(period[comparisons[key][0]],previous?.[comparisons[key][0]],period.comparison_label,comparisons[key][1],false,comparisons[key][2]):'')+'</div>'+rate+
+    (key==='small-card'?changeBadge(ratio(period.card_299,period.card_count),previous?ratio(previous.card_299,previous.card_count):null,period.comparison_label,true,false,'',true):
+      comparisons[key]?changeBadge(period[comparisons[key][0]],previous?.[comparisons[key][0]],period.comparison_label,comparisons[key][1],false,comparisons[key][2]):'')+'</div>'+rate+
     (hint?'<small class="note">'+hint+'</small>':'')+'</article>').join('');
 }
 function renderChannelRates(period,selected){
