@@ -187,6 +187,15 @@ summary {color:var(--navy);font-weight:600;font-size:13px}
 #storeExtraTable td:nth-child(2),#storeExtraTable td:nth-child(8){font-weight:700}
 #storeExtraTable td:first-child{position:sticky;left:0;z-index:1}
 
+#live.live-pair tbody tr:first-child td{background:var(--online-tint);color:var(--online-strong);font-weight:600}
+#live.live-pair tbody tr:first-child td:first-child{box-shadow:inset 3px 0 var(--online)}
+#live.live-pair td:first-child,#live.live-pair th:first-child{position:sticky;left:0;z-index:1}
+#live.live-pair th:first-child{z-index:3}
+
+#weeks.rolling tbody tr:first-child td{background:var(--online-tint);font-weight:600;color:var(--online-strong)}
+#weeks.rolling tbody tr:first-child td:nth-child(n+9){background:var(--store-tint);color:var(--store-strong)}
+#weeks.rolling tbody tr:first-child td:first-child{box-shadow:inset 3px 0 var(--online)}
+
 </style></head><body><header><div><h1>超级泡泡 · 全链经营看板</h1><p>2026 年 9 月 1 日起｜抖音与门店日报截至 12 月 20 日｜经营周为周一至周日</p></div></header><main>
 <div class="controls"><label>统计单位<select id="grain"><option value="week">按周</option><option value="month">按月</option></select></label><label>统计期间<select id="period"></select></label><label>成交渠道<select id="channel"><option>全部</option></select></label><span id="selection" class="summary" aria-live="polite"></span><a href="#forecast" class="forecast-link">业绩目标倒推 ↓</a></div>
 <p class="note comparison-scope" id="comparisonScope" aria-live="polite"></p>
@@ -197,7 +206,7 @@ summary {color:var(--navy);font-weight:600;font-size:13px}
 <section class="panel"><h2>渠道转化率</h2><p class="note">看播率＝看播 ÷ 直播曝光。商品点击率＝点击 ÷ 商品曝光。商品成交率＝成交 ÷ 商品点击。数据缺失或分母为零显示「—」。</p><div id="channelRates" class="table"></div></section>
 <div class="grid"><section class="panel"><h2>渠道成交结构</h2><p class="note">渠道互斥，金额与订单占比以选定期间全部渠道为分母。核销率追踪同一成交批次。</p><div id="channels" class="table"></div></section><section class="panel"><h2>直播场次漏斗</h2><p class="note" id="liveNote">按开播日汇总直播场次。场次表缺商品曝光和点击字段。</p><div id="live" class="table"></div></section></div>
 <div class="grid"><section class="panel"><h2>D14 核销率矩阵</h2><p class="note">只比较有完整 14 天观察期的成交订单。格内小字为分母样本数。</p><div id="matrix" class="table"></div></section><section class="panel"><h2>周成交与周末兑现</h2><p class="note">订单按支付星期，核销按使用日与订单号去重。纯周六日保留真实星期，不等同于调休后的营业日。</p><div id="dow"></div><div id="lags" class="table"></div></section></div>
-<section class="panel"><h2 id="periodDetailTitle">逐经营周明细</h2><p class="note">全店总业绩与办卡率保留全店口径。非会办卡率＝办卡家庭÷接待非会家庭。9 月会员家庭登记不足。</p><div id="weeks" class="table"></div></section>
+<section class="panel"><h2 id="periodDetailTitle">逐经营周明细</h2><p class="note"><span id="detailScope"></span>到店家庭、办卡率和业绩按全店统计。退单率和同批核销率累计至数据截止日，近期订单观察时间较短。D14 仅统计已满 14 天的订单。</p><div id="weeks" class="table"></div></section>
 <section class="panel"><h2>四期线上到店全链</h2><p class="note">固定月度全店回看。券客家庭按核销单 × 0.93 估算，流水比包含跨月券。D14 用成熟批次计算。8 月业绩不进月度比较。</p><div id="chain" class="table"></div></section>
 
 <div class="grid"><section class="panel"><h2>净核销率 × 退单率</h2><p class="note">每百单成交对应的家庭。横轴退单率，纵轴净核销率。格子采用 0.93 户/核销单。</p><div id="lever" class="table"></div><p id="leverSummary" class="note"></p></section><section class="panel"><h2>核销单与非会家庭的回归</h2><p class="note">X 为同日核销订单数，Y 为非会家庭数。斜率与截距描述样本关系。规划系数 0.93 与客流参数 2.37 人/单各自使用。</p><div id="regression"></div><div class="table" id="regmonth"></div></section></div>
@@ -484,11 +493,15 @@ function render(){
   $('channels').innerHTML=table(['渠道','成交 GMV','金额占比','订单占比','退单率','同批核销率'],
     sr.channels.map(a=>[s.channel===a.ch?a.ch+'（选中）':a.ch,m(a.gmv),p(ratio(a.gmv,sr.gmv)),
       p(ratio(a.orders,sr.orders)),p(a.return_rate),hot(p(a.cohort))]));
-  $('liveNote').textContent='选定期间的全部直播场次按开播日汇总。场次表缺商品曝光和点击字段。';
-  $('live').innerHTML=table(['期','场次','时长（小时）','曝光','场均曝光','曝光/小时','观看','进房率','成交人数','成交券','观看→成交','曝光→成交券','客单（元/人）','券均（元）','每万曝 GMV（元）'],
-    rows.map(row=>{
+  const livePair=s.mode==='week'&&s.selected&&sr.previous?.live;
+  const liveRows=livePair?[sr,sr.previous]:rows;
+  $('live').classList.toggle('live-pair',!!livePair);
+  $('liveNote').textContent=(livePair?'首行为所选周，第二行为上周。':s.mode==='week'&&s.selected?'暂无完整上周可比数据。':'')+
+    '全部直播场次按开播日汇总，场次表缺商品曝光和点击字段。';
+  $('live').innerHTML=table([s.mode==='week'?'经营周':'月份','场次','时长（小时）','曝光','场均曝光','曝光/小时','观看','进房率','成交人数','成交券','观看→成交','曝光→成交券','客单（元/人）','券均（元）','每万曝 GMV（元）'],
+    liveRows.map(row=>{
       const a=row.live;
-      return [periodLabel(row,s.mode),n(a.scene),n(a.hours,1),n(a.exp),n(a.ex_scene),hot(n(a.ex_hour)),
+      return [s.mode==='week'?dateRange(row):periodLabel(row,s.mode),n(a.scene),n(a.hours,1),n(a.exp),n(a.ex_scene),hot(n(a.ex_hour)),
         n(a.watch),p(a.enter),n(a.buyers),n(a.q),p(a.buyer_rate),hot(ex(a.exp_q)),n(a.aov,1),n(a.unit,1),n(a.g10k)];
     }));
   const channels=s.channel==='全部'?D.channels:[s.channel];
@@ -513,9 +526,14 @@ function render(){
     ['当天','前一天','2–7 天','8 天及以上'].map(k=>[k,n(diag.lag[k]||0),p(ratio(diag.lag[k]||0,diag.weekend_red))]));
 
   const month=s.mode==='month';
-  $('periodDetailTitle').textContent=month?'月度明细':'经营周明细';
+  const rolling=!month&&s.selected;
+  const detailRows=rolling?s.history.filter(w=>w.end<=sr.end).slice(-3).reverse():rows;
+  $('weeks').classList.toggle('rolling',!!rolling);
+  $('periodDetailTitle').textContent=month?'月度明细':rolling&&detailRows.length===3?'经营周明细 · 近 3 周':'经营周明细';
+  $('detailScope').textContent=(rolling?'首行为所选周。':'')+'成交、退单和核销按'+(s.channel==='全部'?'全部渠道':s.channel)+'统计。'+
+    (detailRows.some(x=>x.start<'2026-10-01')?'9 月会员家庭登记不足，首周从 9 月 1 日起算。':'');
   $('weeks').innerHTML=table([month?'月度实际区间':'经营周实际区间','成交单','成交 GMV','退单率','核销流水单','当期核销率（流水）','同批核销率','D14','总到店家庭','非会员家庭','老会员家庭','老会员家庭占比','办卡率（非会）','全店业绩'],
-    rows.map(row=>{
+    detailRows.map(row=>{
       const a=withChannel(row,s.channel);
       return [dateRange(row),n(a.orders),m(a.gmv),p(a.return_rate),n(a.red),p(a.gross_flow),hot(p(a.cohort)),
         p(a.d14_rate),n(row.families),n(row.non),n(row.members),p(ratio(row.members,row.families)),p(row.card_rate),m(row.rev)];
