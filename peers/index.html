@@ -1,0 +1,832 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="description" content="七店直播、短视频、核销与时间趋势对比"><meta property="og:title" content="超级泡泡 · 同行经营看板"><title>超级泡泡 · 同行经营看板</title><style>*{box-sizing:border-box}html{--ink:#20253d;--muted:#68728a;--violet:#5f40cd;--mint:#007c71;--red:#bc4b32;--soft:#efebff;--line:#e2e5ef;--bg:#f4f5fa;font:14px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}body,h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:650}h1{font-size:26px;letter-spacing:-.6px;line-height:1.4}h2{font-size:17px;line-height:1.5;letter-spacing:-.2px}h3{font-size:15px}p{line-height:1.85;color:#4e5870}p+p,h3+p,h2+p{margin-top:6px}p+h3{margin-top:20px}p b,.hint b{color:var(--ink)}button,input,select{font:inherit;color:inherit;box-sizing:border-box}button,select,summary{cursor:pointer}input,select{min-width:0;padding:6px 10px;border:1px solid #dcdfea;border-radius:8px;background:white;height:36px;font-size:13px}select{max-width:100%;padding-right:5px}button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;padding:7px 11px;color:#535d75;border-radius:8px;white-space:nowrap;font-weight:500;font-size:13px;transition:background .13s,color .13s}button:not(:disabled):hover{background:#ebe8f9;color:var(--violet)}button:focus-visible,input:focus,select:focus,summary:focus-visible,.plot:focus-visible{outline:2px solid #866ceb;outline-offset:2px}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--violet);color:white;box-shadow:0 2px 5px #5d3fc81f;padding:8px 15px}button.primary:hover:not(:disabled){background:#4e31b4;color:white}button.soft{background:#ebe8fa;color:#5233b9}button.date{color:var(--ink);font-weight:600;border:1px solid var(--line);background:white}button.link{padding:2px;color:#583ac2;gap:0;font-size:13px}button.ghost{padding:7px 6px}button .ic{flex:none}.wrap{width:min(1456px,94%);margin:auto}.row,.between,.top,.legend,footer,.ref{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.between,.top,footer{justify-content:space-between}.between>*{min-width:0}.muted,.hint,footer,.unit,.tiny{font-size:12px;color:var(--muted)}.hint{line-height:1.75}.hint button{padding:0}.row{gap:9px}header{background:#fff;border-bottom:1px solid var(--line)}.top{min-height:68px;gap:20px}.logo{color:#232540;font-size:19px;letter-spacing:.4px;font-weight:750;padding:0}nav{display:flex;align-self:stretch;gap:clamp(2px,1vw,24px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{color:#4a536d;position:relative;font-size:14px;padding:0 8px;border-radius:0}nav button.current{color:var(--violet);font-weight:700}nav button.current:after{position:absolute;content:"";height:3px;border-radius:2px;bottom:0;left:7px;right:7px;background:var(--violet)}.filter{padding:21px 0 17px;border-bottom:1px solid var(--line)}.filter .row{gap:11px}.ref{color:var(--muted);font-size:13px;gap:5px}.ref select{color:var(--ink)}.seg{display:inline-flex;gap:2px;background:#e8eaf2;padding:3px;border-radius:9px;overflow:auto;max-width:100%;scrollbar-width:none}.seg button{border-radius:6px;padding:5px 11px}.seg .on{background:white;box-shadow:0 1px 3px #27325a14;color:#5235b7;font-weight:650}.launch{margin:20px 0 3px}.launch .hint{margin-top:5px;font-size:13px}.pill{font-weight:600;padding:4px 9px;font-size:12px;border-radius:6px;color:#5839bd;background:#e9e3ff}.amber{background:#fcf2de;color:#946020}.kpis,.columns,.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.box,.kpi{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 5px #28315404;margin-top:16px;min-width:0;padding:20px 22px}.kpi{text-align:left;display:block;padding:17px 19px;white-space:normal}.kpi:not(:disabled):hover{background:#fcfbff;border-color:#c8baff;color:var(--ink)}.kpi .row:first-child{font-weight:600;color:#505976;gap:7px;font-size:14px}.kpi .row:first-child span{font-size:11px;color:#767f94;font-weight:400}.kpi svg{max-width:37%}.kpi .ic{color:var(--violet)}.kpi b{font-size:clamp(23px,2.26vw,35px);color:var(--ink);letter-spacing:-.8px;line-height:1.4}.kpi .between{margin:7px 0 4px;gap:2px;flex-wrap:nowrap}.kpi .tiny{color:#68728a;gap:4px}.kpi:first-child{background:#573bc0;color:white;border-color:#573bc0}.kpi:first-child :is(b,.ic,.row,.row:first-child span,.up,.down){color:white}.kpi:first-child .tiny{color:#e3dbff}.kpi:first-child svg[viewBox="0 0 92 36"] path{stroke:#cdbeff}.kpi:first-child:hover{background:#4930ae}.kpi:first-child :is(.down,.up){background:#ffffff20;padding:0 6px;border-radius:4px}.columns.big{grid-template-columns:minmax(0,1.86fr) minmax(347px,1fr)}.columns>.box,.kpis>.kpi{margin:0}.up{color:var(--mint);font-weight:600}.down{color:var(--red);font-weight:600}.head{margin-bottom:14px}.head .seg{background:#f0f1f8}.head .seg button{font-size:12px;padding:4px 10px}.legend{font-size:12px;color:#535c73;gap:17px;min-height:25px}.legend .unit{margin-left:auto}.legend span{display:inline-flex;align-items:center}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;flex:none}.plot{height:300px;width:100%;position:relative;touch-action:pan-y;cursor:crosshair}.big .plot{height:238px}.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--muted);background:#fafbfe;border-radius:9px}.footnote{margin-top:10px}.rank{display:grid;grid-template-columns:91px 1fr 56px;gap:10px;align-items:center;width:100%;height:41px;padding:0;color:var(--ink);text-align:left}.rank i{font-style:normal}.rankname i{font-size:11px;color:var(--muted);display:inline-block;width:21px}.rank b{text-align:right;font-size:14px}.track{background:#f0f1f6;display:flex;height:12px;border-radius:4px;overflow:hidden}.track i:first-child{background:#6951d5}.track i+i{background:#40b49f}.rank+.hint{margin-top:10px}.caution{font-size:12px;color:#945816;margin-top:9px}.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:10px}.facts>div{padding:0 20px;border-left:1px solid var(--line)}.facts>div:first-child{padding-left:0;border:0}.facts>div:last-child{padding-right:0}.facts p{font-size:13px}.facts button{margin-top:6px}.scroller{overflow:auto;max-width:100%;margin:12px 0}table{font-size:13px;white-space:nowrap;min-width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 12px;border-bottom:1px solid #eceef4}th{color:#5b647b;background:#f4f5f9;font-weight:600;font-size:12px}th .link{font-size:12px;color:#5b647b}th:first-child,td:first-child{position:sticky;left:0;z-index:1;text-align:left}th:first-child{border-radius:8px 0 0 0}td{background:#fff}tr.own td{background:#f2effd;color:#50349f;font-weight:600}tbody tr:hover td{background:#f3f6fc}td .link{color:inherit}.cell{font-size:12px;border-radius:5px;padding:4px 6px}.good{color:#096e61;background:#e7f6f2}.some{color:#975209;background:#fff4e1}.none{color:#828c9f;background:#f5f6f9}.warn,.evidence,.formula{background:#f4f2fe;padding:13px 16px;border-radius:9px;color:#463779;line-height:1.8;margin:14px 0 4px;font-size:13px}.warn{color:#815418;background:#fff6e4;display:flex;gap:8px}.warn .ic{flex:none;margin-top:3px}.formula{font-weight:650;font-size:14px}.warn+.hint,.box+.hint{margin-top:12px}.evidence p{color:#494065}.eyebrow{color:var(--violet);font-size:12px;font-weight:650;margin-bottom:6px}.pills{gap:7px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:15px}.pills button{background:#f6f7fb}.pills button.selected{background:var(--soft);font-weight:650;color:var(--violet)}.chips{gap:6px;margin:10px 0}.chips button:not(.link){font-size:12px;border:1px solid var(--line);padding:5px 8px;gap:0}.chips .chosen{background:#f4f2fd;border-color:#d5ccf9!important}.off{opacity:.66}.off i{background:#a7adbd!important}.sim{margin:16px 0}.sim label{font-size:13px;color:#586078}.sim input{margin-left:5px}.short{width:62px;text-align:right;padding:6px}.money{width:110px}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}details{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}summary{font-weight:600;color:var(--violet)}summary+p{margin-top:8px}#body>.seg{margin-top:14px}#tooltip,#toast{position:fixed;background:#23263c;color:white;border-radius:10px;box-shadow:0 10px 30px #191d3924;z-index:10;font-size:12px;padding:11px 15px;pointer-events:none}#tooltip{min-width:180px;max-width:95vw}#tooltip .between{margin-top:5px;gap:20px}#toast{bottom:28px;left:50%;transform:translateX(-50%);min-width:220px;max-width:92vw;text-align:center}dialog{padding:0;max-height:88vh;border:0;border-radius:16px;max-width:94vw;width:860px;color:var(--ink);box-shadow:0 24px 80px #19254430}dialog::backdrop{background:#19193566}.modalhead{position:sticky;top:0;z-index:3;background:white;padding:13px 22px;border-bottom:1px solid var(--line)}#mb{padding:20px 24px}#mb .scroller{max-height:56vh}#mb th{position:sticky;top:0;z-index:2}#mb th:first-child{z-index:3}.drop{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;background:#faf9ff;border:1px dashed #bcb0ed;color:#6347be;padding:25px;margin:15px auto;cursor:pointer;border-radius:13px}.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));max-height:42vh;overflow-y:auto;margin:14px 0}.daygrid label{display:flex;align-items:center;gap:5px}footer{margin:24px 0 10px;border-top:1px solid var(--line);padding:18px 0}#error{margin:10px 0}
+@media(max-width:1150px){.wrap{width:96%}.top{gap:8px}nav{gap:3px}.box{padding:16px}.kpis,.columns{gap:11px}.kpi{padding:14px}.filter{gap:10px}.filter .row{gap:6px}.kpi .tiny{font-size:11px}.filter .seg button{padding:5px 7px}.kpi .between svg{max-width:32%}}
+@media(max-width:980px){.top{padding:9px 0 0}nav{order:3;width:100%;height:42px;gap:12px}.columns.big{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:27px}.kpi .tiny{font-size:12px}.kpi .between svg{max-width:39%}.wrap{width:94%}.filter{padding:13px 0}.facts{display:block}.facts>div{padding:13px 0 0;margin:13px 0 0;border:0;border-top:1px solid var(--line)}.facts>div:first-child{padding:0}.top .logo svg{width:34px;height:34px}}
+@media(max-width:680px){.wrap{width:calc(100% - 24px)}.columns{grid-template-columns:minmax(0,1fr)}.filter .row{gap:6px;max-width:100%}.filter .ref,.filter button,.filter select{font-size:12px}.filter select{padding-left:5px}h1{font-size:21px}.launch{margin:14px 0 3px}.launch .hint{font-size:12px}h2{font-size:16px}.box{margin-top:12px;padding:14px;border-radius:12px}.kpi{padding:12px;border-radius:12px}.kpis,.columns{gap:8px;margin-top:12px}.kpi b{font-size:23px}.kpi .between svg{display:none}.kpi .row:first-child{font-size:12px;gap:4px}.kpi .row:first-child svg{width:15px}.kpi .between{margin:4px 0}.kpi .tiny{font-size:11px;line-height:1.6}.kpi .tiny span{display:block}.kpi:first-child :is(.down,.up){padding:0}.head,.row,.between{gap:7px}.head .seg button{padding:5px 8px}.legend{gap:8px;font-size:11px}.plot,.big .plot{height:222px}.rank{grid-template-columns:80px 1fr 49px}.rank b{font-size:13px}#mb{padding:14px}.seg button{font-size:12px;padding:6px 8px}table{font-size:12px}th,td{padding:10px}footer{display:grid}.row.pills{gap:3px}.pills button{font-size:12px;padding:6px}.short{width:55px}.sim{gap:10px}.date{padding:6px 8px}.ref{gap:3px}nav{gap:5px}nav button{font-size:13px}.top #tools button{font-size:12px}.logo{font-size:17px}.chips{gap:5px}.chips button:not(.link){font-size:11px;padding:5px}.kpi .row:first-child span{display:none}.kpi:first-child .tiny span{background:transparent}}
+@media print{header,#filters,#tools,.soft,.primary,footer button{display:none}body,html{background:#fff}.wrap{width:100%}.box{break-inside:avoid}.scroller{overflow:visible}td,th{padding:5px}table{font-size:10px}*{print-color-adjust:exact}}
+
+.heat{display:grid;gap:2px;width:100%;font-size:11px;line-height:1.45;text-align:center;align-items:stretch}.heat span,.heat b{padding:7px 1px;border-radius:4px;display:grid;align-content:center}.heat .activeDay{background:#eae4ff;font-weight:600;color:#5032a2}.heat button,.heat b{position:sticky;left:0;background:white!important;justify-content:flex-start;padding-left:5px;box-shadow:2px 0 3px #34344d0f}.eventnav{margin-top:15px}.eventnav button{padding:9px 12px}.eventnav .soft{background:#fff;border:1px solid var(--line);color:#484668}.facts h3{line-height:1.55}.fact p{margin-bottom:5px}.plot#eventChart{height:223px}#scanHere{scroll-margin-top:20px}
+@media(max-width:1200px){nav{gap:1px}nav button{padding:0 6px}}
+@media(max-width:1060px){.top{padding:9px 0 0}nav{order:3;width:100%;height:42px;gap:12px}}
+@media(max-width:620px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:auto;padding-bottom:4px}nav button{height:32px;font-size:12px;padding:0 3px}nav .current{background:#f1edff;border-radius:6px}nav button.current:after{height:0}.eventnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.eventnav button{font-size:12px;padding:8px 4px}.head .seg{flex-wrap:wrap}.legend{gap:10px}.top{gap:6px}}
+
+.ledgerbar{margin:14px 0 0;display:flex;gap:12px 22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-size:13px;flex-wrap:wrap}.ledgerbar span:first-child{color:#5f40cd;font-weight:650}.ledgerbar b{margin-left:4px}.ledgercards .kpi b{font-size:clamp(21px,2vw,31px)}.ledgercards .kpi .row{flex-wrap:wrap}.ledgercards .kpi .row:first-child{font-size:13px}.ledgercards .kpi:first-child .tiny{color:#eee7ff}.ledgercards .kpi .tiny{font-size:12px}#body .ledgerbar+.seg{margin:16px 0 0}.ledgerbar+.seg button.on{color:#fff;background:var(--violet)}.ledgerbar+.seg button{padding:7px 14px}.ledgercards .kpi .row:first-child span{display:inline-block}.ledgercards .kpi{padding:14px 18px}.ledgercards .kpi .between{margin:4px 0}.ledgerbar+.seg{flex-wrap:wrap}.scroller tr th,.scroller tr td{padding-top:10px;padding-bottom:10px}
+@media(max-width:740px){.ledgerbar{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12px;padding:10px}.ledgerbar span:first-child{grid-column:span 2}.ledgerbar b{display:block;margin:0}.ledgercards .kpi{padding:12px}.ledgercards .kpi .tiny{font-size:11px}.ledgercards .kpi .row:first-child{font-size:12px;gap:3px}.ledgercards .kpi .row:first-child span{display:block;width:100%}.ledgerbar+.seg button,#body>.seg button{padding:6px;font-size:12px}#body>.seg{flex-wrap:wrap}}dialog:not([open]){display:none!important}dialog.compat[open]{display:block;position:fixed;inset:0;top:5vh;left:0;right:0;bottom:auto;margin:0 auto;max-width:95vw;z-index:999;overflow:auto;box-shadow:0 0 0 100vmax #12162b80}html{-webkit-text-size-adjust:100%}.scroller{-webkit-overflow-scrolling:touch}</style></head><body>
+<header><div class="wrap top"><button data-act="page" data-v="0" class="logo"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="17.7" cy="25" r="16.4" fill="#6241db"/><circle cx="33.5" cy="10" r="8.2" fill="#a893fa" stroke="white" stroke-width="2"/><circle cx="37" cy="27.3" r="4.6" fill="#1db7ac" stroke="white" stroke-width="1.5"/><path d="M10 22q1-5 7-6" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>超级泡泡</button><nav id="nav"></nav><div id="tools" class="row"></div></div></header>
+<main class="wrap"><div id="filters"></div><div id="body"><section class="box"><h1>超级泡泡 · 同行经营看板</h1><p>2026 年 11 月 30 日至 12 月 29 日</p><p>直播与视频合计成交 501,983 元，DBJ 同期 513,000 元。</p><p>图表加载中。若未能显示，请点击微信右上角菜单，选择在浏览器中打开。</p></section></div>
+<footer><span>超级泡泡 · 郑州　/　同行经营看板 3.1</span><span id="source"></span><button class="link" data-act="help">指标口径</button></footer></main>
+<div id="tooltip" hidden></div><dialog id="modal" aria-labelledby="mt"><div class="between modalhead"><h2 id="mt"></h2><button data-act="close" aria-label="关闭">✕</button></div><div id="mb"></div></dialog><div id="toast" role="status" hidden></div>
+<script>
+if(!String.prototype.replaceAll)Object.defineProperty(String.prototype,'replaceAll',{value:function(search,sub){return this.split(search).join(sub)},configurable:true,writable:true});
+if(!Object.fromEntries)Object.fromEntries=function(pairs){var out={};Array.from(pairs).forEach(function(a){out[a[0]]=a[1]});return out};
+if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{value:function(fn){return [].concat.apply([],this.map(fn))},configurable:true,writable:true});
+(function(){var modal=document.getElementById('modal');if(!modal.showModal){modal.classList.add('compat');modal.showModal=function(){modal.setAttribute('open','');modal.open=true};modal.close=function(){modal.open=false;modal.removeAttribute('open')}}})();
+</script><script>"use strict";
+const shops = ['超级泡泡','DBJ','玩力','火花','心跳','四分之一','莫多奇'];
+const keys=['l','h','q','r','v','u','s','x','y','b','c'], fields=['直播成交额','直播时长','直播销量','直播核销率','视频成交额','视频销量','视频核销率','直播浏览','视频内容浏览','投稿达人','视频投稿'];
+const wd=['周日','周一','周二','周三','周四','周五','周六'];
+const finite=Number.isFinite,iso=t=>new Date(t).toISOString().slice(0,10),offset=(d,n)=>iso(Date.parse(d)+86400000*n),dow=d=>new Date(d).getUTCDay(),md=d=>d.slice(5).replace('-','/'),weekend=d=>[0,6].includes(dow(d));
+const datesOf=(a,b)=>{let t=[];for(let d=a;d<=b&&t.length<5000;d=offset(d,1))t.push(d);return t};
+const sum=(a)=>a.reduce((s,v)=>s+v,0), med=a=>{let x=a.filter(finite).sort((a,b)=>a-b);return x.length?(x[(x.length-1)>>1]+x[x.length>>1])/2:null};
+const div=(a,b)=>finite(a)&&finite(b)&&b>0?a/b:null, change=(a,b)=>div(a,b)===null?null:a/b-1, clean=s=>String(s==null?'':s).trim().replace(/[\s，,￥¥]/g,'').replaceAll('％','%');
+function asNumber(raw,k,notes,where){
+  let s=clean(raw);if(!s||['—','-','/','--'].includes(s))return null;
+  let rate=k==='r'||k==='s',val=Number(s.replace(/%$/,''));
+  if(k==='h'&&/^\d{1,2}[:：]\d{1,2}$/.test(s)){
+    const [h,m]=s.split(/[:：]/).map(Number);return m<60&&h+m/60<=24?s.replace('：',':'):null;
+  }
+  if(rate&&(s.endsWith('%')||val>1))val/=100;
+  if(!finite(val)||val<0||(!rate&&s.endsWith('%'))||(rate&&val>1)||(k==='h'&&val>24)||(['q','u','x','y','b','c'].includes(k)&&!Number.isInteger(val))){
+    notes.push(where+' 的「'+fields[keys.indexOf(k)]+'」无法识别，已留空');return null;
+  }
+  return val;
+}
+function parseTable(grid,year=2026){
+ const notes=[],start=grid.findIndex(row=>row&&row.some(x=>clean(x)==='日期')&&row.some(x=>clean(x).includes('时长')));
+ if(start<0)throw Error('找不到原表的“日期”和“直播时长”表头，请选择保留原格式的完整表格。');
+ const hd=grid[start].map(clean),p=hd.indexOf('日期'),alias=s=>clean(s).replace('超级泡泡','泡泡').replace('莫多起','莫多奇').toUpperCase();
+ const modern=(hd[p+38]||'').includes('时长'),cols=modern?[58,65,72,79,86,93,100,107,114]:[23,30,37,44,51],fc=modern?37:2;
+ if(!modern)notes.push('旧版表格未提供内容浏览和投稿指标。');
+ const sections=grid[start-2]||[];
+ if(modern&&['直播销量','直播核销','直播浏览量','视频成交额','视频销量','投稿达人','视频投稿','视频内容浏览量','视频核销'].some((n,j)=>clean(sections[p+cols[j]])&&!clean(sections[p+cols[j]]).includes(n)))throw Error('原始分组表头顺序发生变化，请按最新版表头导入。');
+ for(let i=0;i<shops.length;i++){
+   if(((grid[start-1]||[])[p+fc+i*3]&&alias(grid[start-1][p+fc+i*3])!==alias(shops[i]))||cols.some(k=>alias(hd[p+k+i])!==alias(shops[i])))throw Error('列顺序与原表不一致。请保留泡泡、DBJ、玩力、火花、心跳、四分之一、莫多奇七家店及原表头。');
+ }
+ const data={};let lastMonth=null,prev='',rowNo=start+1;
+ for(const cells of grid.slice(start+1)){
+   rowNo++;if(!cells)continue;
+   let s=clean(cells[p]),day='',w=clean(cells[p+1]).replace(/星期|周|礼拜/,'').replace('天','日');
+   if(!s||/合计|总计|小计|平均|汇总|备注|日期/.test(s))continue;
+   if(+s>20000&&+s<70000)day=iso(Date.UTC(1899,11,30)+Math.floor(+s)*86400000);
+   else{
+    let f=s.replace(/[年月\/\-]/g,'.').replace(/日.*$/,'').split('T')[0].match(/^(?:(20\d\d)\.)?(\d{1,2})\.(\d{1,2})(?:[0:]{5,})?$/);
+    if(f){
+      let m=+f[2],n=+f[3];if(f[1])year=+f[1];else if(lastMonth>=10&&m<=3)year++;
+      let wanted='日一二三四五六'.indexOf(w);
+      let arr=[n];if(f[3].length===1&&n<=3&&s.includes('.')&&!f[1])arr.push(n*10);
+      const choices=arr.map(v=>iso(Date.UTC(year,m-1,v))).filter(x=>+x.slice(5,7)===m&&+x.slice(0,4)===year&&m>=1&&m<=12);
+      day=choices.find(x=>prev&&x===offset(prev,1))||choices.find(x=>w&&wanted===dow(x))||choices[0];
+    }
+   }
+   if(!day){if(cells.slice(p+2).some(x=>clean(x)&&finite(+x)))throw Error('第 '+rowNo+' 行日期无法识别，请用完整年月日。');continue}
+   if(data[day])throw Error('发现重复日期 '+day+'，请在原表中保留唯一一行。');
+   if(w&&'日一二三四五六'.includes(w)&&dow(day)!=='日一二三四五六'.indexOf(w))notes.push(day+' 与星期不一致，按日期计算');
+   lastMonth=+day.slice(5,7);year=+day.slice(0,4);prev=day;
+   data[day]=shops.map((name,i)=>Object.fromEntries((modern?[37+3*i,38+3*i,58+i,65+i,79+i,86+i,114+i,72+i,107+i,93+i,100+i]:[2+3*i,3+3*i,23+i,30+i,37+i,44+i,51+i,null,null,null,null]).map((n,k)=>[keys[k],asNumber(n==null?null:cells[p+n],keys[k],notes,day+' '+name)])));
+ }
+ if(!Object.keys(data).some(d=>data[d].some(a=>a.l!==null||a.v!==null)))throw Error('表中未找到可用的成交额。');
+ return {data,notes};
+}
+function selectDays(a,b,w){
+ return datesOf(a,b).filter(d=>w==='all'||(w==='work'&&!weekend(d)||w==='early'&&dow(d)>=1&&dow(d)<=4)||(w==='weekend'&&weekend(d))||String(dow(d))===w);
+}
+function mergeData(prev,incoming,replace){
+ let data=replace?{}:JSON.parse(JSON.stringify(prev)),fill=0,changed=0,empty=0,added=0;
+ for(let [d,row] of Object.entries(incoming)){
+   if(!prev[d]&&row.some(x=>finite(x.l)||finite(x.v)))added++;
+   data[d]=row.map((s,i)=>Object.fromEntries(keys.map(k=>{
+      let a=prev[d]?prev[d][i][k]:null,b=s[k];
+      if(a===null&&b!==null)fill++;
+      if(a!==null&&b!==null&&a!==b)changed++;
+      return [k,b===null&&!replace?a:b]
+   })));
+ }
+ if(replace)for(let [d,row] of Object.entries(prev))row.forEach((s,i)=>keys.forEach(k=>{if(s[k]!==null&&(!data[d]||data[d][i][k]==null))empty++}));
+ return {data,fill,changed,added,empty}
+}
+
+
+const $=s=>document.querySelector(s), paths={
+ overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ channel:'M3 21h18M5 17v-6m7 6V4m7 13V8', peer:'M4 20V8m0 0L1 11m3-3 3 3m5-7v16m8-4V4m0 12-3-3m3 3 3-3',
+ data:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01',
+ upload:'M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 16V3m-5 5 5-5 5 5',
+ cal:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',chev:'m6 9 6 6 6-6',
+ a:'M3 7h16a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3M21 11h-5a2.5 2.5 0 1 0 0 5h5M16 13.5h.01',
+ l:'M4 6h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2M8 2l4 4 4-4M10 10l5 3.5-5 3.5z',
+ v:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M10 7.5l6.5 4.5-6.5 4.5z',
+ t:'M4 5h16a1 1 0 0 1 1 1v4a2 2 0 0 0 0 4v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 0 0-4V6a1 1 0 0 1 1-1M8 12l3 3 5-6',
+ n:'M5 7h14l1 14H4L5 7zM9 9V6a3 3 0 0 1 6 0v3', warn:'M10.3 4a2 2 0 0 1 3.4 0l8.2 14a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3ZM12 9v4m0 4h.01',
+ light:'M9 18v-1c0-2-4-4-4-8a7 7 0 0 1 14 0c0 4-4 6-4 8v1zm1 3h4M9 9q0-2 2-3',
+ download:'M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 3v13m-5-5 5 5 5-5'
+};
+const icon=(k,size=18)=>`<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const esc=x=>String(x==null?'':x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const num=(v,p=0)=>finite(v)?v.toLocaleString('zh-CN',{maximumFractionDigits:p,minimumFractionDigits:p}):'—',money=v=>num(v,finite(v)&&Math.abs(v-Math.round(v))>.00001?1:0);
+const pct=(v,p=1)=>finite(v)?num(v*100,p)+'%':'—',sign=v=>v>1e-8?'+':'',signed=(v,p=0)=>finite(v)?sign(v)+num(v,p):'—',deltaPct=(v,p=1)=>finite(v)?sign(v)+pct(v,p):'—';
+const clr=v=>!finite(v)||Math.abs(v)<.000001?'':v>0?'up':'down';
+const options=(obj,val)=>Object.entries(obj).map(([v,n])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${esc(n)}</option>`).join('');
+function csvSave(rows,label){
+ let csv=rows.map(row=>row.map(v=>'"'+String(v==null?'':v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'})),a=document.createElement('a');
+ a.href=url;a.download='超级泡泡_'+label+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+
+'use strict';
+const GRID=[[null,null,"直播+视频汇总",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"直播成交额",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"直播销量",null,null,null,null,null,null,"直播核销",null,null,null,null,null,null,"直播浏览量",null,null,null,null,null,null,"视频成交额",null,null,null,null,null,null,"视频销量",null,null,null,null,null,null,"投稿达人",null,null,null,null,null,null,"视频投稿",null,null,null,null,null,null,"视频内容浏览量",null,null,null,null,null,null,"视频核销",null,null,null,null,null,null],[null,null,"泡泡",null,null,null,null,"DBJ",null,null,null,null,"玩力",null,null,null,null,"火花",null,null,null,null,"心跳",null,null,null,null,"四分之一",null,null,null,null,"莫多奇",null,null,null,null,"泡泡",null,null,"DBJ",null,null,"玩力",null,null,"火花",null,null,"心跳",null,null,"四分之一",null,null,"莫多奇",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],["日期","星期","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","总销量","浏览量","直播客单价","视频客单价","成交额","直播时长","小时成交","成交额","直播时长","小时成交","成交额","直播时长","小时成交","成交额","直播时长","小时成交","成交额","直播时长","小时成交","成交额","直播时长","小时成交","成交额","直播时长","小时成交","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇","泡泡","DBJ","玩力","火花","心跳","四分之一","莫多奇"],[10.11,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5000,3,null,7100,null,null,8700,null,null,10400,null,null,12200,null,null,null,null,null,null,null,null,46,162,80,68,86,null,null,0.283,0.488,0.4,0.353,0.698,null,null,null,null,null,null,null,null,null,6327.5,6500,3017,3183.6,19700,null,null,46,60,23,22,110,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.174,0.433,0.565,0.636,0.564,null,null],[10.12,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2600,3,null,2900,null,null,2600,null,null,1600,null,null,5300,null,null,null,null,null,null,null,null,21,81,20,11,42,null,null,0,0.099,0.05,0,0.167,null,null,null,null,null,null,null,null,null,5586.1,1600,1032,3051.9,8200,null,null,42,17,8,18,48,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.176,0.375,0.444,0.417,null,null],[10.13,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5000,3,null,2000,null,null,1000,null,null,6900,null,null,4600,null,null,null,null,null,null,null,null,39,44,12,42,36,null,null,0,0.023,0,0.143,0.389,null,null,null,null,null,null,null,null,null,2948,1800,758.8,1532,7600,null,null,21,18,8,9,49,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.056,0.375,0.444,0.347,null,null],[10.14,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10400,2,null,3500,null,null,2200,null,null,6100,null,null,3300,null,null,null,null,null,null,null,null,84,64,25,36,29,null,null,0.012,0,0.2,0.167,0.517,null,null,null,null,null,null,null,null,null,3481.2,800,346,1558,11700,null,null,26,9,2,9,76,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.111,0,0,0.289,null,null],[10.15,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5100,3,null,3300,null,null,2700,null,null,8300,null,null,5600,null,null,5400,null,null,null,null,null,42,55,28,51,47,43,null,0,0.018,0,0.118,0.298,0.07,null,null,null,null,null,null,null,null,2527.3,1100,193,1927.6,7000,7800,null,19,12,1,17,37,32,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,1,0.471,0.162,0.125,null],[10.16,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,8500,5,null,6000,null,null,3200,null,null,7200,null,null,7300,null,null,13700,null,null,24100,null,null,72,92,39,54,55,72,null,0,0,0.026,0.093,0.291,0.069,null,null,null,null,null,null,null,null,3997.2,2500,1512.7,3748.6,14500,14100,null,30,26,13,26,86,60,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.033,0.077,0,0.154,0.198,0.083,null],[10.17,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17200,5,null,20200,null,null,10200,null,null,21400,null,null,30500,null,null,30600,null,null,26400,null,null,140,275,91,133,218,157,null,0.286,0.335,0.407,0.534,0.784,0.452,null,null,null,null,null,null,null,null,7364.9,4200,5305.7,5192.8,21900,12500,null,54,44,34,33,125,51,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.241,0.341,0.353,0.485,0.552,0.255,null],[10.18,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,15800,5,null,8800,null,null,9500,null,null,12900,null,null,11800,null,null,17600,null,null,26900,null,null,135,124,90,93,81,87,200,0.333,0.621,0.567,0.43,0.747,0.517,0.439,null,null,null,null,null,null,null,4297.9,3200,1791.8,3299.8,14000,5200,39600,32,33,16,24,76,24,188,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.438,0.636,0.312,0.708,0.513,0.417,0.468],[10.19,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,1500,null,null,1000,null,null,2600,null,null,3300,null,null,2900,null,null,12900,null,null,0,34,6,22,25,21,100,0,0.088,0,0.182,0.32,0,0.105,null,null,null,null,null,null,null,3840.1,500,960.9,1981,6900,6900,22100,28,6,8,12,50,30,111,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.167,0.25,0.083,0.52,0,0.189],[10.2,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,700,null,null,3800,null,null,8200,null,null,7600,null,null,3900,null,null,15300,null,null,0,16,36,51,62,30,100,0,0.25,0.056,0.137,0.468,0.233,0.128,null,null,null,null,null,null,null,1970.5,1000,3143.4,1307,10200,5700,19300,14,13,23,6,69,23,106,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.154,0,0.167,0.188,0,0.264],[10.21,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,1300,null,null,2500,null,null,5900,null,null,3300,null,null,6500,null,null,15400,null,null,0,32,25,39,23,40,100,0,0,0.08,0.179,0.522,0.075,0.128,null,null,null,null,null,null,null,438.8,800,2843.5,1774.9,6900,5600,20700,3,8,22,21,49,23,115,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.125,0,0.091,0.204,0.064,0.217],[10.22,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,1200,null,null,3800,null,null,4800,null,null,3500,null,null,6700,null,null,10200,null,null,0,21,32,25,23,53,100,0,0,0.094,0.08,0.348,0.113,0.154,null,null,null,null,null,null,null,1853.3,700,3079,1277,7200,4700,19900,13,8,29,7,47,20,108,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.25,0.103,0.286,0.234,0.11,0.176],[10.23,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,4900,null,null,5400,null,null,5700,null,null,4300,null,null,11200,null,null,16400,null,null,0,99,39,31,37,74,100,0,0.101,0.026,0.194,0.135,0.054,0.061,null,null,null,null,null,null,null,3026.1,2700,2713.4,1620,11600,8200,23500,22,25,23,11,68,36,130,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.04,0.043,0.091,0.191,0.045,0.192],[10.24,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19900,15,null,12800,null,null,26100,null,null,8000,null,null,14900,null,null,18100,null,null,20300,null,null,171,171,248,54,115,95,100,0.357,0.421,0.403,0.426,0.713,0.4,0.389,null,null,null,null,null,null,null,4179.8,4000,4475.1,4435,23500,11800,32600,31,40,38,37,133,51,165,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.226,0.35,0.158,0.513,0.474,0.404,0.449],[10.25,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17500,12,null,8000,null,null,18300,null,null,9800,null,null,8600,null,null,15800,null,null,22800,null,null,144,105,175,58,62,85,100,0.431,0.495,0.417,0.534,0.694,0.541,0.444,null,null,null,null,null,null,null,2883.4,2900,5949.8,4156,15400,8800,29000,22,22,37,25,76,35,144,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.227,0.409,0.297,0.52,0.263,0.475,0.403],[10.26,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,700,null,null,3500,null,null,1800,null,null,4800,null,null,3900,null,null,9300,null,null,0,14,35,13,36,28,100,0,0.071,0.029,0.154,0.5,0,0.086,null,null,null,null,null,null,null,2430.2,700,1414.9,2226,15600,8100,20700,17,8,11,13,83,34,105,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.25,0,0.154,0.193,0,0.105],[10.27,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2000,1,null,1000,null,null,6800,null,null,6700,null,null,5300,null,null,5700,null,null,14600,null,null,16,25,73,42,48,43,100,0,0,0.069,0.167,0.438,0.14,0.139,null,null,null,null,null,null,null,3687.3,500,3087.1,605,11100,9200,17300,19,4,41,4,59,39,96,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.024,1,0.186,0.073,0.25],[10.28,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3300,3,null,4900,null,null,4700,null,null,4600,null,null,6500,null,null,5800,null,null,12600,null,null,29,66,48,25,46,40,100,0,0.03,0,0.2,0.261,0.3,0.074,null,null,null,null,null,null,null,2508.3,1100,7687,1964,9700,11300,18000,18,12,107,11,56,47,102,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.009,0.364,0.161,0.161,0.216],[10.29,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2400,3,null,14900,null,null,13400,null,null,6100,null,null,6800,null,null,6400,null,null,16300,null,null,19,218,146,45,52,46,100,0,0.005,0.062,0.067,0.365,0.196,0.068,null,null,null,null,null,null,null,2761.7,3200,4805.9,1219,8300,8000,20500,21,36,63,9,48,34,109,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.095,0,0.032,0.111,0.146,0.113,0.211],[10.3,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,8200,6,null,21600,null,null,16600,null,null,4600,null,null,10800,null,null,14000,null,null,1100,null,null,65,336,170,30,94,75,0,0,0.033,0.024,0.033,0.223,0.067,0,null,null,null,null,null,null,null,2425.6,13800,9049.7,1528.8,10700,12800,30900,18,172,90,13,61,52,157,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.029,0.056,0.385,0.147,0.055,0.115],[10.31,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1700,11.5,null,17900,null,null,17000,null,null,13100,null,null,21000,null,null,25000,null,null,9759600,null,null,138,274,179,91,162,134,14200,0.319,0.248,0.318,0.429,0.556,0.351,0.019,null,null,null,null,null,null,null,3661.1,9400,4486.4,3425.5,21800,13400,24200,27,115,45,31,122,52,131,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.111,0.243,0.311,0.645,0.5,0.328,0.321],[11.01,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7800,5.5,null,11500,null,null,19800,null,null,14100,null,null,14300,null,null,23300,null,null,1047000,null,null,66,205,199,104,104,125,2000,0.409,0.444,0.382,0.462,0.548,0.328,0.113,null,null,null,null,null,null,null,4599.6,9200,4947.1,2182.8,17400,12900,28700,33,111,39,16,108,56,164,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.273,0.315,0.231,0.562,0.602,0.304,0.396],[11.02,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,0,null,null,2100,null,null,2000,null,null,4300,null,null,7100,null,null,930400,null,null,0,0,28,17,33,45,1500,0,0,0.143,0.118,0.333,0,0.01,null,null,null,null,null,null,null,6893.5,2600,1128,397,8500,12600,13000,49,30,7,3,43,53,84,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.1,0.286,0.333,0.14,0,0.048],[11.03,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,1700,null,null,3600,null,null,7700,null,null,4100,null,null,15600,null,null,8500,null,null,0,47,52,55,36,95,100,0,0.128,0.211,0.127,0.333,0.032,0.128,null,null,null,null,null,null,null,2669.1,1600,1398.9,3176,14100,12200,22200,19,19,10,23,76,48,180,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.2,0.087,0.145,0.021,0.117],[11.04,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,2400,null,null,4400,null,null,4700,null,null,6400,null,null,14600,null,null,12400,null,null,0,45,64,35,41,92,100,0,0.089,0.297,0.143,0.268,0.109,0.148,null,null,null,null,null,null,null,5296.4,3600,1988,1728,12100,12500,59600,38,38,14,9,64,49,626,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.026,0,0.333,0.297,0.099,0.038],[11.05,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,null,null,3600,null,null,4100,null,null,5600,null,null,8200,null,null,33300,null,null,9300,null,null,0,60,49,42,60,181,100,0,0.067,0.102,0.309,0.367,0.127,0.102,null,null,null,null,null,null,null,4420.6,2200,616,1192.8,12600,13900,56300,32,26,4,9,63,59,544,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0,0.222,0.206,0.113,0.055],[11.06,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7700,6,null,9400,null,null,9700,null,null,10600,null,null,7600,null,null,34000,null,null,25100,null,null,62,129,101,68,50,188,200,0,0.062,0.069,0.147,0.3,0.245,0.041,null,null,null,null,null,null,null,4319.8,5300,2358,2444,13000,17500,86500,31,63,17,15,72,63,837,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.111,0.412,0.267,0.264,0.239,0.029],[11.07,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19900,11.5,null,16800,null,null,16900,null,null,16400,null,null,29000,null,null,48700,null,null,27800,null,null,168,239,181,112,211,243,200,0.333,0.343,0.409,0.464,0.588,0.424,0.246,null,null,null,null,null,null,null,4800.4,6800,6017.9,2993.1,18300,20400,65200,34,76,43,31,103,80,467,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.147,0.395,0.279,0.581,0.369,0.387,0.251],[11.08,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4900,3,null,18800,null,null,15200,null,null,9000,null,null,17800,null,null,30200,null,null,1700,null,null,42,252,165,63,136,152,0,0.357,0.405,0.551,0.508,0.588,0.454,0.611,null,null,null,null,null,null,null,4073.4,5500,3330.9,1544,12200,12100,80500,32,56,26,12,66,50,774,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.312,0.375,0.269,0.833,0.485,0.426,0.143],[11.09,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2300,3,null,3400,null,null,3700,null,null,1800,null,null,5400,null,null,5900,null,null,11400,null,null,20,66,48,12,46,33,100,0,0.182,0.354,0.167,0.587,0,0.102,null,null,null,null,null,null,null,2611,3400,1607.6,661.9,6700,8800,53300,18,33,13,5,39,33,549,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.03,0.077,0.2,0.333,0,0.027],[11.1,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2200,3,null,0,null,null,1700,null,null,6700,null,null,6500,null,null,10500,null,null,11700,null,null,21,0,23,45,49,60,100,0,0,0,0.178,0.429,0.067,0.105,null,null,null,null,null,null,null,2349.3,3000,794,748,8900,9400,64700,17,29,6,4,49,43,677,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.103,0,0,0.184,0.058,0.027],[11.11,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3600,3,null,4000,null,null,17600,null,null,5800,null,null,16000,null,null,8600,null,null,13100,null,null,33,50,170,38,123,61,100,0,0.02,0.018,0.263,0.252,0.049,0.057,null,null,null,null,null,null,null,1033.8,1900,841,954,8600,12900,50900,8,24,7,6,50,55,512,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.083,0.143,0,0.08,0.043,0.041],[11.12,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,900,1,null,6800,null,null,1400,null,null,6400,null,null,32900,null,null,14300,null,null,12300,null,null,8,100,17,45,233,92,100,0.125,0.02,0.176,0.089,0.279,0.109,0.069,null,null,null,null,null,null,null,1715.2,1800,1698.7,1957,18700,15400,72800,12,18,14,9,104,65,722,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.071,0.111,0.154,0.089,0.053],[11.13,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7900,6,null,7400,null,null,11100,null,null,7400,null,null,37800,null,null,28000,null,null,18100,null,null,68,106,110,63,272,160,100,0,0.057,0.045,0.222,0.382,0.156,0.072,null,null,null,null,null,null,null,2787.2,2600,4544.5,1056,20500,20900,64800,20,26,38,9,108,82,617,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.115,0.053,0.111,0.278,0.124,0.071],[11.14,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10300,9,null,20600,null,null,17100,null,null,10900,null,null,57100,null,null,34600,null,null,33300,null,null,85,268,189,91,401,180,300,0.2,0.34,0.466,0.505,0.549,0.372,0.288,null,null,null,null,null,null,null,3044.2,5700,4683.9,2730,25300,14800,88300,23,55,34,19,140,61,829,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.478,0.218,0.324,0.684,0.364,0.295,0.13],[11.15,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4400,4,null,24100,null,null,15900,null,null,81000,null,null,52500,null,null,23800,null,null,600,null,null,36,267,153,55,355,127,0,0.222,0.307,0.614,0.418,0.611,0.512,1,null,null,null,null,null,null,null,3479.4,4800,3490.4,2779.8,22000,12400,61000,26,42,30,20,120,51,553,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.5,0.333,0.433,0.55,0.358,0.275,0.184],[11.16,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3200,4,null,0,null,null,3600,null,null,4000,null,null,21400,null,null,8100,null,null,14700,null,null,28,0,39,29,166,60,100,0,0,0.462,0.241,0.584,0,0.142,null,null,null,null,null,null,null,1771.5,3000,834,1896.7,17500,10100,46500,13,30,5,18,98,39,452,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.077,0.167,0.8,0.444,0.378,0,0.066],[11.17,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2300,4,null,3900,null,null,1300,null,null,9000,null,null,32600,null,null,10050,null,null,11800,null,null,20,72,22,58,214,73,100,0,0.028,0.045,0.121,0.355,0.192,0.194,null,null,null,null,null,null,null,3657.4,1500,1852.6,1562.8,21800,12100,57600,28,17,16,12,114,51,600,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.036,0.118,0.188,0.5,0.167,0.176,0.027],[11.18,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2600,4,null,4100,null,null,1800,null,null,4800,null,null,16500,null,null,6200,null,null,12100,null,null,23,52,26,32,137,46,100,0,0.019,0.385,0.156,0.453,0.152,0.075,null,null,null,null,null,null,null,438.8,1700,1723,1061,3080,11000,38600,3,15,14,7,156,44,364,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.467,0.286,0.286,0.314,0.091,0.052],[11.19,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4000,5,null,3000,null,null,2700,null,null,4800,null,null,2900,null,null,5200,null,null,9100,null,null,35,46,33,34,219,41,100,0.029,0.043,0.121,0.029,0.479,0.122,0.091,null,null,null,null,null,null,null,2900.5,2300,2575.9,652,23800,17500,41500,22,24,20,4,139,69,363,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.167,0.3,0.5,0.367,0.029,0.102],[11.2,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6100,4,null,11000,null,null,3500,null,null,6800,null,null,37100,null,null,17900,null,null,102100,null,null,54,121,48,49,269,100,600,0,0.074,0.125,0.163,0.435,0.11,0.043,null,null,null,null,null,null,null,3366.8,1600,2307,1536,31800,10500,68500,24,15,17,11,174,41,660,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.118,0.091,0.299,0,0.038],[11.21,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12500,11.5,null,20200,null,null,11400,null,null,11000,null,null,40100,null,null,28300,null,null,54000,null,null,106,228,121,77,308,149,400,0.274,0.338,0.479,0.532,0.552,0.47,0.202,null,null,null,null,null,null,null,2492,4500,3013.8,4911.9,31000,10400,74200,17,46,27,27,163,39,675,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.353,0.37,0.333,0.667,0.417,0.333,0.166],[11.22,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,6300,6.5,null,13400,null,null,9400,null,null,8900,null,null,14200,null,null,24400,null,null,39800,null,null,54,166,101,57,113,127,200,0.389,0.386,0.624,0.386,0.602,0.449,0.21,null,null,null,null,null,null,null,2785.3,4300,2623.9,2824,22900,12100,48000,21,43,17,16,127,49,451,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.286,0.419,0.235,0.312,0.386,0.367,0.213],[11.23,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2200,6,null,0,null,null,500,2,null,4900,3,null,12700,8,null,2700,4,null,34800,null,null,18,0,10,28,107,11,200,0,0,0.1,0.107,0.43,0,0.056,null,null,null,null,null,null,null,1311.8,2100,1115.8,1433,9200,5600,26600,10,12,8,59,59,22,276,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.095,0.5,0.375,0.22,0,0.036],[11.24,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2100,5,null,7100,null,null,1100,null,null,5800,null,null,16400,null,null,2500,null,null,0,null,null,21,93,9,43,130,13,0,0,0.021,0.111,0.14,0.354,0.077,0,null,null,null,null,null,null,null,3004.3,1000,1071.8,896,11100,5900,0,22,9,9,8,70,23,0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0,0.222,0.25,0.171,0.043,0],[11.25,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2100,5.3,null,4400,null,null,1200,null,null,6200,null,null,10900,null,null,8200,null,null,0,null,null,33,62,15,36,87,57,0,0,0.065,0.133,0.028,0.356,0.088,0,null,null,null,null,null,null,null,1372.7,1800,1684,1803,5100,12400,0,10,19,11,11,34,51,0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0,0.053,0.182,0,0.412,0.078,0],[11.26,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3400,5.48,null,4500,null,null,0,null,null,4700,null,null,14800,null,null,9300,null,null,0,null,null,34,97,0,33,120,68,0,0.029,0.041,0,0,0.442,0.103,0,null,null,null,null,null,null,null,4496.9,2400,1169,1006,7700,19900,1669,33,27,10,6,48,85,18,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.03,0.111,0.1,0.167,0.292,0,0],[11.27,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4400,5.46,null,9600,null,null,83500,null,null,10100,null,null,14300,null,null,15200,null,null,0,null,null,47,139,772,74,122,100,0,0,0.014,0.021,0.095,0.402,0.21,0,null,null,null,null,null,null,null,5432.6,3163,2243.8,2002,9400,15700,7772,40,35,17,15,57,67,87,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.025,0.086,0,0.133,0.175,0.104,0],[11.28,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,16600,12,null,18500,null,null,52000,null,null,13500,null,null,30500,null,null,24400,null,null,5095,null,null,165,237,473,98,255,123,72,0.303,0.203,0.205,0.347,0.596,0.423,0.222,null,null,null,null,null,null,null,4439.7,5747,4444.8,3447.9,21700,16600,6713,32,60,35,26,123,67,69,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.125,0.35,0.2,0.615,0.398,0.239,0.13],[11.29,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9800,9,null,16800,null,null,9900,null,null,9200,null,null,21300,null,null,13300,null,null,0,null,null,90,205,92,58,162,78,0,0.367,0.312,0.533,0.466,0.586,0.436,0,null,null,null,null,null,null,null,5365.4,3782,2317,3249.9,15700,12500,7404,39,41,16,24,84,49,83,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,0.154,0.463,0.5,0.375,0.417,0.143,0.12],[11.3,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1900,null,null,4700,null,null,4100,null,null,3900,null,null,null,null,null,9100,null,null,5500,null,null,16,89,null,21,null,54,62,0,0.146,null,0.326,null,0,0.048,211,6100,null,395,null,1300,3295,4626,1200,null,2400,null,9500,8800,34,17,15,null,null,42,51,1,2,null,1,null,8,7,4,8,null,6,null,15,22,200,4200,null,74200,null,10100,5600,0,0.176,null,0.133,null,0,0.176],[12.01,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,900,null,null,0,null,null,1900,null,null,10100,null,null,null,null,null,3400,null,null,14600,null,null,7,0,null,58,null,29,118,0,0,null,0.086,null,0.172,0.059,105,0,null,676,null,800,3418,6965,4800,null,1900,null,10300,9700,52,44,12,null,null,44,61,2,4,null,2,null,7,9,5,6,null,7,null,12,24,900,3200,null,1100,null,2500,15100,0,0.045,null,0.417,null,0.114,0.246],[12.02,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2500,null,null,10700,null,null,3800,null,null,13400,null,null,null,null,null,11800,null,null,9900,null,null,24,171,null,79,null,67,88,0,0.053,null,0.152,null,0.224,0.102,340,8700,null,832,null,1500,3659,5545,3000,null,1900,null,20200,11200,40,39,16,null,null,85,59,1,5,null,2,null,15,11,4,8,null,10,null,28,26,200,3500,null,1600,null,198100,30000,0,0.154,null,0.438,null,0.024,0.17],[12.03,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5600,null,null,14400,null,null,5000,null,null,11100,null,null,null,null,null,8000,null,null,12700,null,null,57,208,null,58,null,56,111,0,0.038,null,0.121,null,0.089,0.045,612,7200,null,711,null,1500,3447,4625,4900,null,1800,null,24200,14600,34,58,11,null,null,108,81,1,13,null,2,null,10,19,8,21,null,10,null,16,39,1700,39300,null,2700,null,7600,36500,0,0.017,null,0,null,0.018,0.284],[12.04,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4400,null,null,14400,null,null,7200,null,null,7200,null,null,null,null,null,14000,null,null,20300,null,null,52,209,null,39,null,93,141,0,0.029,null,0.051,null,0.054,0.078,524,10100,null,920,null,2100,4333,5660,6400,null,2400,null,21000,17700,43,68,16,null,null,92,97,2,13,null,1,null,17,10,7,22,null,10,null,25,25,2200,8000,null,2000,null,108100,6700,0,0.044,null,0.25,null,0.076,0.289],[12.05,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19100,null,null,19000,null,null,20800,null,null,20500,null,null,null,null,null,26600,null,null,12400,null,null,180,313,null,110,null,138,108,0.256,0.294,null,0.509,null,0.514,0.306,2237,9200,null,1327,null,2500,3597,9089,9700,null,2400,null,18300,21200,63,109,20,null,null,74,106,2,6,null,2,null,20,11,9,11,null,8,null,32,24,1400,3200,null,1400,null,352000,8500,0.159,0.229,null,0.55,null,0.297,0.434],[12.06,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11600,null,null,18500,null,null,21500,null,null,22400,null,null,null,null,null,14500,null,null,1700,null,null,123,273,null,131,null,79,14,0.447,0.322,null,0.397,null,0.544,0.5,1973,9600,null,1376,null,2300,0,5697,7800,null,5100,null,14700,17000,41,81,35,null,null,61,84,1,4,null,2,null,12,10,6,10,null,4,null,22,16,1200,1400,null,500,null,671700,16800,0.171,0.259,null,0.343,null,0.295,0.607],[12.07,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2500,null,null,8300,null,null,4600,null,null,4300,null,null,null,null,null,3400,null,null,10500,null,null,29,160,null,26,null,21,88,0,0.062,null,0,null,0,0.125,269,3100,null,291,null,800,3298,7206,2600,null,3800,null,11000,6800,56,29,24,null,null,48,40,3,7,null,2,null,9,5,8,14,null,5,null,20,12,1900,12500,null,1000,null,22300,12800,0,0.035,null,0.375,null,0,0.275],[12.08,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3000,null,null,7100,null,null,3700,null,null,10800,null,null,null,null,null,4600,null,null,8000,null,null,29,105,null,65,null,34,84,0,0.095,null,0.185,null,0.147,0.107,375,4200,null,750,null,900,3302,5956,2000,null,5100,null,14200,7900,45,20,32,null,null,69,48,1,4,null,2,null,13,6,5,10,null,5,null,21,10,600,2500,null,1000,null,108900,7500,0,0,null,0.219,null,0.072,0.375],[12.09,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3300,null,null,0,null,null,1400,null,null,7900,null,null,null,null,null,3500,null,null,12200,null,null,36,0,null,43,null,22,101,0.033,0,null,0.186,null,0.364,0.168,349,0,null,543,null,600,3322,6008,1800,null,1300,null,10200,8200,45,21,11,null,null,45,48,1,6,null,1,null,11,9,8,12,null,8,null,21,28,2400,700,null,500,null,60300,20200,0,0.143,null,0.273,null,0,0.354],[12.1,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3300,null,null,4600,null,null,3000,null,null,6700,null,null,null,null,null,10800,null,null,10000,null,null,30,74,null,41,null,76,93,0,0.081,null,0.317,null,0.066,0.107,384,6700,null,440,null,1700,3054,4280,0,null,3300,null,11500,9000,32,0,28,null,null,52,51,1,2,null,2,null,8,9,7,9,null,10,null,16,25,1200,600,null,1600,null,18800,10200,0.031,0,null,0.286,null,0.077,0.333],[12.11,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4000,null,null,5300,null,null,3000,null,null,6600,null,null,null,null,null,10100,null,null,15700,null,null,50,67,null,45,null,75,113,0,0.119,null,0.267,null,0.093,0.062,498,5300,null,628,null,1900,3349,5652,400,null,3900,null,15200,11300,42,5,26,null,null,64,66,1,11,null,2,null,9,14,8,8,null,10,null,23,33,1100,200,null,3300,null,592600,36500,0,0.2,null,0.308,null,0.031,0.167],[12.12,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11300,null,null,15900,null,null,6200,null,null,24600,null,null,null,null,null,15600,null,null,13300,null,null,126,198,null,152,null,83,108,0.286,0.5,null,0.441,null,0.301,0.333,1533,6500,null,1437,null,2300,3692,6221,100,null,3400,null,14200,18500,46,1,22,null,null,56,95,5,2,null,2,null,15,16,12,6,null,10,null,25,31,5000,600,null,1100,null,8700,15700,0.043,0,null,0.545,null,0.161,0.526],[12.13,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10000,null,null,11600,null,null,9900,null,null,19600,null,null,null,null,null,16000,null,null,800,null,null,124,168,null,131,null,89,10,0.5,0.387,null,0.443,null,0.427,0.6,1554,6500,null,1156,null,2400,0,7001,1900,null,1900,null,13500,12400,53,22,11,null,null,56,68,15,3,null,3,null,6,10,20,7,null,11,null,15,26,39800,800,null,1200,null,8200,33900,0.094,0.409,null,0.455,null,0.232,0.529],[12.14,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2600,null,null,7900,null,null,2800,null,null,2400,null,null,null,null,null,1900,null,null,10000,null,null,23,125,null,20,null,22,99,0.043,0.152,null,0,null,0,0.071,331,4200,null,165,null,600,3347,5687,900,null,2800,null,8000,8500,41,11,17,null,null,35,48,7,3,null,2,null,13,15,13,7,null,8,null,25,30,10500,2900,null,1200,null,14300,12800,0,0,null,0.118,null,0,0.208],[12.15,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2100,null,null,10100,null,null,1800,null,null,9300,null,null,null,null,null,10400,null,null,6100,null,null,19,163,null,59,null,65,62,0.053,0.098,null,0.203,null,0.169,0.129,297,4300,null,694,null,1400,2609,5708,2000,null,3500,null,10700,9100,43,20,16,null,null,42,49,1,4,null,2,null,9,10,6,9,null,10,null,20,21,500,2600,null,2100,null,11700,30900,0.023,0,null,0.25,null,0,0.225],[12.16,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1300,null,null,10400,null,null,1500,null,null,10600,null,null,null,null,null,7600,null,null,8400,null,null,20,142,null,67,null,59,73,0,0.014,null,0.134,null,0.085,0.082,217,4200,null,750,null,1400,2783,2595,2100,null,8900,null,11100,9700,20,21,50,null,null,46,57,4,13,null,18,null,12,11,9,19,null,30,null,20,25,22900,18700,null,141400,null,2900,31600,0,0,null,0,null,0,0.123],[12.17,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3000,null,null,10200,null,null,1300,null,null,7100,null,null,null,null,null,7700,null,null,8400,null,null,35,165,null,45,null,52,94,0.029,0.042,null,0.111,null,0.058,0.074,467,3800,null,617,null,1600,3904,2655,2100,null,8800,null,8300,17200,20,24,51,null,null,35,92,11,12,null,14,null,8,19,21,16,null,23,null,18,38,23800,16700,null,27400,null,69800,193100,0.1,0,null,0.078,null,0,0.109],[12.18,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,72400,null,null,11100,null,null,3100,null,null,9900,null,null,null,null,null,13700,null,null,14000,null,null,764,160,null,54,null,85,129,0.006,0.031,null,0.056,null,0.106,0.077,5060,2000,null,673,null,1900,4261,5960,4200,null,12700,null,16600,22600,47,46,74,null,null,65,123,11,8,null,14,null,5,31,18,15,null,25,null,17,52,7200,9700,null,34100,null,17700,502500,0.021,0.022,null,0.054,null,0.046,0.089],[12.19,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,51600,null,null,26300,null,null,6400,null,null,33000,null,null,null,null,null,20400,null,null,12000,null,null,583,355,null,183,null,116,110,0.168,0.206,null,0.109,null,0.379,0.218,8121,6500,null,6699,null,2600,5203,9054,5700,null,11200,null,20000,49100,70,62,60,null,null,84,254,21,6,null,8,null,9,25,27,17,null,20,null,20,49,4400,1000,null,37500,null,25800,92500,0.114,0.194,null,0.25,null,0.309,0.224],[12.2,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,21400,null,null,12000,null,null,6400,null,null,15100,null,null,null,null,null,15800,null,null,500,null,null,212,178,null,104,null,83,4,0.326,0.382,null,0.404,null,0.458,0.75,4006,3200,null,1177,null,2200,0,6880,2300,null,8800,null,15500,39500,52,25,59,null,null,60,204,4,7,null,9,null,12,18,10,17,null,22,null,25,30,1300,500,null,34000,null,209400,20800,0.192,0.48,null,0.356,null,0.3,0.26],[12.21,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4600,null,null,0,null,null,1700,null,null,5300,null,null,null,null,null,4500,null,null,10400,null,null,37,0,null,39,null,31,94,0.081,0,null,0.128,null,0,0.053,463,0,null,436,null,900,3911,6628,1700,null,7200,null,10300,23400,49,22,47,null,null,45,129,2,8,null,11,null,7,14,7,18,null,22,null,14,25,500,10700,null,136000,null,7900,8400,0.02,0,null,0.149,null,0,0.085],[12.22,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3300,null,null,16200,null,null,2000,null,null,10700,null,null,null,null,null,6500,null,null,9300,null,null,26,248,null,60,null,40,109,0.077,0.008,null,0.033,null,0.325,0.064,356,2500,null,768,null,800,4343,3539,3100,null,22400,null,11200,20900,27,28,133,null,null,45,119,3,7,null,9,null,26,17,9,17,null,22,null,36,37,800,4400,null,11300,null,47300,13400,0.037,0,null,0.053,null,0.044,0.143],[12.23,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,3300,null,null,20600,null,null,2600,null,null,8500,null,null,null,null,null,7600,null,null,10900,null,null,26,287,null,52,null,51,99,0,0.024,null,0.192,null,0.137,0.081,344,3000,null,656,null,1400,3928,1274,3700,null,14900,null,10500,19200,9,43,86,null,null,44,102,3,35,null,9,null,13,12,7,43,null,24,null,26,24,400,138600,null,39700,null,93600,29400,0,0,null,0.058,null,0.023,0.088],[12.24,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4300,null,null,9100,null,null,2600,null,null,9200,null,null,null,null,null,5600,null,null,14100,null,null,58,128,null,65,null,46,118,0.138,0.047,null,0.154,null,0.087,0.085,463,1800,null,626,null,1300,3824,2247,11900,null,12700,null,15000,23500,17,141,78,null,null,63,129,1,24,null,6,null,12,17,6,35,null,20,null,26,34,600,214300,null,43700,null,8100,23300,0,0.021,null,0.026,null,0.048,0.093],[12.25,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,27900,null,null,12400,null,null,4900,null,null,6100,null,null,null,null,null,229200,null,null,18300,null,null,272,217,null,37,null,738,129,0.048,0.046,null,0.108,null,0.024,0.07,5099,7600,null,641,null,33700,3481,2611,33500,null,10500,null,19300,20400,18,408,58,null,null,74,115,3,26,null,2,null,5,11,7,36,null,16,null,15,26,500,8900,null,2400,null,2800,21700,0,0.012,null,0.035,null,0.041,0.174],[12.26,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,28800,null,null,20300,null,null,5400,null,null,13500,null,null,null,null,null,23100,null,null,13200,null,null,311,268,null,98,null,118,113,0.334,0.295,null,0.357,null,0.491,0.248,3214,6400,null,1176,null,2300,4296,4256,24600,null,11000,null,15200,32900,32,292,68,null,null,58,179,1,19,null,5,null,14,17,6,28,null,17,null,23,40,400,2100,null,14000,null,15800,10400,0.219,0.089,null,0.147,null,0.207,0.357],[12.27,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19400,null,null,16200,null,null,null,null,null,10700,null,null,null,null,null,11700,null,null,1000,null,null,210,207,null,57,null,77,7,0.514,0.28,null,0.333,null,0.312,0.286,2890,5600,null,812,null,1900,0,3663,23600,null,9500,null,99000,25700,26,277,56,null,null,42,143,2,27,null,2,null,15,16,10,36,null,11,null,27,32,300,3100,null,2300,null,6900,32300,0.192,0.065,null,0.196,null,0.333,0.273],[12.28,"星期一",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5800,null,null,0,null,null,null,null,null,0,null,null,null,null,null,3500,null,null,13400,null,null,65,0,null,0,null,29,113,0.077,0,null,0,null,0,0.026,1023,0,null,0,null,900,4338,4000,9800,null,7500,null,10900,35100,29,119,48,null,null,45,188,1,16,null,2,null,22,9,8,28,null,14,null,34,30,200,800,null,1600,null,7600,17700,0.035,0.025,null,0.062,null,0,0.059],[12.29,"星期二",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,7900,null,null,6200,null,null,null,null,null,2000,null,null,null,null,null,8500,null,null,8500,null,null,93,78,null,14,null,61,88,0,0.013,null,0,null,0.115,0.034,911,5800,null,147,null,1500,3580,7595,11700,null,10000,null,10100,28200,58,141,59,null,null,39,156,2,23,null,2,null,20,18,9,38,null,13,null,30,42,300,1900,null,1200,null,5700,6000,0,0.035,null,0.068,null,0.026,0.103],[12.3,"星期三",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[12.31,"星期四",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[1.01,"星期五",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[1.02,"星期六",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[1.03,"星期日",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]];
+
+const nameMap={a:'成交额',avg:'日均成交额',mid:'日成交中位数',n:'总销量',p:'综合件均价',z:'总浏览量',share:'视频成交占比',l:'直播成交额',q:'直播销量',lp:'直播客单价',x:'直播浏览量',lx:'千次直播浏览成交额',lq:'千次直播浏览销量',ls:'直播成交占比',h:'直播总时长',hd:'有时长的天数',ah:'开播日均时长',eff:'每小时成交额',qh:'每小时销量',v:'视频成交额',u:'视频销量',vp:'视频客单价',y:'视频内容浏览量',c:'视频投稿',b:'投稿达人日次',cb:'每达人日次投稿数',vx:'千次视频浏览成交额',rc:'双渠道核销折算额',rl:'直播核销折算额',rv:'视频核销折算额',t:'综合核销率',r:'直播核销率',s:'视频核销率',rt:'按销量加权核销率',rq:'按销量加权直播核销率',su:'按销量加权视频核销率'};
+const themes={all:['整体','a avg mid n p z share'],live:['直播','l q lp x lx lq ls r'],video:['短视频','v u vp y c b cb vx share s'],rates:['核销','rc rl rv t r s rt rq su'],time:['直播时长','eff h hd ah qh']};
+const colors=['#6041ce','#00867d','#b77c0b','#cc4664','#386da7','#b55018','#a540b3','#7d879b'];
+const isRate=k=>['t','r','s','share','ls','rt','rq','su'].includes(k),isHour=k=>themes.time[1].split(' ').includes(k);
+const totals='a n z l q x v u y c b rc rl rv h hd'.split(' ');
+const units=k=>isRate(k)?'%':({x:'次',y:'次',z:'次',q:'份',u:'份',n:'份',c:'条',b:'人次',h:'小时',ah:'小时',eff:'元/小时',hd:'天',qh:'份/小时',lq:'份',cb:'条/人次',p:'元/份',lp:'元/份',vp:'元/份'})[k]||'元';
+const fmt=(v,k)=>!finite(v)?'—':isRate(k)?pct(v,2):num(v,['p','lp','vp','cb','ah','h','lq','qh','r','s'].includes(k)?2:(Math.abs(v)<100&&v%1?1:0));
+const delta=(a,b,k)=>!finite(a)||!finite(b)?'—':isRate(k)?signed((a-b)*100,2)+' 个百分点':signed(a-b,['h','ah','p','lp','vp','lq','qh','cb'].includes(k)?2:0);
+const label=(n,d=2)=>finite(n)?num(n/1e4,d)+' 万':'—',cash=n=>!finite(n)?'—':Math.abs(n)>=1e4?label(n)+'元':money(n)+' 元';
+const valid=(r,k)=>finite(r&&r[k]);
+const base=parseTable(GRID,2026),storage='pao-v31-20261231',defaultPeer=1;
+let data=base.data,meta={name:'抖音来客 · 同行统计',notes:base.notes},cached=false;
+let first,last,start,end,peer=defaultPeer,days=[],week='all',page=0,omitted=new Set(),groupName='all',metric='a',mode='value',gran='day',viewAvg=false,seriesSet=new Set([0,1]),sortBy='',asc=false,homeKey='a',prior=null,cmp='v',chartData=[],activePlan='dbj',pairOnly=false;
+const row=(d,i)=>(data[d]||[])[i]||{}, range=(ds)=>ds.length?md(ds[0])+' – '+md(ds[ds.length-1]):'无有效日期',weekText={all:'全部星期',early:'周一至周四',work:'周一至周五',weekend:'周六和周日',1:'只看周一',2:'只看周二',3:'只看周三',4:'只看周四',5:'只看周五',6:'只看周六',0:'只看周日'};
+function reset(){
+ let actual=Object.keys(data).sort().filter(d=>data[d].some(r=>finite(r.l)||finite(r.v)));
+ first=actual[0];last=actual[actual.length-1];end=last;start=offset(last,-29)<first?first:offset(last,-29);week='all';omitted.clear();prior=null;
+}
+reset();
+function stats(i,ds){
+ const rows=ds.map(d=>row(d,i)),N=ds.length,F={i,N,cov:{},partial:{},dates:ds}; 
+ function agg(k,test,calc){
+   let sub=rows.filter(test);F.cov[k]=sub.length;F.partial[k]=sub.length?calc(sub):null;F[k]=N&&sub.length===N?F.partial[k]:null
+ }
+ const total=(rs,k)=>sum(rs.map(r=>r[k]));
+ for(const k of ['l','q','x','v','u','y','b','c'])agg(k,r=>valid(r,k),rs=>total(rs,k));
+ const ratio=(k,a,b,mul=1,check=()=>true)=>agg(k,r=>valid(r,a)&&valid(r,b)&&check(r),rs=>div(total(rs,a)*mul,total(rs,b)));
+ for(const [k,a,b] of [['a','l','v'],['n','q','u'],['z','x','y']])agg(k,r=>valid(r,a)&&valid(r,b),rs=>total(rs,a)+total(rs,b));
+ const all=(...ks)=>r=>ks.every(k=>valid(r,k)),amt=all('l','v');
+ agg('mid',amt,rs=>med(rs.map(r=>r.l+r.v)));agg('avg',amt,rs=>(total(rs,'l')+total(rs,'v'))/rs.length);
+ agg('p',all('l','v','q','u'),rs=>div(total(rs,'l')+total(rs,'v'),total(rs,'q')+total(rs,'u')));
+ for(const [k,c] of [['ls','l'],['share','v']])agg(k,amt,rs=>div(total(rs,c),total(rs,'l')+total(rs,'v')));
+ ratio('lp','l','q');ratio('vp','v','u');ratio('cb','c','b');
+ ratio('lx','l','x',1000,r=>r.x>0||!r.l);ratio('lq','q','x',1000,r=>r.x>0||!r.q);ratio('vx','v','y',1000,r=>r.y>0||!r.v);
+ for(const [a,b,k,c] of [['l','r','rl','r'],['v','s','rv','s'],['q','r','','rq'],['u','s','','su']]){
+  let yes=r=>valid(r,a)&&(r[a]===0||valid(r,b)),wgt=rs=>sum(rs.map(r=>r[a]*(r[b]||0)));
+  if(k)agg(k,yes,wgt);agg(c,yes,rs=>div(wgt(rs),total(rs,a)));
+ }
+ for(const [a,b,c] of [['l','v','t'],['q','u','rt']]){
+  let yes=r=>valid(r,a)&&valid(r,b)&&(!r[a]||valid(r,'r'))&&(!r[b]||valid(r,'s')),wgt=rs=>sum(rs.map(r=>r[a]*(r.r||0)+r[b]*(r.s||0)));
+  if(c==='t')agg('rc',yes,wgt);agg(c,yes,rs=>div(wgt(rs),total(rs,a)+total(rs,b)));
+ }
+ const timed=rows.filter(r=>r.h>0&&finite(r.l));let hours=total(timed,'h');
+ F.missing=rows.filter(r=>r.l>0&&!(r.h>0)).length;
+ for(const [k,v] of Object.entries({hd:timed.length,h:hours,ah:div(hours,timed.length),eff:div(total(timed,'l'),hours),qh:timed.every(r=>finite(r.q))?div(total(timed,'q'),hours):null})){
+   F.cov[k]=timed.length;F.partial[k]=timed.length?v:null;F[k]=F.partial[k];
+ }
+ return F;
+}
+const allStats=d=>shops.map((_,i)=>stats(i,d));
+const ok=(f,k)=>finite(f[k])&&(!isHour(k)||(!f.missing&&f.cov.l===f.N));
+const rank=(arr,k,i)=>ok(arr[i],k)&&arr.filter(z=>ok(z,k)).length>1?arr.filter(z=>ok(z,k)&&z[k]>arr[i][k]+.000001).length+1:null;
+const pairDates=(ds,pi=peer)=>ds.filter(d=>[0,pi].every(i=>finite(row(d,i).l)&&finite(row(d,i).v)));
+function groupDates(ds,how){
+ let map=new Map();
+ for(let d of ds){
+ let key=how==='day'?d:how==='week'?offset(d,-((dow(d)+6)%7)):how==='month'?d.slice(0,7):String(dow(d)||7);
+ if(!map.has(key))map.set(key,[]);map.get(key).push(d)
+ }
+ return [...map.keys()].sort().map(k=>{let part=map.get(k);return {days:part,label:how==='weekdays'?wd[+k%7]:how==='month'?k:md(part[0]),desc:how==='weekdays'?wd[+k%7]+' · '+part.length+' 天':part.length===1?md(part[0])+' '+wd[dow(part[0])]:range(part)+' · '+part.length+' 天',arr:allStats(part)}})
+}
+function anomalies(ds){
+ const out=[];
+ for(const d of ds)shops.forEach((_,i)=>{
+ let r=row(d,i);
+ for(let [a,b,x,stage] of [['l','q','x','直播'],['v','u','y','视频']]){
+ let m=[],price=div(r[a],r[b]);
+ if(r[a]>=100000)m.push('单日超大额，核对活动和单位');
+ if(price>400||price>0&&price<25)m.push('件均价偏离常见票价，核对票型或录入');
+ if((r[a]>0&&r[b]===0)||(r[b]>0&&r[a]===0))m.push('金额与销量有一项为零');
+ if(r[x]===0&&r[a]>0)m.push('有成交但浏览为零，停算千次浏览产出');
+ if(m.length)out.push({d,i,stage,amt:r[a],q:r[b],price,why:m.join('。')})
+ }
+ });return out
+}
+const indices=[0,1,3,5,6,2,4];
+const dset=(a,b)=>selectDays(a,b,week).filter(d=>!omitted.has(d));
+const within=(d,a,b)=>d>=a&&d<=b;
+const commonMsg=(ds,ct)=>ct?('双方同日有完整成交的 '+ct+' 天'+(ds.length!==ct?'，另 '+(ds.length-ct)+' 天不参与差额':'')+'。'):'没有双方都有双渠道成交记录的日期。';
+function counts(k,i,ds){return ds.filter(d=>finite(row(d,i)[k])).length}
+function qtyEffect(a,b,q,p){if(![a[q],b[q],a[p],b[p]].every(finite))return null;return (a[q]-b[q])*(a[p]+b[p])/2}
+function effWins(ds,i){
+ const list=ds.filter(d=>[0,i].every(j=>row(d,j).x>0&&finite(row(d,j).l)));
+ let wins=list.filter(d=>row(d,0).l/row(d,0).x>row(d,i).l/row(d,i).x).length,xwins=list.filter(d=>row(d,0).x>row(d,i).x).length;
+ return {n:list.length,wins,xwins}
+}
+function peak(ds,i,n=2){
+ return ds.filter(d=>finite(row(d,i).l)&&finite(row(d,i).v)).sort((d,e)=>row(e,i).l+row(e,i).v-row(d,i).l-row(d,i).v).slice(0,n)
+}
+
+
+let queue=[];
+const lineNames=[...shops,'同行中位数'];
+function addChart(parts,key,idx,how='day',kind='value',average=false,id='plot',custom=null){
+ const diff=kind==='gap'||kind==='cum',ranking=kind==='rank',unit=ranking?'名':diff&&isRate(key)?'百分点':units(key);
+ const renderVal=v=>!finite(v)?'—':ranking?'第 '+v+' 名':diff?signed(v,isRate(key)?2:0)+' '+unit:fmt(v,key)+(isRate(key)?'':' '+unit);
+ const set=diff?[0]:idx.filter(i=>!(ranking&&i===7));
+ const paths=custom||set.map(i=>{
+ let cum=0;let values=parts.map(o=>{
+   let a=o.arr[i],ref=o.arr[peer];
+   if(ranking)return rank(o.arr,key,i);
+   if(diff){if(!ok(a,key)||!ok(ref,key))return null;let val=(a[key]-ref[key])*(isRate(key)?100:1);if(kind==='cum'){cum+=val;return cum}return average&&totals.includes(key)?val/o.days.length:val}
+   let peers=o.arr.slice(1).filter(s=>ok(s,key)).map(s=>s[key]);
+   let v=i===7?peers.length>1?med(peers):null:ok(a,key)?a[key]:null;
+   return finite(v)&&average&&totals.includes(key)?v/o.days.length:v;
+ });return {i,title:diff?'泡泡 − '+shops[peer]:lineNames[i],values,color:colors[i]};
+ });
+ let q={id,parts,key,kind,unit,renderVal,how,paths,ranking,diff};queue.push(q);
+ let visible=paths.some(p=>p.values.some(finite));
+ return `<div class="legend">${paths.map(p=>`<span>${dot(p.color)}${p.title}${p.values.some(finite)?'':' · 缺数据'}</span>`).join('')}<span class="unit">${average&&totals.includes(key)?'日均 · ':''}${unit}</span></div><div id="${id}" class="plot" aria-label="${nameMap[key]}趋势" role="img" tabindex="0">${visible?'':`<div class="empty">${isHour(key)?'缺少对应日期的时长，无法计算每小时产出。':'当前条件下没有足够的可比数据。'}<br>${isHour(key)?btn('preset','查看早期记录','early','link'):'可更换时间或对比门店'}</div>`}</div>`
+}
+const dot=color=>`<i class="dot" style="background:${color}"></i>`;
+const svgText=(x,y,t,align='middle',color='#79829a',sz=11)=>`<text x="${x}" y="${y}" text-anchor="${align}" fill="${color}" font-size="${sz}">${t}</text>`;
+function plot(q){
+ let el=$('#'+q.id);if(!el)return;
+ const {parts,paths,ranking,diff,unit,renderVal}=q,vals=paths.flatMap(p=>p.values).filter(finite);
+ if(!vals.length)return;
+ const W=el.clientWidth,H=el.clientHeight;if(W<90)return;
+ const n=parts.length,mini=W<540,L=mini?45:56,R=24,T=16,B=30,A=W-L-R,D=H-T-B;
+ let lo=ranking?1:Math.min(0,...vals),hi=ranking?Math.max(2,...vals):Math.max(0,...vals),ticks=ranking?hi-1:4;
+ if(!ranking){let raw=(hi-lo)/4||1,base=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*base>=raw)*base;
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;ticks=Math.round((hi-lo)/step)}
+ const x=j=>L+(n>1?j/(n-1):.5)*A,y=v=>T+D*(ranking?(v-lo)/(hi-lo):(hi-v)/(hi-lo));
+ const f=v=>ranking?v:unit==='%'?num(v*100,Math.abs(v*100%1)>.0001?1:0)+'%':Math.abs(v)>=10000?num(v/10000,Math.abs(v%10000)>0?1:0)+'万':num(v,Math.abs(v%1)>.001?Math.abs(v)<1?2:1:0);
+ let out=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><linearGradient id="g${q.id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#7c5aeb" stop-opacity=".16"/><stop offset="1" stop-color="#7c5aeb" stop-opacity=".01"/></linearGradient></defs>`;
+ if(q.how==='day'&&n>7&&n<=50)parts.forEach((o,j)=>{if((o.days||[]).length===1&&weekend(o.days[0]))out+=`<rect x="${Math.max(L,x(j)-A/(n-1)*.5)}" y="${T}" width="${A/(n-1)*(j===0||j===n-1?.5:1)}" height="${D}" fill="#f7f7fb"/>`});
+ if(q.how==='event'||q.how==='day'&&page===0)parts.forEach((o,j)=>{if(o.event||q.how==='day'&&o.days.length===1&&['2026-12-18','2026-12-19'].includes(o.days[0])){
+ let left=j===0?L:(x(j)+x(j-1))/2,right=j===n-1?L+A:(x(j)+x(j+1))/2;
+ out+=`<rect x="${left}" y="${T}" width="${right-left}" height="${D}" fill="#eee9ff"/>`}});
+ for(let j=0;j<=ticks;j++){
+ let v=lo+j*(hi-lo)/ticks;if(Math.abs(v)<1e-7)v=0;
+ out+=`<path d="M${L} ${y(v)}h${A}" stroke="${!v?'#bbc2d1':'#e4e7ef'}" stroke-dasharray="${!v?'0':'3 3'}"/>`+svgText(L-8,y(v)+4,f(v),'end')
+ }
+ const count=Math.min(n,Math.max(2,Math.floor(A/(q.how==='month'?72:mini?54:61))+1));
+ for(let j=0;j<count;j++){const k=Math.round(j*(n-1)/(count-1||1));out+=svgText(x(k),H-8,parts[k].label,k===n-1&&q.how==='month'?'end':'middle')}
+ for(const p of [...paths].reverse()){
+  let vs=p.values,pts=[];
+  function flush(){
+   if(!pts.length)return;
+   let d='M'+pts.map(t=>x(t)+' '+y(vs[t])).join(' L');
+   if(!p.i&&pts.length>1&&!ranking&&paths.length<=2)out+=`<path d="${d} L${x(pts[pts.length-1])} ${y(0)} L${x(pts[0])} ${y(0)} Z" fill="url(#g${q.id})"/>`;
+   out+=`<path d="${d}" stroke="${p.color}" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="${p.i===0?2.9:2.1}" ${p.dashed||p.i===7?'stroke-dasharray="5 4"':''}/>`;
+   for(let t of pts)if(n<39&&paths.length<=3||pts.length===1||t===n-1||vs[t]===Math.max(...vs.filter(finite))&&n<70)out+=`<circle cx="${x(t)}" cy="${y(vs[t])}" r="${t===n-1||pts.length===1?3.8:2.5}" stroke="#fff" stroke-width="1.15" fill="${p.color}"/>`;
+   pts=[]
+  }
+  for(let j=0;j<n;j++){if(finite(vs[j]))pts.push(j);else flush()}flush()
+ }
+ el.innerHTML=out+'<g id="cursor'+q.id+'"></g></svg>';
+ const tip=$('#tooltip');let point=0;
+ function detail(j){
+  point=Math.min(n-1,Math.max(0,j));j=point;const rect=el.getBoundingClientRect();
+  const cursor=$('#cursor'+q.id);
+  cursor.innerHTML=`<path d="M${x(j)} ${T}v${D}" stroke="#737589" stroke-dasharray="3 3"/>`+paths.map(p=>finite(p.values[j])?`<circle cx="${x(j)}" cy="${y(p.values[j])}" r="4.5" stroke="white" stroke-width="2" fill="${p.color}"/>`:'').join('');
+  tip.innerHTML='<b>'+parts[j].desc+'</b>'+paths.map(p=>`<div class="between"><span>${dot(p.color)}${p.title}</span><strong>${renderVal(p.values[j])}</strong></div>`).join('');
+  tip.hidden=false;let tx=rect.left+x(j);tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-8,tx+tip.offsetWidth+12>innerWidth?tx-tip.offsetWidth-12:tx+12))+'px';
+  tip.style.top=Math.max(8,Math.min(innerHeight-tip.offsetHeight-8,rect.top+12))+'px';
+ }
+ el.onpointermove=el.onpointerdown=e=>detail(Math.round((e.clientX-el.getBoundingClientRect().left-L)*(n-1)/A));
+ el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();detail(point+(e.key==='ArrowLeft'?-1:1))}};
+ el.onpointerleave=el.onblur=()=>{tip.hidden=true;const c=$('#cursor'+q.id);if(c)c.innerHTML=''};
+}
+function chartRows(q){
+ return [[nameMap[q.key]+' · '+q.unit,...q.paths.map(p=>p.title)],...q.parts.map((o,j)=>[o.desc,...q.paths.map(p=>q.renderVal(p.values[j]))])]
+}
+function spark(ds,i,k){
+ let vs=ds.map(d=>stats(i,[d])[k]),max=Math.max(1,...vs.filter(finite)),path='';
+ for(let j=0;j<vs.length;j++)if(finite(vs[j]))path+=(finite(vs[j-1])?'L':'M')+(j*92/Math.max(vs.length-1,1)).toFixed(1)+' '+(32-vs[j]/max*28).toFixed(1)+' ';
+ return `<svg width="92" height="36" viewBox="0 0 92 36" aria-hidden="true"><path d="${path}" fill="none" stroke="#8469df" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+}
+
+
+const pages=['经营诊断','趋势与排行','两期对比','实账与估算','同行打法','数据核对','活动追踪'];
+const btn=(act,title,v='',cls='soft')=>`<button class="${cls}" data-act="${act}" data-v="${esc(v)}">${title}</button>`;
+const link=(act,title,v='')=>btn(act,title,v,'link');
+const sel=(id,dict,val,title='筛选')=>`<select id="${id}" aria-label="${title}">${options(dict,val)}</select>`;
+const seg=(act,map,now)=>'<div class="seg">'+Object.entries(map).map(([k,v])=>btn(act,v,k,k==now?'on':'')).join('')+'</div>';
+const head=(title,actions='')=>`<div class="between head"><h2>${title}</h2><div class="row">${actions}</div></div>`;
+const hint=t=>`<p class="hint">${t}</p>`,warn=t=>`<div class="warn">${icon('warn',17)}<div>${t}</div></div>`;
+const box=(html,cls='')=>`<section class="box ${cls}">${html}</section>`;
+const table=(hd,rows)=>`<div class="scroller"><table><thead><tr>${hd.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.hi?'own':''}">${r.map(c=>'<td>'+c+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`;
+const own=(r,hi=true)=>Object.assign(r,{hi}),tint=(v,s)=>`<span class="${clr(v)}">${s}</span>`;
+const nameBtn=i=>link('detail',dot(colors[i])+shops[i],i);
+const diffText=(x,y,k)=>finite(x)&&finite(y)?tint(x-y,delta(x,y,k)):'—';
+const rel=(x,y,k)=>!finite(x)||!finite(y)?'—':isRate(k)?diffText(x,y,k):y===0?x===0?'持平':'从零增加':tint(x-y,deltaPct(change(x,y)));
+const metricList=ks=>Object.fromEntries(ks.map(k=>[k,nameMap[k]])),peerList=Object.fromEntries(shops.slice(1).map((s,i)=>[i+1,s]));
+const dateField=(id,val)=>`<input id="${id}" type="date" value="${val}" aria-label="${id==='d1'?'开始日期':'结束日期'}" min="${first}" max="${last}">`;
+const launch=(title,sub,action='')=>`<div class="between launch"><div><h1>${title}</h1>${hint(sub)}</div>${action}</div>`;
+const subNav=(keys,k,act='metric')=>`<div class="row pills">${keys.map(t=>btn(act,nameMap[t],t,k===t?'selected':'')).join('')}</div>`;
+function controls(){
+ const presets={7:'近 7 天',30:'近 30 天',early:'早期',all:'全期'};
+ let current=end===last?(start===offset(last,-6)?7:start===offset(last,-29)?30:start===first?'all':''):start===first&&end==='2026-11-29'?'early':'';
+ return `<div class="between filter"><div class="row">${btn('dates',icon('cal',16)+start.replaceAll('-','.')+' – '+end.slice(start.slice(0,4)===end.slice(0,4)?5:0).replaceAll('-','.')+icon('chev',14),'','date')}${seg('preset',presets,current)}</div><div class="row">${sel('week',weekText,week,'按星期筛选')}<label class="ref">对比 ${sel('peer',peerList,peer,'对比门店')}</label>${btn('omit',omitted.size?'已排除 '+omitted.size+' 天':'排除日期','','soft')}${link('reset','重置')}</div></div>`
+}
+function render(top=false){
+ $('#tooltip').hidden=true;queue=[];
+ days=dset(start,end);
+ $('#nav').innerHTML=[0,6,1,2,3,4,5].map(j=>btn('page',pages[j],j,j===page?'current':'')).join('');
+ $('#tools').innerHTML=btn('help',icon('help',19)+'<span>口径</span>','','ghost')+btn('share','复制链接','','primary');
+ $('#source').textContent='只读分享 · 同行数据'+'　截至 '+last;
+ $('#filters').innerHTML=[4,6].includes(page)?'':controls();
+ $('#body').innerHTML=!days.length&&![4,6].includes(page)?box('当前筛选没有日期。'+link('reset','恢复近 30 天')):[home,trends,period,revenue,cases,quality,eventPage][page]();
+ queue.forEach(plot);
+ if(top){window.scrollTo(0,0);$('#nav .current')&&$('#nav .current').scrollIntoView({block:'nearest',inline:'nearest'})}
+}
+function kpi(k,i,ds,a,b){
+ let report=finite(a[k])&&finite(b[k]),v=report?a[k]:stats(0,days)[k];
+ return `<button class="kpi" data-act="go" data-v="${k}"><div class="row">${icon(k==='rc'?'t':k,18)}${k==='rc'?'表内折算额':k==='a'?'双渠道成交额':nameMap[k]}<span>元</span></div><div class="between"><b>${fmt(v,k)}</b>${spark(report?ds:days,0,k)}</div><div class="row tiny">${report?shops[i]+' '+fmt(b[k],k)+'　'+diffText(v,b[k],k):'泡泡所选时段 · 对照缺数据'}</div></button>`;
+}
+function standings(list,k){
+ const vals=list.filter(a=>ok(a,k)).sort((a,b)=>b[k]-a[k]),missing=list.filter(a=>!ok(a,k));
+ const ceiling=Math.max(1,...vals.map(a=>a.a));
+ return head('各店成交结构',link('go','更多指标 ↗','a'))+`<div class="legend">${dot('#6951d5')}直播　${dot('#40b49f')}短视频<span class="unit">万元</span></div>`+
+ vals.map((a,j)=>`<button class="rank" data-act="detail" data-v="${a.i}"><span class="rankname"><i>${rank(list,k,a.i)||'·'}</i>${shops[a.i]}</span><span class="track"><i style="width:${a.l/ceiling*100}%"></i><i style="width:${a.v/ceiling*100}%"></i></span><b>${num(a.a/1e4,2)}</b></button>`).join('')+
+ hint('仅列出 '+days.length+' 天成交齐全的门店。'+(missing.length?'暂缺 '+missing.map(f=>shops[f.i]+' '+f.cov.a+'/'+f.N).join('、')+'。':''))+
+ (list[5].dates.includes('2026-12-27')&&div(row('2026-12-27',5).v,row('2026-12-27',5).u)>400?`<div class="caution">四分之一有峰值和疑点。${link('odd','排除 12/25、27')}</div>`:'')
+}
+function home(){
+ let i=peer,nm=shops[i],ds=pairDates(days),a=stats(0,ds),b=stats(i,ds),g=allStats(days),full=ds.length;
+ const lead=full?(a.a>b.a?'领先':a.a<b.a?'落后':'持平'):'暂无同日对比';
+ const gap=full?a.a-b.a:null,d1=a.l-b.l,d2=a.v-b.v;
+ let title=full?'泡泡比 '+nm+(gap?' '+(gap>0?'多卖 ':'少卖 ')+cash(Math.abs(gap)):' 成交持平'):'泡泡与 '+nm+' 缺少同日成交记录';
+ const action=full?`<span class="pill">${a.a===b.a?'成交持平':b.a?deltaPct(change(a.a,b.a)):'基期为零'}</span>`:btn('preset','查看早期','early');
+ let brief=full?'直播 '+signed(d1)+' 元，短视频 '+signed(d2)+' 元。'+commonMsg(days,ds.length)+(ds.includes('2026-12-18')&&ds.includes('2026-12-19')?'含泡泡 12/18、19 两天大场。':''):'当前先展示泡泡和有记录的门店。可以换一家对比，或查看早期记录。';
+ let cards=['a','l','v','rc'].map(k=>kpi(k,i,ds,a,b)).join('');
+ let lines=addChart(groupDates(days,'day'),homeKey==='cum'?'a':homeKey,[0,i],'day',homeKey==='cum'?'cum':'value');
+ let chart=head('逐日成交走势',seg('home',{a:'整体',l:'直播',v:'视频',cum:'累计差额'},homeKey))+lines+`<div class="between footnote">${hint(homeKey==='cum'?'从所选首日累计泡泡减对手的同日成交差额，缺任一店的日期跳过。':'灰底为周末。浅紫底为泡泡已确认的大场。缺记录处断开。')}${link('go','更多折线 →',homeKey==='cum'?'a':homeKey)}</div>`;
+ let sub=launch(title,brief,`<div class="row">${action}${btn('page','活动追踪',6,'soft')}${btn('page','运营建议 →',4,'soft')}</div>`);
+ let focus=full?diagnose(a,b,ds):box(head('可用的单项记录')+table(['门店','直播额天数','视频额天数','直播销量天数','视频销量天数'],[0,i].map(j=>[shops[j],...['l','v','q','u'].map(k=>counts(k,j,days)+' / '+days.length)]))+hint('缺一项不能合计。'+link('page','核对各家数据',5)));
+ return sub+'<div class="kpis">'+cards+'</div><div class="columns big">'+box(chart)+box(standings(g,'a'))+'</div>'+focus+
+ hint('此页核销折算额只表示成交额乘手填率的结果。泡泡实际核销请看“实账与估算”。全店收入还受线下、办卡、跨期到店等影响。'+link('page','查看实账与估算',3));
+}
+function diagnose(a,b,ds){
+ let nm=shops[peer],n=ds.length;
+ const matrix=[['周一至周四',ds.filter(d=>dow(d)>0&&dow(d)<5)],['周五',ds.filter(d=>dow(d)===5)],['周六',ds.filter(d=>dow(d)===6)],['周日',ds.filter(d=>!dow(d))],['合计',ds]].filter(([k,l])=>l.length).map(([k,l])=>{
+ let x=stats(0,l),y=stats(peer,l);
+ return own([k,l.length,money(x.a),money(y.a),...['l','v','a'].map(k=>diffText(x[k],y[k],k))],k==='合计')
+ });
+ const e=effWins(ds,peer),peakDays=peak(ds,0),tail=ds.slice(-7),v=stats(0,tail),u=stats(peer,tail),t=stats(0,peakDays),rem=ds.filter(d=>!peakDays.includes(d)),x=stats(0,rem),y=stats(peer,rem);
+ const win=ds.filter(d=>row(d,0).l+row(d,0).v>row(d,peer).l+row(d,peer).v).length;
+ const sentence=(h,body,linkTxt,act,val)=>`<div class="fact"><h3>${h}</h3><p>${body}</p>${link(act,linkTxt+' →',val)}</div>`;
+ let facts=sentence('视频成交差额 '+signed(v.v-u.v)+' 元',range(tail)+' 的 '+tail.length+' 个可比日，泡泡视频 '+cash(v.v)+'，'+nm+' '+cash(u.v)+'。泡泡有 '+tail.filter(d=>row(d,0).v<row(d,peer).v).length+' 天落后。','查看视频走势','go','v')+
+ (e.n?sentence('直播千次浏览产出胜出 '+e.wins+' / '+e.n+' 天','在双方浏览都大于零的日期中，泡泡有 '+e.xwins+' 天直播浏览更多。扩大触达后，需要重新验证新增流量能否带来成交。','对比浏览效率','go','lx'):sentence('直播浏览暂不可比','需要同一天的成交额和大于零的浏览量。','查看数据覆盖','page',5))+
+ (n>=6?sentence('泡泡最高两天占 '+pct(div(t.a,a.a)),peakDays.map(md).join('、')+' 两天合计 '+cash(t.a)+'。两家都排除这两天后，剩余 '+rem.length+' 天泡泡与 '+nm+' 差额为 '+signed(x.a-y.a)+' 元。','同时排除这两天','omitPeak',peakDays.join(',')):sentence('共 '+n+' 个可比日','样本较少，建议扩大到相同星期构成的两个周期。','切换到两期对比','page',2));
+ const decomposition=[['直播','l','q','lp'],['视频','v','u','vp']].map(([label,k,q,p])=>{
+ let z=qtyEffect(a,b,q,p);return [label,num(a[q]),num(b[q]),fmt(a[p],p),fmt(b[p],p),tint(z,signed(z)),finite(z)?tint(a[k]-b[k]-z,signed(a[k]-b[k]-z)):'—',diffText(a[k],b[k],k)]});
+ return box(head('差距集中在哪些日子',link('page','比较两个时段',2))+`<div class="facts">${facts}</div>`)+
+ box(head('分星期看成交差额',`<span class="muted">泡泡成交领先 ${win} / ${n} 天</span>`)+table(['星期','天数','泡泡成交',''+nm+' 成交','直播差额','视频差额','合计差额'],matrix)+hint('单位为元。所有差额按泡泡减去 '+nm+' 计算。泡泡日成交中位数 '+cash(a.mid)+'，对方 '+cash(b.mid)+'。'))+
+ box(head('销量和价格各影响了多少',link('go','对比客单价','vp'))+table(['渠道','泡泡销量','对方销量','泡泡件均价','对方件均价','销量影响 / 元','价格影响 / 元','成交差额 / 元'],decomposition)+hint('销量影响等于双方销量差乘双方件均价的平均值。价格影响等于件均价差乘双方销量的平均值。两项相加等于成交差额，显示值取整。不同票型和活动也会改变均价，不能据此判定降价效果。'))
+}
+
+
+const metricSelect=(id,key)=>sel(id,metricList(Object.keys(nameMap)),key,'选择指标');
+const labelCell=(s,k)=>!finite(s[k])?'—':fmt(s[k],k)+(isHour(k)&&!ok(s,k)?' *':'');
+function trendInfo(k){
+ if(isHour(k))return '时长按十进制小时。按有时长且有直播额的记录计算，每小时成交额等于配对成交总额除以对应总时长。星号标出有成交缺时长或成交不齐的样本，仅供参考，排名及折线不使用。';
+ if(isRate(k)&&!['ls','share'].includes(k)||['rc','rl','rv'].includes(k))return '原表核销率由人工填写。默认按各渠道成交额加权，另列销量加权作参考。没有成交的日期不单独显示核销率。';
+ if(['y','v','b','c','cb','vx','u','vp','share'].includes(k))return '投稿达人按每日人数相加，同一人跨日可重复。视频可能跨日带来下单，成交与当日浏览之比不能当成购买转化率。';
+ if(['x','lx','lq'].includes(k))return '千次浏览产出按总成交额或总销量除以总浏览量再乘 1,000。浏览量不代表独立观看人数，有成交却零浏览的时段不参与效率排名。';
+ return '同一门店所选日期须全部具备该指标所需记录。双渠道为直播和视频合计，客单价按金额除以销量计算，代表件均价。'
+}
+function trendDays(){
+ if(!pairOnly)return days;
+ return days.filter(d=>[0,peer].every(i=>ok(stats(i,[d]),metric)))
+}
+function trendTable(arr,ks){
+ let k=sortBy||metric;
+ const rows=[...arr].sort((a,b)=>(finite(b[k])?1:0)-(finite(a[k])?1:0)||(asc?1:-1)*(a[k]-b[k])||a.i-b.i);
+ let headers=['门店',...ks.map(t=>link('sort',nameMap[t]+(t===k?(asc?' ↑':' ↓'):''),t)),'有效天数'];
+ return table(headers,rows.map(s=>own([nameBtn(s.i),...ks.map(t=>labelCell(s,t)),s.cov[metric]+' / '+s.N],!s.i)));
+}
+function trends(){
+ const ks=themes[groupName][1].split(' '),ds=trendDays(),arr=allStats(ds),home=arr[0],other=arr[peer];
+ let toggles=`<div class="row chips">${lineNames.map((v,i)=>btn('line',dot(colors[i])+v,i,seriesSet.has(i)?'chosen':'off')).join('')}${link('allLines','全选')}${link('fewLines','仅看两店')}</div>`;
+ let show=gran!=='day'&&totals.includes(metric)&&mode!=='rank';
+ let avail=arr.filter(s=>ok(s,metric)),ab=rank(arr,metric,0);
+ const tab=seg('theme',Object.fromEntries(Object.entries(themes).map(([k,v])=>[k,v[0]])),groupName);
+ const desc=arr[0].N+' 天 · '+(ab?'泡泡在 '+avail.length+' 家中排名第 '+ab:'暂无可比名次')+'　泡泡 '+labelCell(home,metric)+'　'+shops[peer]+' '+labelCell(other,metric);
+ let left=launch('趋势与排行',desc,tab);
+ let compare=mode==='gap'?hint('按泡泡减去 '+shops[peer]+' 计算。正数表示泡泡数值更高。'):toggles;
+ let graph=addChart(groupDates(ds,gran),metric,[...seriesSet],gran,mode,viewAvg&&show);
+ let tableBlock=box(head('七家门店 · '+themes[groupName][0],link('export','导出全部指标'))+trendTable(arr,ks)+hint('点击列名排序或点击门店查看逐日数据。有效天数对应「'+nameMap[metric]+'」'+(isHour(metric)?'的时长样本':'所需的源数据')+'。表中为筛选期指标，日均开关只影响折线。'));
+ let roll=groupDates(ds,'week').map(o=>[o.desc,...indices.map(i=>labelCell(o.arr[i],metric))]);
+ return left+box(subNav(ks,metric)+head(nameMap[metric],seg('gran',{day:'按日',week:'按周',month:'按月',weekdays:'按星期'},gran)+sel('mode',{value:'数值',rank:'名次',gap:'两店差额'},mode,'折线模式')+(show?seg('avg',{sum:'合计',avg:'日均'},viewAvg?'avg':'sum'):'')+btn('common',pairOnly?'✓ 已限双方有效日':'只看双方有效日','',pairOnly?'primary':'soft'))+compare+graph+`<div class="between footnote">${hint('按周以周一开始。每个时间点按该组日期独立计算，缺数据处断开。')}${link('chartRows','查看数值和导出')}</div>`+hint(trendInfo(metric)))+tableBlock+
+ (isHour(metric)?box(head('开播记录覆盖',btn('preset','查看早期','early'))+table(['门店','已填时长 > 0','有成交缺时长','累计小时','开播日均小时','每小时成交 / 元','每小时销量'],arr.map(s=>own([nameBtn(s.i),s.cov.h,s.missing,...['h','ah','eff','qh'].map(k=>labelCell(s,k))],!s.i)))+hint('空白时长无法判断是否开播。没有正时长的门店不计算小时产出。')):'')+
+ box(head('分周看'+nameMap[metric],`<span class="muted">${units(metric)}</span>`)+table(['有效日期',...indices.map(i=>shops[i])],roll)+hint('时间范围两端可能不足一周。对照不同天数可选日均成交额，或选择两个完整周期。'))
+}
+function priorDates(){
+ if(prior)return prior;
+ let n=datesOf(start,end).length;return [offset(start,-n),offset(start,-1)]
+}
+function periodData(){
+ let [a,b]=priorDates(),old=dset(a,b),curr=days,x=allStats(old),y=allStats(curr);
+ let headers=['指标','泡泡前期','泡泡本期','泡泡变化',shops[peer]+' 前期',shops[peer]+' 本期','对方变化','本期名次'];
+ let keys=Object.keys(nameMap);
+ let rows=keys.map(k=>[nameMap[k]+'（'+units(k)+'）',labelCell(x[0],k),labelCell(y[0],k),rel(y[0][k],x[0][k],k),labelCell(x[peer],k),labelCell(y[peer],k),rel(y[peer][k],x[peer][k],k),rank(y,k,0)||'—']);
+ return {x,y,a,b,old,curr,keys,rows,headers}
+}
+function period(){
+ let {x,y,a,b,old,curr,keys,rows,headers}=periodData();
+ let n=Math.max(old.length,curr.length),dataRows=Array.from({length:n},(_,i)=>({label:'第'+(i+1)+'天',desc:'前期 '+(old[i]?md(old[i]):'—')+' · 本期 '+(curr[i]?md(curr[i]):'—')}));
+ let custom=[0,peer].flatMap(i=>[curr,old].map((l,j)=>({i,color:colors[i],dashed:!!j,title:shops[i]+(j?' 前期 · 虚线':' 本期'),values:dataRows.map((_,z)=>l[z]?stats(i,[l[z]])[cmp]:null)})));
+ const grid=indices.map(i=>own([nameBtn(i),labelCell(x[i],cmp),labelCell(y[i],cmp),rel(y[i][cmp],x[i][cmp],cmp),rank(x,cmp,i)||'—',rank(y,cmp,i)||'—',x[i].cov[cmp]+'/'+old.length,y[i].cov[cmp]+'/'+curr.length],!i));
+ return launch('两期对比','本期 '+start+' 至 '+end+'（'+curr.length+' 天）　前期 '+a+' 至 '+b+'（'+old.length+' 天）',btn('dates','自选两期','pair')+seg('period',{7:'两周对比',14:'两个 14 天',28:'两个 28 天'},0))+
+ (old.length!==curr.length||a<first||!old.length||b>=start?warn('两期天数不同、区间重叠或超出记录范围。请核对日期，选择日均指标，缺数据的项目不计算增幅。'):'')+
+ box(head('同期走势',metricSelect('cmp',cmp))+addChart(dataRows,cmp,[],'pair','value',false,'plot',custom)+hint('按筛选后日期的先后顺序对齐。悬停可见实际日期。'+trendInfo(cmp))+table(['门店','前期','本期','变化','前期名次','本期名次','前期天数','本期天数'],grid))+
+ box(head('泡泡与 '+shops[peer]+' 的全部指标',link('exportPeriods','导出两期对比'))+table(headers,rows.map((r,j)=>own(r,keys[j]===cmp)))+hint('比例类变化显示百分点，其他指标显示相对前期变化。时长项带 * 表示部分样本。'))
+}
+function memberModel(){
+ let [families,p0,p1,price,credit]=funnel;
+ let extra=families*(p1-p0)/100;
+ return box(head('泡泡专用　到店升卡多带来多少钱','<span class="pill">独立试算</span>')+
+ hint('下面是独立的示例，未计入上表。用实际可办卡的非会员家庭作分母。升级只计算补差额，避免把门票抵扣部分重复计入。')+
+ `<div class="sim row">${['可办卡家庭数','原办卡率 %','目标办卡率 %','平均卡面金额','平均抵扣票款'].map((n,j)=>'<label>'+n+field('step'+j,funnel[j],'short',j===1||j===2?100:1e6)+'</label>').join('')}${btn('runFunnel','计算增量','','primary')}</div><div class="evidence">预计新增办卡 <b>${num(extra,1)} 组</b>，每组补差 <b>${money(price-credit)} 元</b>，当期收款变化 <b>${signed(extra*(price-credit),2)} 元</b>。</div>`+
+ hint('不把销量当成到店家庭数。办卡收款与会计确认收入需分开。此处未扣除后续履约、活动和获客成本。'))
+}
+
+function quality(){
+ const arr=allStats(days),issues=anomalies(days);
+ let columns=['l','h','q','r','x','v','u','s','y','b','c'];
+ const grid=indices.map(i=>own([nameBtn(i),...columns.map(k=>{let n=counts(k,i,days);return `<span class="cell ${n===days.length?'good':n?'some':'none'}">${n} / ${days.length}</span>`})],!i));
+ return launch('数据核对','数据来源　'+esc(meta.name)+'　·　有成交记录的日期范围 '+first+' 至 '+last,'')+
+ box(head('各字段有记录的天数',link('export','导出七店汇总'))+table(['门店',...columns.map(k=>fields[keys.indexOf(k)])],grid)+hint('计数包含手填的 0，空白不计。点击门店可查看逐日原始数据，或导出明细。')+
+ (counts('l',4,days)===0?warn('所选日期心跳没有直播成交记录，未将其他门店数据移入。'+link('history','查看心跳早期记录')):'')+
+ (counts('u',2,days)>0&&counts('v',2,days)===0?hint('玩力视频销量保留在原列。缺少视频成交额时不计算视频客单价。火花缺视频销量时，保留已记录的成交和核销数据。'):'')+
+ ((meta.notes||[]).length?warn(meta.notes.slice(0,6).map(esc).join('。')):'') )+
+ box(head('待复核的记录',btn('clear','恢复所有日期'))+hint('标记单渠道成交 ≥ 10 万、件均价低于 25 或高于 400 元、零销量或浏览与成交矛盾的记录。高价套餐或大场也可能是真实数据，请核对后再判断。排除影响所有品牌的同一天。')+
+ (issues.length?table(['日期','门店','渠道','成交额','销量','件均价','复核原因','操作'],issues.map(e=>[e.d,shops[e.i],e.stage,money(e.amt),num(e.q),num(e.price,2),e.why,link('omitPeak','排除当日',e.d)])):hint('当前未检出上述异常。'))+hint('已排除 '+([...omitted].join('、')||'0 天')+'。'))+
+ box(head('数据来源与口径',link('help','口径说明'))+`<p>使用抖音来客后台手工统计的 Sheet1。读取 AL 至 DQ 的分渠道原始值，忽略前方公式与小时成交缓存。缺一渠道不合计，分渠道指标独立显示。10 月至次年 1 月按星期与相邻日期识别 11.3、12.1 等简写。</p><p>当前是只读分享版。时间、店铺筛选和试算参数只影响本次浏览，不会修改原始数据。</p>`)
+}
+
+
+function cases(){
+ const card=(n,title,observation,lesson)=>box(`<p class="eyebrow">${n}</p><h2>${title}</h2><p>${observation}</p><div class="evidence">${lesson}</div>`);
+ const title=launch('先守住直播的成交效率，再补视频和到店转化','随附表固定复盘 · 2026/11/30 至 12/29。以下案例保留首次分析时的数字，不随筛选变化。筛选后请在其他页面查看对应指标。',btn('page','返回动态诊断',0));
+ const tabs=seg('plan',{dbj:'同客群 · DBJ',premium:'中高端两店',other:'其他同行',actions:'两周试验计划'},activePlan);
+ const weekly=box(head('连续四个完整周的视频成交额','<span class="muted">万元 · 周一到周日</span>')+
+ table(['门店','11/30 – 12/06','12/07 – 13','12/14 – 20','12/21 – 27','第 4 周与第 1 周'],[['超级泡泡',42207,42324,38539,24218],['DBJ',37800,8800,19300,102100],['火花',17900,22700,56700,88200],['莫多奇',100200,74100,155700,166000],['四分之一',118200,89800,90200,180500]].map(([n,...v],j)=>own([n,...v.map(x=>num(x/10000,2)),rel(v[3],v[0],'v')],j===0)))+hint('四分之一最后一周包含 12/27 待核对值。最后两天 12/28、29 不满一周，未混入周对比。'));
+ const all=box(head('从线上成交到到店，先看每家的渠道组合')+table(['品牌','成交 / 万','直播 / 万','视频 / 万','视频占比','投稿 / 条','达人日次','核销折算 / 万'],[
+ own(['超级泡泡','50.20','34.31','15.89','31.7%','284','114','6.58']),['DBJ','51.30','32.35','18.95','36.9%','531','320','6.78'],['火花','52.55','32.25','20.30','38.6%','411','141','10.99'],['四分之一','102.88','52.91','49.97','48.6%','667','362','15.72'],['莫多奇','86.54','30.61','55.93','64.6%','876','406','16.55']])+hint('按门店分组，表内双渠道成交额齐全才展示。各品牌客群、面积、票型和投入不同，这张表不能衡量坪效、利润或真实营收排名。'));
+ const sections={
+ dbj:()=>box(head('先看 12 月 23 日，视频差距从这里拉开',link('jump','看这两周的变化 →','weekly'))+
+ `<p>11/30 至 12/22，泡泡视频成交累计比 DBJ 多 <b>62,537 元</b>。12/23 至 29 连续 7 天落后，合计少 <b>93,154 元</b>。这 7 天泡泡直播还多卖 12,600 元，两个渠道合计少卖 80,554 元。</p>`+
+ table(['门店与日期','投稿达人日次','投稿条数','视频内容浏览','视频销量','视频成交 / 元'],[own(['泡泡 · 12/16 – 22',56,101,'60,900',285,'37,311']),own(['泡泡 · 12/23 – 29',13,53,'2,700',189,'25,646']),['DBJ · 12/16 – 22',61,119,'61,700',228,'21,200'],['DBJ · 12/23 – 29',170,244,'369,700','1,421','118,800']])+
+ `<div class="evidence"><h3>优先回查 12/23、24 两天的视频</h3><p>DBJ 两天投稿 78 条、浏览 35.29 万次，随后 12/25 至 27 视频卖出 81,700 元。泡泡相同三天卖出 10,530 元。先查两家是否换了主推套餐、达人、优惠和投放。浏览与下单可能跨日，这个时间顺序提供了线索，无法确认哪条视频带来成交。</p></div>`)+
+ '<div class="columns">'+card('01　常态直播','周一至周四少卖 7.93 万元','18 个周一至周四，泡泡直播成交 6.12 万，DBJ 为 14.05 万。浏览量分别为 7,517 和 65,600。整个 30 天里，双方均有正浏览的 26 天，泡泡千次浏览成交额有 26 天更高。','先记录直播时长、开播时段和同城曝光，区分开播少与每小时进人少。固定票价和主播，在同一星期测试预热视频。')+
+ card('02　同客群定价','跟到 DBJ 的直播均价，需要多卖约 39%','泡泡直播件均价 94.34 元，DBJ 为 68.02 元。若件均价降至对方水平，要多卖约 38.7% 才能维持当前直播成交额。视频从 134.19 元降到 86.37 元，则需要多卖约 55.4%。','这是维持成交额的算术门槛，未考虑票型、核销、获客成本和办卡。对比同一票型，用每组到店家庭贡献判断优惠是否值得。')+'</div>'+
+ card('03　到店价值','周末视频的短板主要在成交规模','8 个周末日，泡泡视频成交 51,861 元，DBJ 为 75,700 元。金额加权核销率分别为 14.14% 和 14.47%。周一至周五的全部双渠道折算额则为 4,917 元和 12,303 元。','对周中下单的家庭，追踪首个周末和第二个周末的到店、退款和升卡。周中填 0 可能是尚未到店，不能按流失处理。'),
+ premium:()=>'<div class="columns">'+card('莫多奇　2–8 岁 · 中高端','看视频如何带动周末成交','30 天泡泡直播比莫多奇多卖 3.70 万，视频却少 40.04 万。莫多奇视频在 29 天超过泡泡，周末成交的 79.8% 来自视频，泡泡只有 23.0%。','12/17、18 莫多奇投稿 90 条，获 69.56 万次浏览，随后周末视频成交 8.86 万。可测试周四、五分批发布周末攻略，同时跟踪下周核销。')+
+ card('四分之一　2–8 岁 · 中高端','高价先看套餐内容，再看销量','12/25 直播 22.92 万元、738 份。12/27 视频 9.90 万元、42 份，折合 2,357 元一份。两天一共贡献该店 34.9% 的成交。','同时去掉这两天，四分之一视频件均价 238 元，莫多奇 184 元，泡泡 134 元。核实是否含年卡或多次票。可借鉴家庭套餐的价值表达，避免直接照搬价格。')+'</div>'+
+ box(head('去掉同两天，领先门店会变',link('jump','按这 28 天对比 →','sensitive'))+table(['门店','原 30 天 / 万','排除 12/25、27 后 / 万','其中直播 / 万','其中视频 / 万'],[['四分之一','102.88','66.96','28.82','38.14'],['莫多奇','86.54','80.00','28.68','51.32'],own(['超级泡泡','50.20','44.84','29.58','15.26'])])+hint('排除两天只用来检查结论有多依赖峰值。原值保留。'))+
+ card('内容供给','多发不等于多卖','对比 11/30–12/13 和 12/14–27 两个双周，泡泡投稿 111 → 156 条，视频成交 8.45 → 6.28 万。莫多奇投稿 341 → 463 条，成交 17.43 → 32.17 万，件均价从 182.5 到 184.6 元基本稳定。','泡泡优先测三种内容。亲子同玩解决家长是否无聊，分龄路线解决孩子能玩什么，家庭票解读解决总价和另付费项目。按可追踪的到店家庭数筛选素材。'),
+ other:()=>'<div class="columns">'+card('火花　近 30 天','从直播驱动转向视频增量','前两个完整周与后两个完整周相比，火花投稿从 114 增至 270 条，视频成交从 4.06 万增至 14.49 万。同期直播从 16.91 万降至 15.14 万。','重点回查 12/16 起的题材、达人和团购链接。缺视频销量，无法判断是份数上升还是票价变化。')+
+ card('心跳　仅看 10/11–11/29','早期优势来自两个渠道','心跳 50 天共 148.11 万元，视频占 48.2%，日成交中位数 2.22 万。泡泡为 44.32 万元，视频占 38.2%，日中位数 7,264 元。','11/30 起心跳没有记录。补录近期视频与直播数据后再判断结构是否延续。')+'</div>'+
+ card('玩力　保留部分数据','早期直播占比较高','10/11–11/29，玩力直播 48.92 万元，视频 13.61 万元。11/30 起只有 27 天直播金额和 30 天视频销量，直播已录 13.86 万元。','保留原列，不将销量与火花视频成交拼接。缺少全期数据时暂不纳入综合排名。')+
+ card('时间口径','泡泡直播的历史参照','11/01–29 录有 25 天正时长，共 142.24 小时，直播 14.95 万元，约 1,051 元/小时。周一至周五 812 元/小时，周末 1,285 元/小时。','11/30 后七店均未填时长，不能判断泡泡差在播得短还是进人少。补齐后到“趋势与排行”选择直播时长。'),
+ actions:()=>box(head('两周试验　先看能否带来更多会到店的家庭',link('member','试算办卡增量 →',3))+
+ `<p>避开元旦、寒假活动、大场和明显异常天气。选两个客流接近的普通周，周几、主播、票型、售价和开播时长尽量一致。每轮只改一个因素，样本少或节假日不平衡时延长一轮。</p>`+
+ table(['优先级','安排','只改变一项','判断依据'],[['01　视频','周三、周四','同预算对照集中预热与原发布节奏','7 天有效到店家庭、每组获客成本'],['02　直播','下一轮周一至周四','保留原价，对照开播前有无预告','浏览/小时、成交/小时、14 天到店'],['03　前台','每个周六、周日','同票型交替测试两种升卡讲解','非会员办卡率、每组净补差、退款']])+
+ `<div class="evidence"><h3>给每条内容和每场直播记一个编号</h3><p>登记发布时间、作者、投放费用、关联团购、成交份数。在第 1、3、7、14、30 天补记累计退款、核销和办卡。若系统无法追到具体视频，至少用同一商品和同一售票周期对比，别把全店销量分配给当天新视频。</p></div>`)+
+ card('取舍标准','什么时候值得加量','同一售票批次，按非会员家庭去重。每组贡献先算实际核销票款、升卡净补差和二次消费，再减获客与可变履约成本。票款已抵卡时只加补差。','只有当新增到店家庭和总贡献都增加，且每组获客成本、退款率没有明显恶化时才放大。若浏览增长却到店不增，先换素材或检查券使用限制。')
+ };
+ return title+tabs+sections[activePlan]()+weekly+all
+}
+
+
+const eventNotes=[
+[0,18,19,'泡泡 · 已确认大场','两波视频浏览高峰后，直播成交明显上升','12/13 有 15 个达人投稿，视频浏览 3.98 万次。12/16、17 又有 4.67 万次浏览。合看 12/13–17，达人 38 人次、投稿 69 条、浏览 9.75 万次，前周同期为 7 人次、34 条、7,300 次。预热期视频成交却从 29,147 元降到 23,646 元。','12/18–19 直播卖出 12.40 万元，是前周五六的 8.10 倍。视频成交 15,014 元，比前周同期高 26.5%。第二天直播浏览多 60.5%，千次浏览销量却从 151 降到 72。','12/20 直播仍有 2.14 万元，接近前两周日日均的两倍。12/20、21 视频日均 6,754 元，到 12/22–24 只剩 2,353 元，下降 65%。这段回落含星期效应，不能把它当成固定的达人有效期。'],
+[1,23,24,'DBJ · 视频集中发布','周三、四集中发稿，视频成交在周五见顶。','12/23、24 投稿达人共 59 人次、78 条、35.29 万次视频浏览。前周三四为 25 人次、35 条、3.54 万次。','12/25–27 继续发 100 条，视频卖出 8.17 万元，前周同期为 1.22 万元。直播同期却仅从 4.94 万变至 4.89 万。增长集中在视频，暂不支持把这轮归为直播大场。','视频成交从 12/25 的 33,500 元回落到 12/28 的 9,800 元，12/29 为 11,700 元。最后两天还发了 66 条，成交合计仍是上周一二的 4.48 倍。持续投稿和首批内容的余效无法拆开。'],
+[3,16,18,'火花 · 连续两波','首波投稿之后，12/21 又出现一次明显的浏览高峰。','12/16–18 有 46 达人日次、78 条投稿、20.29 万次视频浏览。前周同期仅 5 人次、28 条、5,400 次浏览。','12/19 直播浏览 6,699 次，前周六为 1,437 次。直播成交从 2.46 万升至 3.30 万，千次浏览成交从 17,119 元降到 4,926 元。可能有引流动作，但证据弱于四分之一。','12/21 视频浏览再达 13.60 万，次日视频成交 2.24 万元。后一个周末视频成交 2.05 万，略高于前周末 2.00 万。适合回查是否分批投放，不能按第一波自然衰减解释。'],
+[5,25,25,'四分之一 · 疑似专场','直播浏览和成交同步跳升，最像单日大场。','12/22–24 达人 51 人次，投稿 88 条，前一周相同三天为 29 人次、58 条。12/25 的投稿量已回到 15 条。','12/25 直播浏览 33,700 次，成交 229,200 元，分别为前三个周五中位数的 17.7 和 16.7 倍。件均价约 311 元，前几个周五约 151 元。值得核实是否上了高价套票，不能直接判断在打折。','12/26–27 直播合计 3.48 万元，与前三周末中位数 3.62 万接近。视频 12/27 单独出现 9.90 万元、42 份的记录，先核对商品和录入，再判断是否有第二轮。'],
+[6,17,18,'莫多奇 · 视频预热','视频成交晚于浏览峰值，随后一周仍高于此前。','12/17、18 达人 50 人次、投稿 90 条，视频浏览 69.56 万次。前周四五为 23 人次、58 条、4.67 万次。','12/19、20 视频卖出 8.86 万元，是前周末的 2.87 倍。对比两个周六，销量从 95 增至 254 份，件均价从 194.74 元变成 193.31 元。成交增长主要来自销量。','12/21–25 视频仍有 10.74 万元。12/26、27 回落到 5.86 万，比高峰周末低 34%，仍是 12/12、13 的 1.90 倍。12/28、29 又有 5.33 万，尚看不到完全回归常态。'],
+[0,25,27,'泡泡 · 第二个高峰','12/25 直播浏览接近大场首日，成交只有当时的 39%。','12/23、24 达人 4 人次、13 条投稿、1,000 次视频浏览。前周三四为 15 人次、30 条、46,700 次。看不到同等强度的达人预热。','12/25 与 12/18 的直播浏览分别为 5,099 和 5,060 次，销量却只有 272 对 764 份。千次浏览成交 5,472 元对 14,308 元。需要回查预约、直播时长、流量来源、主推票和福利。','12/25–27 直播 7.61 万元，只占前周五至周日的 52%。12/28、29 合计仍有 1.37 万元。该轮未确认具体活动，节日或平台流量也可能推高浏览。']
+];
+let eventId=0,eventMetric='l',special=null,scanShop='all',scanType='all',trackWindow=30;
+const dec=d=>'2026-12-'+d;
+function eventControl(i,d,k,cutoff=d){
+ let prev=d;
+ do{prev=offset(prev,-7)}while(prev>=cutoff);
+ let vs=[0,1,2].map(j=>row(offset(prev,-7*j),i)[k]).filter(finite);
+ return vs.length>=2?med(vs):null;
+}
+function signalRows(){
+ const ds=datesOf(Math.max(Date.parse(first),Date.parse(offset(last,1-trackWindow)))===Date.parse(first)?first:offset(last,1-trackWindow),last);
+ let signals=[];
+ for(let d of ds)for(let i of indices){
+ if(scanShop!=='all'&&+scanShop!==i)continue;
+ const s=row(d,i),r=k=>div(s[k],eventControl(i,d,k)),mul=k=>finite(r(k))?num(r(k),1)+'×':'—';
+ const confirmed=!i&&within(d,dec(18),dec(19)),live=r('l')>=3&&r('x')>=2&&s.l>=10000,pre=r('b')>=1.5&&r('c')>=1.4&&r('y')>=3&&s.y>=5000,video=r('v')>=2&&s.v>=8000,odd=div(s.v,s.u)>400;
+ if(!(live||pre||video||confirmed))continue;
+ if(scanType!=='all'&&!({live:live||confirmed,pre,video})[scanType])continue;
+ let labels=[confirmed?'已确认大场':live?'疑似直播专场':'',pre?'集中发稿':'',video?odd?'视频金额待核':'视频放量':''].filter(Boolean);
+ signals.push([link('examine',md(d)+' '+wd[dow(d)],i+','+d),shops[i],labels.join(' · '),mul('b'),mul('c'),mul('y'),mul('v'),mul('x'),mul('l'),money(s.l),money(s.v)])
+ }
+ return signals.reverse()
+}
+function eventPage(){
+ let [i,a,b,label,title,pre,during,after]=eventNotes[eventId],from=dec(a),to=dec(b);
+ if(special){[i,from,to]=special;label=shops[i]+' · 自选观察'}
+ let evKeys=['b','c','y','v','x','l','q','u'];
+ const ds=datesOf(offset(from,-7),offset(to,10)).filter(d=>d>=first&&d<=last);
+ let notes=`<div class="row eventnav">${eventNotes.map((e,j)=>btn('case',e[3],j,!special&&eventId===j?'primary':'soft')).join('')}</div>`;
+ let intro=launch('活动追踪','单独选择门店与观察日期，保留连续的自然日。泡泡 12/18、19 大场由店方确认，其他活动均为待核实的线索。',btn('scan','跳到自动筛查 ↓'));
+ const expl=!special?box(head(title,'<span class="pill">随附表复盘 · 12/'+a+(b===a?'':' 至 '+b+' 日')+'</span>')+`<div class="facts">${[pre,during,after].map((s,j)=>`<div><h3>${['预热信号','成交变化','后续表现'][j]}</h3><p>${s}</p></div>`).join('')}</div>`):'';
+ let controls=`<div class="row sim">${sel('evShop',Object.fromEntries(shops.map((s,j)=>[j,s])),i,'复盘门店')}${dateField('ev1',from)} 至 ${dateField('ev2',to)}${btn('evRange','查看前后变化','','primary')}${btn('skipEv','七店同时排除观察期')}</div>`;
+ const key=eventMetric;
+ let actual=ds.map(d=>row(d,i)[key]),ref=ds.map(d=>eventControl(i,d,key,d<from?d:from));
+ let parts=ds.map(d=>({label:md(d),desc:md(d)+' '+wd[dow(d)]+(within(d,from,to)?' · 观察期':''),days:[d],event:within(d,from,to)}));
+ const graph=addChart(parts,key,[],'event','value',false,'eventChart',[{i:0,title:shops[i]+' 实际',color:colors[i],values:actual},{i:7,title:'此前同星期中位数',color:colors[7],dashed:true,values:ref}]);
+ let heading=ds.map(d=>`<span class="${within(d,from,to)?'activeDay':''}">${md(d)}<br>${wd[dow(d)]}</span>`).join('');
+ let heat=`<div class="scroller"><div class="heat" style="grid-template-columns:97px repeat(${ds.length},minmax(53px,1fr))"><b>日期</b>${heading}`;
+ for(let [k,n] of [['b','达人日次'],['c','视频投稿'],['y','视频浏览'],['v','视频成交'],['x','直播浏览'],['l','直播成交']]){
+ let mx=Math.max(1,...ds.map(d=>row(d,i)[k]).filter(finite));heat+=link('evKey',n,k);
+ for(let d of ds){let v=row(d,i)[k],alpha=finite(v)?.045+.72*Math.sqrt(v/mx):0;
+ heat+=`<span title="${md(d)} ${n} ${money(v)}" style="background:rgba(${['x','l'].includes(k)?'0,111,107':'86,57,186'},${alpha});color:${alpha>.51?'white':'#333952'}">${!finite(v)?'—':v>=10000?num(v/10000,1)+'万':num(v)}</span>`}
+ }
+ heat+='</div></div>';
+ const intervals=[['前 5 天',offset(from,-5),offset(from,-1)],['观察期',from,to],['后 1–2 天',offset(to,1),offset(to,2)],['后 3–5 天',offset(to,3),offset(to,5)],['后 6–10 天',offset(to,6),offset(to,10)]];
+ const measures=intervals.map(([t,a,b])=>{
+ const f=datesOf(a,b),q=f.filter(d=>within(d,first,last)),z=stats(i,q);
+ let v=div(z[key],q.length),vs=q.map(d=>eventControl(i,d,key,d<from?d:from)),r=vs.every(finite)?div(sum(vs),q.length):null;
+ return {t,a,b,q,f,z,v,r}
+ });
+ const show=measures.map(({t,q,f,z,v,r},j)=>own([t,q.length+'/'+f.length,range(q),...['b','c','y','v','l'].map(k=>num(div(z[k],q.length),1)),num(v,1),rel(v,measures[1].v,key),rel(v,r,key)],j===1));
+ const graphBox=box(head(shops[i]+' · '+md(from)+(to===from?'':' 至 '+md(to)),link('evExport','导出逐日数据'))+controls+subNav(evKeys,key,'evKey')+(ds.length?graph+hint('淡紫底为观察期。虚线取此前最多三个相同星期的中位数，至少两天有值才显示。观察期及之后的参照均取观察期开始前的记录。')+heat+hint('每行颜色越深表示该指标在图中越高，不跨行比较颜色。点击行名切换折线。'):warn('当前数据表不含案例日期。请手动选择有记录的时段。')));
+ let postBox=box(head('回落速度 · '+nameMap[key],`<span class="muted">各段按日均比较</span>`)+table(['阶段','观察天数','日期','达人','稿件','视频浏览','视频成交','直播成交','所选日均','较观察期','较同星期'],show)+hint('观察天数显示已到的天数 / 原定天数，未满的窗口只展示已观察到的部分。缺数据记为 —，基准为零时不算百分比。对照只衡量同步变化。持续投稿、节假日和延迟购买均会影响结果，不能直接当作某位达人的贡献或固定衰减率。'));
+ const signals=signalRows();
+ const sig=box('<div id="scanHere"></div>'+head('自动筛查活动线索',sel('scanW',{30:'最近 30 天',60:'最近 60 天',120:'最近 120 天'},trackWindow,'检测周期')+sel('scanS',{all:'全部品牌',...Object.fromEntries(shops.map((s,j)=>[j,s]))},scanShop,'检测门店')+sel('scanT',{all:'全部线索',pre:'集中发稿',live:'直播高峰',video:'视频放量'},scanType,'线索类型'))+
+ hint('按随附数据的最后成交日向前筛查。倍数均与该店此前 3 个同星期的中位数比较，至少 2 个有效值，基准为零不算。点日期可看前后变化。')+
+ (signals.length?table(['日期','门店','观察信号','达人','投稿','视频浏览','视频成交','直播浏览','直播成交','直播额 / 元','视频额 / 元'],signals):hint('当前筛选没有符合条件的记录。'))+
+ hint('筛查阈值为本次分析设定。集中发稿要求达人 ≥ 1.5 倍、投稿 ≥ 1.4 倍、视频浏览 ≥ 3 倍且至少 5,000 次。疑似直播专场要求直播额 ≥ 3 倍且至少 1 万元、直播浏览 ≥ 2 倍。视频放量要求视频额 ≥ 2 倍且至少 8,000 元。已确认活动另外保留。缺少达人或浏览时不据此推断活动。'));
+ let bubbleCheck='';
+ if(i===0&&!special&&first<=dec(18)&&last>=dec(27)){
+ const fri=[18,25].map(d=>stats(0,[dec(d)])),wk=[18,25].map(d=>stats(0,datesOf(dec(d),dec(d+2))));
+ bubbleCheck=box(head('为什么浏览量相近，直播成交差了这么多',link('jump','对比这两个周末 →','matchFridays'))+
+ table(['泡泡 · 周五','直播浏览','直播成交 / 元','售出份数','件均价 / 元','千次浏览销量','千次浏览成交 / 元'],fri.map((s,j)=>own([j?'12/25':'12/18 大场',...['x','l','q','lp','lq','lx'].map(k=>fmt(s[k],k))],j===0)))+
+ table(['泡泡 · 周五至周日','直播额','视频额','线上合计','核销折算额','综合核销率'],wk.map((s,j)=>own([j?'12/25 – 27':'12/18 – 20',...['l','v','a','rc','t'].map(k=>fmt(s[k],k))],j===0)))+
+ hint('以上两表按当前数据更新。随附表中，第二个周五至周日线上成交下降，核销折算额却较高。请按售票批次看满 14 天或 30 天的真实核销、到店新客与升卡补差，再判断两轮哪轮回报更高。'))
+ }
+ return intro+notes+expl+graphBox+postBox+bubbleCheck+sig
+}
+function activeEvent(){
+ const t=eventNotes[eventId];return special||[t[0],dec(t[1]),dec(t[2])]
+}
+function eventClick(act,v){
+ switch(act){
+ case 'case':special=null;eventId=+v;eventMetric=[0,3,5].includes(eventId)?'l':'v';break;
+ case 'evKey':eventMetric=v;break;
+ case 'evRange':{
+ let a=$('#ev1').value,b=$('#ev2').value;if(!a||!b||a>b||a<first||b>last||datesOf(a,b).length>31)return msg('请在现有日期内选择 1 到 31 天。');
+ special=[+$('#evShop').value,a,b];break}
+ case 'skipEv':{
+ const [idx,a,b]=activeEvent();preset('all');start=offset(a,-16)>first?offset(a,-16):first;end=offset(start,29)<last?offset(start,29):last;
+ if(within(a,'2026-11-30',dec(29))&&first<='2026-11-30'&&last>=dec(29)&&b<=dec(29))preset('focus');
+ if(b>end)end=b>last?last:b;
+ omitted=new Set(datesOf(a,b));ref(idx||1);page=0;break}
+ case 'scan':return $('#scanHere').scrollIntoView({behavior:'smooth'});
+ case 'examine':{
+ let [i,d]=v.split(',');special=[+i,d,d];eventMetric=row(d,i).l>row(d,i).v?'l':'v';break}
+ case 'evExport':{
+ const [i,a,b]=activeEvent(),ks=['b','c','y','v','u','x','l','q','lp','vp','r','s','lx'];
+ return csvSave([['日期','星期','门店','阶段',...ks.map(k=>nameMap[k]),'对照'+nameMap[eventMetric]],...datesOf(offset(a,-7),offset(b,10)).filter(d=>within(d,first,last)).map(d=>{let o=stats(i,[d]);return [d,wd[dow(d)],shops[i],d<a?'之前':d>b?'之后':'观察期',...ks.map(k=>fmt(o[k],k)),eventControl(i,d,eventMetric,d<a?d:a)]})],shops[i].replace('超级泡泡','本店')+'_活动观察_'+a)}
+ default:return false
+ }
+ render(act!=='evKey'&&act!=='evRange');return true
+}
+
+
+const book={"2026-11-30":{"state":"settled","rev":66.0,"off":66.0,"on":0,"card":0,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":8551.12},"2026-12-01":{"state":"settled","rev":460.394,"off":144.8,"on":315.594,"card":0,"mt":112.32,"net":203.274,"nonscan":238.79,"scan":0,"dy":238.79,"merchant":239.8,"lv":148.9,"vid":0,"other":89.89,"same":0,"lag":148.9,"old":148.9,"pre":238.79,"allLag":238.79,"qty":2,"shopGMV":9305.01},"2026-12-02":{"state":"settled","rev":0,"off":0,"on":0,"card":0,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":10623.02},"2026-12-03":{"state":"settled","rev":629,"off":629,"on":0,"card":599,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":12027.68},"2026-12-04":{"state":"settled","rev":1412.71,"off":1105,"on":307.71,"card":999,"mt":207.36,"net":100.35,"nonscan":118.43,"scan":0,"dy":118.43,"merchant":119.0,"lv":0,"vid":0,"other":118.43,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":1,"shopGMV":13646.73},"2026-12-05":{"state":"settled","rev":30383.326,"off":19393.7,"on":10989.626,"card":17915,"mt":1832.9,"net":9156.726,"nonscan":10594.42,"scan":89.0,"dy":10683.42,"merchant":10857.1,"lv":6253.48,"vid":2279.5,"other":2150.44,"same":5185.62,"lag":3347.36,"old":2626.63,"pre":2626.63,"allLag":4014.25,"qty":97,"shopGMV":32815.57},"2026-12-06":{"state":"settled","rev":28282.912,"off":18066.2,"on":10216.712,"card":16166,"mt":1341.02,"net":8875.692,"nonscan":10299.39,"scan":88.99,"dy":10388.38,"merchant":10534.1,"lv":6387.08,"vid":2302.49,"other":1698.81,"same":5644.29,"lag":3045.28,"old":1587.21,"pre":1997.11,"allLag":3761.18,"qty":90,"shopGMV":20901.65},"2026-12-07":{"state":"settled","rev":-587.993,"off":-599,"on":11.007,"card":0,"mt":0,"net":11.007,"nonscan":106.0,"scan":0,"dy":106.0,"merchant":109.0,"lv":0,"vid":0,"other":106.0,"same":0,"lag":0,"old":0,"pre":0,"allLag":106.0,"qty":1,"shopGMV":10168.55},"2026-12-08":{"state":"settled","rev":-73.75,"off":-174.1,"on":100.35,"card":0,"mt":0,"net":100.35,"nonscan":119.0,"scan":0,"dy":119.0,"merchant":119.0,"lv":0,"vid":0,"other":119.0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":1,"shopGMV":10750.16},"2026-12-09":{"state":"settled","rev":0,"off":0,"on":0,"card":0,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":9912.48},"2026-12-10":{"state":"settled","rev":627.273,"off":84.9,"on":542.373,"card":0,"mt":258,"net":284.373,"nonscan":337.9,"scan":0,"dy":337.9,"merchant":337.9,"lv":129.0,"vid":208.9,"other":0,"same":248.0,"lag":89.9,"old":89.9,"pre":89.9,"allLag":89.9,"qty":3,"shopGMV":9249.58},"2026-12-11":{"state":"settled","rev":166.717,"off":74.8,"on":91.917,"card":0,"mt":0,"net":91.917,"nonscan":106.0,"scan":0,"dy":106.0,"merchant":109.0,"lv":0,"vid":0,"other":106.0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":1,"shopGMV":10935.54},"2026-12-12":{"state":"settled","rev":13366.793,"off":5935.52,"on":7431.273,"card":4617.12,"mt":774.9,"net":6656.373,"nonscan":7519.36,"scan":288.9,"dy":7808.26,"merchant":7898.1,"lv":3496.49,"vid":1557.08,"other":2754.69,"same":2778.17,"lag":2275.4,"old":1114.85,"pre":1212.75,"allLag":2959.56,"qty":67,"shopGMV":21448.17},"2026-12-13":{"state":"settled","rev":24548.766,"off":16616.4,"on":7932.366,"card":16172.1,"mt":1976.04,"net":5956.326,"nonscan":6789.52,"scan":217.99,"dy":7007.51,"merchant":7057.5,"lv":4907.95,"vid":1242.16,"other":857.4,"same":4583.69,"lag":1566.42,"old":1021.85,"pre":1091.73,"allLag":1848.17,"qty":64,"shopGMV":19058.46},"2026-12-14":{"state":"settled","rev":54.9,"off":54.9,"on":0,"card":0,"mt":0,"net":0,"nonscan":198.9,"scan":0,"dy":198.9,"merchant":198.9,"lv":109.0,"vid":89.9,"other":0,"same":109.0,"lag":89.9,"old":89.9,"pre":89.9,"allLag":89.9,"qty":2,"shopGMV":9780.83},"2026-12-15":{"state":"settled","rev":207.277,"off":25,"on":182.277,"card":0,"mt":0,"net":182.277,"nonscan":214.78,"scan":0,"dy":214.78,"merchant":218.9,"lv":89.9,"vid":124.88,"other":0,"same":124.88,"lag":89.9,"old":0,"pre":0,"allLag":89.9,"qty":2,"shopGMV":10009.16},"2026-12-16":{"state":"settled","rev":0,"off":0,"on":0,"card":0,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":5104.43},"2026-12-17":{"state":"settled","rev":1689.137,"off":1113,"on":576.137,"card":1068,"mt":151.58,"net":424.557,"nonscan":505.98,"scan":0,"dy":505.98,"merchant":506.0,"lv":109.0,"vid":257.98,"other":139.0,"same":366.98,"lag":0,"old":0,"pre":0,"allLag":0,"qty":4,"shopGMV":6801.05},"2026-12-18":{"state":"settled","rev":1449.221,"off":600.8,"on":848.421,"card":476,"mt":112.32,"net":736.101,"nonscan":859.6,"scan":0,"dy":859.6,"merchant":872.9,"lv":488.96,"vid":159.9,"other":210.74,"same":648.86,"lag":0,"old":0,"pre":0,"allLag":0,"qty":8,"shopGMV":86987.12},"2026-12-19":{"state":"settled","rev":26302.701,"off":10965.7,"on":15337.001,"card":9201.4,"mt":151.58,"net":15185.421,"nonscan":17405.32,"scan":119.0,"dy":17524.32,"merchant":17998.1,"lv":11668.3,"vid":1404.57,"other":4451.45,"same":9108.13,"lag":3964.74,"old":1141.97,"pre":1141.97,"allLag":4876.13,"qty":169,"shopGMV":69284.16},"2026-12-20":{"state":"settled","rev":35391.422,"off":19084.6,"on":16306.822,"card":15942,"mt":1515.34,"net":14791.482,"nonscan":16881.97,"scan":236.0,"dy":17117.97,"merchant":17532.5,"lv":11617.8,"vid":2554.95,"other":2945.22,"same":8120.61,"lag":6052.14,"old":1700.43,"pre":1700.43,"allLag":6659.35,"qty":150,"shopGMV":32840.44},"2026-12-21":{"state":"interim","rev":2241.811,"off":1193.62,"on":1048.191,"card":820.12,"mt":228.48,"net":819.711,"nonscan":967.73,"scan":0,"dy":967.73,"merchant":972.8,"lv":524.97,"vid":198.88,"other":243.88,"same":405.95,"lag":317.9,"old":99.9,"pre":99.9,"allLag":401.9,"qty":9,"shopGMV":13139.35},"2026-12-22":{"state":"interim","rev":384.548,"off":86,"on":298.548,"card":0,"mt":0,"net":298.548,"nonscan":356.0,"scan":0,"dy":356.0,"merchant":357.0,"lv":218.0,"vid":138.0,"other":0,"same":356.0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":3,"shopGMV":7497.51},"2026-12-23":{"state":"rest","rev":0,"off":0,"on":0,"card":0,"mt":0,"net":0,"nonscan":0,"scan":0,"dy":0,"merchant":0,"lv":0,"vid":0,"other":0,"same":0,"lag":0,"old":0,"pre":0,"allLag":0,"qty":0,"shopGMV":5782.91},"2026-12-24":{"state":"interim","rev":1376.351,"off":899.9,"on":476.451,"card":870,"mt":0,"net":476.451,"nonscan":563.5,"scan":0,"dy":563.5,"merchant":565.0,"lv":367.0,"vid":0,"other":196.5,"same":258.0,"lag":109.0,"old":0,"pre":0,"allLag":109.0,"qty":5,"shopGMV":8446.87},"2026-12-25":{"state":"interim","rev":2662.905,"off":1986.6,"on":676.305,"card":1797,"mt":0,"net":676.305,"nonscan":776.99,"scan":0,"dy":776.99,"merchant":802.0,"lv":776.99,"vid":0,"other":0,"same":687.99,"lag":89.0,"old":0,"pre":0,"allLag":89.0,"qty":8,"shopGMV":32610.86},"2026-12-26":{"state":"settled","rev":32704.35,"off":17901.3,"on":14803.05,"card":14994,"mt":1529.94,"net":13273.11,"nonscan":15442.54,"scan":99.0,"dy":15541.54,"merchant":15745.5,"lv":12314.64,"vid":1212.23,"other":2014.67,"same":8846.51,"lag":4680.36,"old":635.52,"pre":635.52,"allLag":5192.14,"qty":145,"shopGMV":37553.44},"2026-12-27":{"state":"interim","rev":29072.308,"off":14142.1,"on":14930.208,"card":11656,"mt":662.4,"net":14267.808,"nonscan":16719.92,"scan":0,"dy":16719.92,"merchant":16921.1,"lv":13880.35,"vid":1208.17,"other":1631.4,"same":10246.7,"lag":4841.82,"old":1158.14,"pre":1158.14,"allLag":5401.4,"qty":152,"shopGMV":27908.95}};
+const verifiedDates=Object.keys(book).sort(),stageNames={settled:'已结算',interim:'暂计',rest:'休息',manual:'本次补录'},lateDays=['2026-12-28','2026-12-29'];
+const field=(id,value,cls='short',max=100,min=0)=>`<input type="number" id="${id}" class="${cls}" min="${min}" max="${max}" step="any" aria-label="${id}" value="${value==null?'':value}">`;
+const extraBook={},ac=d=>book[d]||extraBook[d]||{},linked=ds=>ds.filter(d=>finite(ac(d).rev));
+const accounting=(d,k)=>{let xs=d.map(t=>ac(t)[k]);return xs.length&&xs.every(finite)?sum(xs):null};
+const decimals=v=>num(v,2);
+function calibration(ds){
+ let one=ds.map(d=>base.data[d][0]),l=sum(one.map(s=>s.l*s.r)),v=sum(one.map(s=>s.v*s.s)),g=k=>accounting(ds,k);
+ return {l:g('lv')/l,v:g('vid')/v,cover:(g('lv')+g('vid'))/g('dy'),net:g('net')/g('dy'),all:g('dy')/(l+v),x:l+v}
+}
+const coeff=calibration(verifiedDates);
+const defaults=()=>shops.map((_,i)=>[1,3,5,6].includes(i)?[80,coeff.cover*100,coeff.net*100,coeff.l,coeff.v]:[null,coeff.cover*100,coeff.net*100,coeff.l,coeff.v]);
+let assumptions=defaults(),funnel=[100,30,35,299,109],skipFlag=false,ledgerView='model';
+function moneyRow(i,ds,drop=skipFlag){
+ const s=stats(i,ds),[share,cover,net,ml,mv]=assumptions[i];
+ const flagged=i===5&&ds.includes('2026-12-27')&&div(row('2026-12-27',5).v,row('2026-12-27',5).u)>400;
+ const delta=flagged&&drop?row('2026-12-27',5).v*row('2026-12-27',5).s:0;
+ const can=finite(s.rl)&&finite(s.rv)&&s.rc-delta>0&&i>0&&ds.length>=7;
+ const gross=can?(s.rl*ml+(s.rv-delta)*mv)*100/cover:null,cash=can?gross*net/100:null;
+ const alt=can&&share>0?(s.rc-delta)*coeff.all*net/share:null;
+ return {i,flagged,s,raw:finite(s.rc)?s.rc-delta:null,gross,cash,alt,mid:div(cash,share/100),c70:div(cash,.70),c90:div(cash,.90)}
+}
+const actualHeaders=['日期','状态','表内成交额','表内核销折算','当天买用 · 双渠道','跨日核销 · 双渠道','抖音其他渠道','抖音实付含扫码','日看板不含扫码','平台订单实收','抖音净额','美团','线上入账','线下净额','其中办卡','全店业绩'];
+function ledgerRows(ds){
+ return ds.map(d=>{let r=ac(d),s=stats(0,[d]);return [d,stageNames[r.state]||'无日结',...[s.a,s.rc,r.same,r.lag,r.other,r.dy,r.nonscan,r.merchant,r.net,r.mt,r.on,r.off,r.card,r.rev].map(decimals)]})
+}
+function storeIntro(){
+ const dd=linked(days),kpis=[['全店业绩','rev','线下净额与线上入账之和'],['抖音核销 · 顾客实付','dy','按核销日，含抖音线下扫码'],['线上入账','on','抖音净额加美团'],['办卡收款','card','已计入线下净额，不能再加']];
+ const pending=days.filter(d=>!finite(ac(d).rev)),matched=days.filter(d=>book[d]),s=stats(0,matched),gross=accounting(matched,'dy'),rev=accounting(matched,'rev');
+ const f=d=>accounting(d,'rev'),cc=verifiedDates.filter((d,i)=>i%7===0).map(t=>f([t,offset(t,1)]));
+ let lastTwo=days.length===30&&days[0]===verifiedDates[0]&&days[days.length-1]===lateDays[1]&&pending.length===2;
+ let h=launch('泡泡实账与同行估算',`筛选 ${days.length} 天 · 泡泡有 ${dd.length} 天记录，其中 ${dd.filter(d=>ac(d).state==='interim').length} 天暂计，${dd.filter(d=>ac(d).state==='rest').length} 天休息。金额按原始精度加总后显示。`,btn('matched','仅看核实的 28 天')+btn('preset','完整 30 天','focus'));
+ h+=`<div class="kpis ledgercards">${kpis.map(([name,k,desc],j)=>{
+ let ds=dd.filter(d=>finite(ac(d)[k]));return `<div class="kpi"><div class="row">${name}<span>元 · ${ds.length} 天</span></div><div class="between"><b>${decimals(accounting(ds,k))}</b></div><div class="tiny">${desc}</div></div>`
+ }).join('')}</div>`;
+ if(pending.length)h+=warn('缺 '+pending.length+' 天门店实账，未补零。'+(lastTwo?'12/28、29 在同行表中有线上成交，均计入同行估算。前四组周一和周二的全店业绩中位数为 '+decimals(med(cc))+' 元，暂以此估末两天，30 天合计约 <b>'+cash(f(dd)+med(cc))+'</b>。这两天的实际营业额仍未知。':'实账仅覆盖 11/30–12/27 。')+' '+'');
+ else h+=hint('本期按有记录日期统计，暂计日可能在结算后调整。'+'');
+ if(matched.length&&finite(s.rc))h+=`<div class="ledgerbar"><span>同日对账 · ${matched.length} 天</span><span>表内折算 <b>${decimals(s.rc)}</b></span><span>抖音实核销 <b>${decimals(gross)}</b></span><span>差额 <b>${signed(gross-s.rc,2)}</b></span><span>全店业绩 <b>${decimals(rev)}</b></span>${link('ledger','查看差额明细 →','actual')}</div>`;
+ return h+seg('ledger',{model:'同行营业额试算',actual:'逐日对账',evidence:'偏差与校准依据',member:'办卡增量'},ledgerView)
+}
+function ledgerDetail(){
+ const arr=days.map(d=>({days:[d],label:md(d),desc:md(d)+' '+wd[dow(d)]})),qs=[['全店业绩','rev',0],['抖音核销实付','dy',1],['原表折算','raw',5]].map(([title,k,i])=>({title,i,color:colors[i],values:days.map(d=>k==='raw'?stats(0,[d]).rc:ac(d)[k])}));
+ let plot=addChart(arr,'a',[],'day','value',false,'cashPlot',qs);
+ const dates=days.filter(d=>book[d]),x=stats(0,dates),k=name=>accounting(dates,name);
+ const totals=dates.length?own(['核实合计',dates.length+' 天',...[x.a,x.rc,...['same','lag','other','dy','nonscan','merchant','net','mt','on','off','card','rev'].map(k)].map(decimals)]):null;
+ const raw=ledgerRows(days);if(totals)raw.push(totals);
+ return box(head('逐日核对 · 同一日期的三种金额',link('ledgerExport','导出逐日对账表'))+plot+hint('按实际到店核销日归集抖音顾客实付。折算来自当前同行表，缺实账的日期断开。全店业绩按经营看板口径，含负数退款。'))+
+ box(head('从售票核销到全店业绩','')+hint('横向滑动可查看全部字段。合计行只统计经营看板覆盖的日期。')+table(actualHeaders,raw)+
+ hint('抖音顾客实付等于双渠道当天购用、双渠道跨日和其他渠道的实付之和。订单实收是平台另一金额口径，不能和实付相加。抖音净额与美团合计为线上入账。'))
+}
+const modelNames=['门店','表内折算','抖音核销实付估计','抖音净额估计','净额占比','全店试算','占比 90%','占比 70%','整体系数对照'];
+function makeModels(){
+ let count=days.length,other=[1,3,5,6,2,4].map(i=>moneyRow(i,days));
+ let primary=other.map(x=>own([nameBtn(x.i),...[x.raw,x.gross,x.cash].map(k=>num(div(k,10000),2)),assumptions[x.i][0]===null?'—':num(assumptions[x.i][0],1)+'%','<b>'+num(div(x.mid,10000),2)+'</b>',...[x.c90,x.c70,x.alt].map(k=>num(div(k,10000),2))],x.i===peer));
+ const note=other.find(x=>x.i===5);
+ const caveat=note.flagged&&finite(note.mid)?warn('四分之一 12/27 视频成交 99,000 元、销量 42 份。保留此记录时试算 '+cash(moneyRow(5,days,false).mid)+'，仅暂扣这天视频折算时为 '+cash(moneyRow(5,days,true).mid)+'。暂扣只用于检查敏感性。'+link('dropFlag',skipFlag?'恢复原数':'暂扣该笔视频金额')):'';
+ let datacheck=days.filter(d=>lateDays.includes(d)).map(d=>{
+ let s=stats(0,[d]);return md(d)+' 线上成交 '+cash(s.a)+'，手填率折算 '+decimals(s.rc)+' 元'
+ });
+ return box(head('同行全店业绩试算 · 单位万元',btn('exportSim',icon('download',15)+'导出假设和结果'))+
+ hint('按所选 '+count+' 天计算。先用泡泡的直播、视频分别校准，再补估搜索等渠道、换算抖音净额。四家同行的抖音净额占全店业绩暂设 80%，可分别改。')+
+ (count<7?warn('不足 7 个观察日，跨日核销影响较大。当前仅列示表内折算，建议按整周或多周测算。'):days.some(d=>d<'2026-11-30'||d>'2026-12-29')?warn('已超出本次校准所在时段。早期促销和跨月用券会改变关系，不建议套用本期系数。'):'')+
+ table(modelNames,primary)+hint('占比 90%、70% 两列只改变一个假设，不能当作真实上下限。最右列改用统一倍数作对照，和分渠道结果差距越大，越需要核对票型与核销周期。玩力和心跳没有足够依据确定本期收入。')+caveat+
+ (datacheck.length?hint('同行表末两日　'+datacheck.join('。')+'。手填率为零的当天仍可能核销以前售出的票。'):'')+
+ `<div class="evidence"><b>这些数值只回答一个假设问题</b><p>如果同行的跨日到店、渠道构成及抖音入账比例接近泡泡，按各自核销率折算后可能对应多少门店业绩？这几项条件没有同行实账验证。请把结果用作比较线索。${link('ledger','查看校准及历史误差 →','evidence')}</p></div>`)+
+ box(head('每家店独立设置假设',btn('simReset','恢复本期假设'))+
+ `<div class="formula">全店业绩试算 =（直播折算 × 直播系数 ＋ 视频折算 × 视频系数）÷ 双渠道覆盖率 × 净入账比例 ÷ 抖音净额占比</div>`+
+ table(['门店','抖音净额占全店 %','双渠道覆盖 %','净入账比例 %','直播系数','视频系数'],[1,3,5,6,2,4].map(i=>[shops[i],...assumptions[i].map((n,j)=>field('port'+i+'_'+j,finite(n)?+n.toFixed(4):'','money',j>2?50:100,.0001).replace('aria-label="port'+i+'_'+j+'"','aria-label="'+shops[i]+['净额占比','双渠道覆盖','净入账比例','直播系数','视频系数'][j]+'"'))]))+
+ `<div class="between">${btn('applySim','按新假设计算','','primary')}${hint('默认用完整精度。修改只作用于本次会话，导出保存参数。')}</div>`+
+ hint('覆盖率指直播与视频核销实付占抖音全部核销实付的比重。净入账比例用同期抖音净额除以抖音核销实付，含结算时间、退款和费用的共同影响，不能解释为固定扣点。'))
+}
+function evidence(){
+ let ids=verifiedDates,T=k=>accounting(ids,k),checks=Array.from({length:4},(_,n)=>{
+ let p=ids.slice(7*n,7*n+7),cal=calibration(ids.filter(d=>!p.includes(d))),forecast=sum(p.map(d=>{let t=base.data[d][0];return (t.l*t.r*cal.l+t.v*t.s*cal.v)/cal.cover})),g=k=>accounting(p,k);
+ return [range(p),decimals(calibration(p).x),decimals(g('dy')),decimals(g('net')),decimals(g('rev')),decimals(forecast),deltaPct(change(forecast,g('dy')))]
+ });
+ return box(head('为什么原估算低了','<span class="pill">固定核对 · 11/30 至 12/27</span>')+
+ `<p>原先把两渠道的手填核销率折算当成全部抖音核销，再用约 50% 反推全店。对齐 28 天，旧算法只能算出 <b>130,413.68 元</b>，比看板少 <b>102,405.40 元</b>。</p>`+
+ table(['核对步骤','金额 / 元','说明'],[
+ ['原表折算','65,206.84','直播 56,955.30 ＋ 视频 8,251.54'],
+ ['换成两渠道当天买、当天用','57,719.38','比折算少 7,487.46，先换口径再补跨日'],
+ ['加两渠道跨日用券','+30,708.02','其中 11/30 以前已购 11,415.20'],
+ ['两渠道实际核销','88,427.40','直播 73,487.81 ＋ 短视频 14,939.59'],
+ ['加其余抖音渠道','+19,833.52','货架、搜索、其他、团购及线下扫码'],
+ own(['全渠道核销实付','108,260.92','比原表折算多 43,054.08 元']),
+ ['抖音净入账','92,568.16','按经营日报入账，净额占全店 39.76%'],
+ ['加美团','+10,854.18','线上入账合计 103,422.34'],
+ ['加线下净额','+129,396.74','含办卡 113,292.74，不再重复相加'],
+ own(['全店业绩','232,819.08','22 天结算、5 天暂计、1 天休息'])])+
+ hint('同日销量乘手填率后四舍五入，56 个渠道日中 48 个与明细当天购用券数一致，只有 28 个与当日全部用券数一致。两者接近，不能认定平台定义。全渠道 984 份有效付费券中，353 份是跨日买用，134 份购于 11/30 前。')+
+ warn('日看板剔除线下扫码 1,138.88 元，显示 107,122.04 元。周看板含扫码 108,260.92 元。生意经订单实收为 110,071.20 元，与用户实付计价不同。三者均不能直接当作门店净入账。'))+
+ box(head('校准系数与误差检查')+
+ table(['泡泡 28 天依据','计算','结果'],[
+ ['直播系数','73,487.81 ÷ 56,955.30',num(coeff.l,4)],['视频系数','14,939.59 ÷ 8,251.538',num(coeff.v,4)],['双渠道覆盖','88,427.40 ÷ 108,260.92',pct(coeff.cover,2)],['净入账比例','92,568.159 ÷ 108,260.92',pct(coeff.net,2)],['统一系数对照','108,260.92 ÷ 65,206.838',num(coeff.all,4)]])+
+ hint('从四周中每次抽出一周，只用其余三周校准，检验能否推回这周的抖音核销实付。以下同时列出当周真实净入账和业绩，供对照。')+
+ table(['周次','原表折算','真实核销','抖音净额','全店业绩','试算核销','核销偏差'],checks)+
+ warn('四周核销误差绝对值平均约 9.0%，高峰周的偏差约 16% 至 19%。用这套系数回算 10/12–11/29，合计偏低 45.5%。这些是泡泡历史核销的误差，不能当作其他门店营业额的精度保证。'))+
+ box(head('核对来源与日期')+`<p>经营数据中心 · 门店经营看板，12/28 生成，业务记录到 12/27。取日看板历史索引和周报每日行。12/06、10、11、12 与后续累计日报不一致，依经营看板优先级保留已核实值，合计相差 452.74 元。12/21、22、24、25、27 为暂计，12/23 休息。</p><p>按核销时间核对四周明细及生意经交易表，剔除撤销。抖音净额和美团来自前三周经营归档及 12/27 累计日报。原表按 Sheet1 第 54–81 行与实账对齐，82、83 行保留用于 30 天同行测算。看板只内置门店日汇总，无顾客或订单明细。校准样本固定，试算参数仅在当前页面生效。</p>`)
+}
+function revenue(){
+ return storeIntro()+({model:makeModels,actual:ledgerDetail,evidence:evidence,member:memberModel}[ledgerView])()
+}
+
+
+function readSim(){
+ let out=defaults();
+ for(let i of [1,3,5,6,2,4]){out[i]=assumptions[i].map((n,j)=>{
+ let el=$('#port'+i+'_'+j);if(!el||el.value===''&&j===0)return null;
+ let now=+el.value;
+ return finite(n)&&now===+n.toFixed(4)?n:now
+ });
+ if(out[i].some((x,j)=>!(j===0&&x===null)&&!(x>0&&x<=(j>2?50:100)))){msg('请检查 '+shops[i]+' 的参数。百分比须大于 0 且不超过 100，系数须大于 0 且不超过 50。');return false}
+ }
+ assumptions=out;return true
+}
+function exportModels(){
+ if(!readSim())return false;
+ const hdr=['开始','结束','星期筛选','剔除日期','门店','原表折算元','抖音实付估计元','抖音净额估计元','全店业绩试算元','按90%试算元','按70%试算元','统一系数试算元','抖音净额占比%','双渠道覆盖%','净入账比例%','直播系数','视频系数','说明'];
+ csvSave([hdr,...[1,3,5,6,2,4].map(i=>{
+ let r=moneyRow(i,days);return [start,end,weekText[week],[...omitted].join(' '),shops[i],...[r.raw,r.gross,r.cash,r.mid,r.c90,r.c70,r.alt].map(x=>finite(x)?x.toFixed(2):''),...assumptions[i],'借用泡泡28天关系的情景，不是实绩'+(r.flagged&&skipFlag?'，已暂扣12/27该店视频折算':'')]
+ })],'同行营业额试算_'+start+'_'+end);return true
+}
+
+
+const modal=$('#modal');
+let pending=null,timer;
+function msg(t){clearTimeout(timer);$('#toast').hidden=false;$('#toast').textContent=t;timer=setTimeout(()=>$('#toast').hidden=true,3500)}
+function openBox(title,s){
+ $('#mt').textContent=title;$('#mb').innerHTML=s;if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+const errorText=t=>{if($('#error'))$('#error').textContent=t;else msg(t)};
+function help(){
+ openBox('读懂这些数字',`<h3>如何比较</h3><p>经营诊断的差额按双方均有直播和视频成交的日期计算。趋势和排名要求每个时间段对应指标的输入齐全，其他店缺记录不影响本店。同行中位数至少需要两家同行。名次按数值从高到低排列，并非经营好坏的判断。</p><h3>直播和视频</h3><p>成交额不含门店页、搜索、其他平台和线下收入。直播和视频销量是售出份数，无法直接当作订单、到店家庭或入园人数。客单价为成交额除销量，即件均价。浏览量按渠道相加，不作人数去重。</p><h3>时长和效率</h3><p>5.30 按 5.3 小时。每小时成交额按有正时长的对应直播总成交除以这些时长之和。开播日均时长只看有正时长的样本。千次浏览成交额用金额除以浏览次数再乘一千。短视频成交可能来自旧稿。</p><h3>核销与营业额</h3><p>按日、按渠道分别将成交额乘手填核销率，再汇总。综合核销率为折算额除成交额。按销量加权的另一种统计使用销量替代金额作为权重。未确定核销观察窗口、订单归属和实际票价，以上只能辅助比较。按到店日统计的同期实收需从后台另取。</p><h3>来源</h3><p>同行数据来自抖音来客统计表 Sheet1。门店实账取经营看板、周报与核销明细，11/30 至 12/27，实账为 28 天汇总。两渠道明细为 AL 至 DQ，使用原表品牌列。11/30 为重点观察起点。同行打法页保留随附数据的固定复盘，当前页面为分享快照，筛选不会改动原始数据。</p>`)
+}
+function datesDialog(pair=false){
+ let [a,b]=priorDates();
+ openBox(pair?'选择比较的两个时段':'选择日期',`<div class="row sim">本期 ${dateField('d1',start)} 至 ${dateField('d2',end)}</div>${pair?`<div class="row sim">前期 ${dateField('d3',a)} 至 ${dateField('d4',b)}</div>`:''}<div class="row">${[7,14,28,30].map(n=>btn(pair?'period':'preset',pair?'两个 '+n+' 天':'近 '+n+' 天',n)).join('')}${btn('preset','11/30 至 12/29','focus')}${btn('preset','全部记录','all')}</div><p id="error" class="down"></p><div class="row">${btn('applyDates','应用日期',pair?'pair':'','primary')}${btn('close','取消')}</div>`)
+}
+function omitDialog(){
+ const list=selectDays(start,end,week);
+ openBox('排除日期 · 同时影响所有门店',hint('勾选后从分析暂时排除，原始数据不变。可在此取消勾选。')+'<div class="row">'+btn('omitPeak','排除泡泡成交最高两天',peak(pairDates(days),0).join(','))+btn('clear','恢复全部日期')+'</div><div class="daygrid">'+list.map(d=>`<label><input type="checkbox" name="omit" value="${d}" ${omitted.has(d)?'checked':''}> ${md(d)} ${wd[dow(d)]}</label>`).join('')+'</div>'+btn('setOmit','应用排除','','primary'))
+}
+function rawData(i){
+ let cols=['l','h','q','r','x','v','u','s','y','b','c'];
+ return [['日期','星期',...cols.map(k=>fields[keys.indexOf(k)]),'成交合计','每小时成交','双渠道核销折算'],...days.map(d=>{let s=stats(i,[d]);return [d,wd[dow(d)],...cols.map(k=>isRate(k)?pct(row(d,i)[k],2):(row(d,i)[k]==null?'—':row(d,i)[k])),money(s.a),fmt(s.eff,'eff'),num(s.rc,2)]})]
+}
+function detail(i){
+ let [h,...rs]=rawData(i);openBox(shops[i]+' · 逐日明细',`<div class="row">${i?btn('compare','与泡泡对比',i,'primary'):''}${btn('raw','导出明细',i)}</div>`+hint('原表字段顺序已按渠道重排。横向滑动查看全部数据。')+table(h,rs))
+}
+function downloadMatrix(){
+ let arr=allStats(page===1?trendDays():days),ks=Object.keys(nameMap);
+ csvSave([['开始','结束','星期','排除日期','门店',...ks.map(k=>nameMap[k]+'（'+units(k)+'）'),'有成交缺时长天数','成交有效天数','所选天数'],...arr.map(s=>[start,end,weekText[week],[...omitted].join(' '),shops[s.i],...ks.map(k=>labelCell(s,k)),s.missing,s.cov.a,s.N])],'七店指标_'+start+'_'+end)
+}
+function preset(v){
+ prior=null;omitted.clear();week='all';start=first;end=last;
+ if(v==='early')end=last<'2026-11-29'?last:'2026-11-29';
+ else if(v==='focus'){start='2026-11-30';end='2026-12-29'}
+ else if(+v>0)start=offset(last,1-(+v))>first?offset(last,1-(+v)):first;
+ if(start>end||end<first||start>last){reset();msg('这个时段没有记录，已返回最近数据。')}
+}
+function ref(i){peer=i;seriesSet=new Set([0,i])}
+function pick(k){metric=k;sortBy='';asc=false;groupName=Object.keys(themes).find(x=>themes[x][1].split(' ').includes(k))||'all'}
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-act]');if(!el)return;
+ let {act,v}=el.dataset,top=false;if(page===6&&['case','evKey','evRange','skipEv','scan','examine','evExport'].includes(act))return eventClick(act,v);
+ switch(act){
+ case 'page':page=+v;top=true;break;case 'member':ledgerView='member';page=3;top=true;break;
+ case 'share':{
+ const url=location.origin+location.pathname.replace(/index[.]html$/,'');
+ const fallback=()=>{openBox('分享看板',hint('复制下方地址即可转发。持有链接的人可以查看包含门店实账的完整看板。')+'<input id="shareurl" readonly style="width:100%" aria-label="分享地址" value="'+esc(url)+'">');$('#shareurl').select()};
+ if(!(navigator.clipboard||{}).writeText){fallback();return}
+ navigator.clipboard.writeText(url).then(()=>msg('已复制完整看板链接，含门店实账，请谨慎转发。')).catch(fallback);return
+ }
+ case 'help':return help();case 'close':return modal.close();
+ case 'dates':return datesDialog(v==='pair');
+ case 'applyDates':{
+ let t=['d1','d2','d3','d4'].slice(0,v==='pair'?4:2).map(id=>$('#'+id).value);
+ if(t.some(z=>!z||z<first||z>last)||t[0]>t[1]||t[2]>t[3])return errorText('请在已有数据范围内选择有效时段。');
+ [start,end]=t;prior=v==='pair'?t.slice(2):null;modal.close();break}
+ case 'period':modal.close();preset(v);page=2;break;
+ case 'preset':modal.close();preset(v);break;
+ case 'reset':reset();ref(1);pairOnly=false;homeKey='a';break;
+ case 'omit':return omitDialog();
+ case 'setOmit':for(let c of document.querySelectorAll('input[name=omit]')){if(c.checked)omitted.add(c.value);else omitted.delete(c.value)}modal.close();break;
+ case 'odd':v='2026-12-25,2026-12-27';
+ case 'omitPeak':v.split(',').filter(Boolean).forEach(d=>omitted.add(d));modal.close();break;
+ case 'clear':omitted.clear();modal.close();break;
+ case 'detail':return detail(+v);
+ case 'compare':ref(+v);modal.close();page=0;top=true;break;
+ case 'home':homeKey=v;break;
+ case 'go':page=1;pick(v);mode='value';gran='day';pairOnly=false;ref(peer);top=true;break;
+ case 'theme':groupName=v;metric=themes[v][1].split(' ')[0];sortBy='';mode='value';pairOnly=false;break;
+ case 'metric':metric=v;sortBy='';break;
+ case 'sort':asc=sortBy===v?!asc:false;sortBy=v;break;
+ case 'gran':gran=v;break;
+ case 'common':pairOnly=!pairOnly;break;
+ case 'avg':viewAvg=v==='avg';break;
+ case 'line':if(+v===0)return msg('泡泡始终保留，方便做参照。');if(+v===7&&mode==='rank')return msg('名次模式不计算同行中位数。');if(seriesSet.has(+v))seriesSet.delete(+v);else seriesSet.add(+v);break;
+ case 'allLines':seriesSet=new Set(mode==='rank'?[0,1,2,3,4,5,6]:[0,1,2,3,4,5,6,7]);break;
+ case 'fewLines':ref(peer);break;
+ case 'plan':activePlan=v;break;
+ case 'history':preset('early');page=0;ref(4);top=true;break;
+ case 'jump':preset('focus');top=true;if(v==='matchFridays'){start='2026-12-25';end='2026-12-27';prior=['2026-12-18','2026-12-20'];page=2;cmp='l';ref(1)}else if(v==='weekly'){start='2026-12-23';prior=['2026-12-16','2026-12-22'];page=2;cmp='v';ref(1)}else{page=1;ref(5);seriesSet.add(6);pick('a');mode='value';gran='day';pairOnly=false;omitted=new Set(['2026-12-25','2026-12-27'])}break;
+ case 'ledger':ledgerView=v;break;
+ case 'ledgerExport':return csvSave([actualHeaders,...ledgerRows(days)],'泡泡实账_'+start+'_'+end);
+ case 'matched':week='all';start=verifiedDates[0];end=verifiedDates[verifiedDates.length-1];omitted.clear();prior=null;break;
+ case 'dropFlag':if(!readSim())return;skipFlag=!skipFlag;break;
+ case 'applySim':if(!readSim())return;msg('已重算同行营业额');break;
+ case 'simReset':assumptions=defaults();skipFlag=false;break;
+ case 'runFunnel':{
+ let inputs=funnel.map((_,i)=>$('#step'+i));if(inputs.some(e=>!e.value||!e.checkValidity())||+inputs[4].value>+inputs[3].value)return msg('请检查家庭数、办卡率和抵扣金额。');
+ funnel=inputs.map(e=>+e.value);break}
+ case 'export':return downloadMatrix();
+ case 'raw':return csvSave(rawData(+v),shops[+v]+'_逐日数据');
+ case 'chartRows':{let [h,...rows]=chartRows(queue[0]);return openBox('折线图数值',btn('exportChart','导出折线数据')+table(h,rows))}
+ case 'exportChart':return csvSave(chartRows(queue[0]),nameMap[metric]+'_趋势');
+ case 'exportPeriods':{
+ let a=periodData();return csvSave([['前期','本期','星期','排除日期',...a.headers],...a.rows.map(r=>[a.a+' 至 '+a.b,start+' 至 '+end,weekText[week],[...omitted].join(' '),...r.map(c=>String(c).replace(/<[^>]*>/g,''))])],'两期对比')}
+ case 'exportSim':if(!exportModels())return;break;
+ default:return
+ }
+ render(top)
+});
+document.addEventListener('change',e=>{
+ let t=e.target,v=t.value;
+ switch(t.id){
+ case 'scanW':trackWindow=+v;break;case 'scanS':scanShop=v;break;case 'scanT':scanType=v;break;
+ case 'peer':ref(+v);break;case 'week':week=v;break;
+ case 'mode':mode=v;if(v==='rank')seriesSet.delete(7);break;
+ case 'cmp':cmp=v;break;default:return
+ }render()
+});
+let waitResize;
+window.addEventListener('resize',()=>{clearTimeout(waitResize);waitResize=setTimeout(()=>queue.forEach(plot),90)});
+window.addEventListener('scroll',()=>$('#tooltip').hidden=true,{passive:true});
+render();
+
+</script></body></html>
