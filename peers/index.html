@@ -112,6 +112,36 @@
 @media(max-width:384px){.inc-menu .seg button{font-size:11px}.inc-row,.inc-channel .inc-row{font-size:11px;padding-left:1px;padding-right:1px}.inc-top h2{font-size:17px}}
 @media(max-width:345px){.inc-menu .seg{display:flex;flex-wrap:wrap}.inc-menu .seg button{flex:auto}.inc-row,.inc-channel .inc-row{font-size:10px}}
 
+.ol-cols{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}.ol-cols .box{margin:0}
+.ol-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+.ol-card{padding:14px 18px;border-radius:12px;color:#5137b5;background:#f2efff;font-size:14px;font-weight:570;line-height:1.5}
+.ol-card strong{display:block;font-size:clamp(22px,2.1vw,31px);font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.55px;line-height:1.4;margin:3px 0}
+.ol-b{color:#006c60;background:#eaf8f4}.ol-g{background:#f1f4fa;color:#1b2b46}.ol-card small{font-size:12px;font-weight:450;display:block;color:#4c5a73}
+.ol-grid .inc-row{min-height:38px;padding:8px 12px}
+.ol-cols .ol-grid .inc-row{padding:8px;font-size:13px}
+.ol-key{display:flex;align-items:center;gap:6px;color:#516079;font-size:13px;margin:12px 0}.ol-key small{margin-left:auto;font-size:12px}
+.ol-shop{display:grid;grid-template-columns:75px minmax(0,1fr) 107px;align-items:center;text-align:left;gap:9px;width:100%;background:white;padding:13px 9px;border-bottom:1px solid #f0f1f6;color:#243049;border-radius:7px}
+.ol-shop i{height:12px;display:flex;background:#ecf0f6;border-radius:4px;overflow:hidden}.ol-shop em{height:100%;background:#6350cd}.ol-shop em+em{background:#05937f}.ol-shop b{text-align:right;font-variant-numeric:tabular-nums}
+.ol-self{background:#f6f4ff;color:#5239b4;font-weight:650}.ol-peer{background:#effaf7;color:#036c5d;font-weight:650}.ol-shop:hover{background:#f0f4f8}
+.ol-formula{font-size:13px;line-height:1.7;margin:12px 0 0;color:#445171}.ol-formula summary{cursor:pointer;font-weight:600;color:#5337b6}.ol-tools .seg{flex-shrink:0}
+.ol-daily .scroller{max-height:520px}.ol-daily th{position:sticky;top:0;z-index:2}.ol-daily th:first-child{z-index:4}
+.ol-main .inc-heading,.ol-mini .inc-heading{min-height:28px}
+.ol-chart .plot{height:260px}
+.inc-menu .seg button{padding:9px 13px}
+@media(max-width:1000px){.ol-cols{grid-template-columns:1fr}.ol-card{padding:12px}.ol-card strong{font-size:22px}}
+@media(max-width:740px){
+.ol-cols{gap:12px;margin:12px 0}.ol-cards{grid-template-columns:1fr 1fr;gap:8px}
+.ol-card{padding:10px 11px;font-size:12px;border-radius:9px}.ol-card strong{font-size:21px;letter-spacing:-.3px}.ol-card small{font-size:11px}
+.ol-g{grid-column:1/-1;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;padding:8px 10px}.ol-g strong{font-size:16px;margin:0}.ol-g small{margin-left:auto}
+.ol-grid .inc-row,.ol-cols .ol-grid .inc-row{font-size:12px;min-height:34px;gap:3px;padding:8px 2px;grid-template-columns:.98fr 1fr 1fr 1.04fr}
+.ol-shop{grid-template-columns:60px minmax(0,1fr) 86px;gap:7px;font-size:13px;padding:12px 7px}
+.ol-tools .seg button{font-size:12px;padding:7px 9px}.ol-tools h2{font-size:14px}.ol-chart .plot{height:220px}.ol-formula{font-size:12px}
+.inc-menu .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px}
+.inc-menu .seg button{padding:6px 1px;font-size:12px}
+}
+@media(max-width:390px){.ol-grid .inc-row,.ol-cols .ol-grid .inc-row{font-size:11px}.ol-card strong{font-size:19px}.ol-g strong{font-size:16px}.ol-card small{white-space:normal}}
+@media(max-width:350px){.ol-grid .inc-row,.ol-cols .ol-grid .inc-row{font-size:10px;letter-spacing:-.25px}.ol-card strong{font-size:17px}.ol-card{padding:8px}.ol-tools{flex-wrap:wrap}}
+
 </style></head><body>
 <header><div class="wrap top"><button data-act="page" data-v="0" class="logo"><svg viewBox="0 0 44 44" width="40" height="40"><circle cx="17.7" cy="25" r="16.4" fill="#6241db"/><circle cx="33.5" cy="10" r="8.2" fill="#a893fa" stroke="white" stroke-width="2"/><circle cx="37" cy="27.3" r="4.6" fill="#1db7ac" stroke="white" stroke-width="1.5"/><path d="M10 22q1-5 7-6" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>超级泡泡</button><nav id="nav"></nav><div id="tools" class="row"></div></div></header>
 <main class="wrap"><div id="filters"></div><div id="body"><section class="box"><h1>超级泡泡 · 同行经营看板</h1><p>2026 年 11 月 30 日至 12 月 30 日</p><p>共八家门店。城市风尚仅展示线上预售。</p><p>图表加载中。若未能显示，请点击微信右上角菜单，选择在浏览器中打开。</p></section></div>
@@ -337,7 +367,7 @@ function spark(ds,i,k){
 }
 
 
-const pages=['经营总览','趋势排行','两期对比','核销营收','同行打法','数据核对','活动追踪','周中周末','新店观察'];
+const pages=['经营总览','趋势排行','两期对比','线上核销','同行打法','数据核对','活动追踪','周中周末','新店观察'];
 const btn=(act,title,v='',cls='soft')=>`<button class="${cls}" data-act="${act}" data-v="${esc(v)}">${title}</button>`;
 const link=(act,title,v='')=>btn(act,title,v,'link');
 const sel=(id,dict,val,title='筛选')=>`<select id="${id}" aria-label="${title}">${options(dict,val)}</select>`;
@@ -374,7 +404,7 @@ function render(top=false){
 }
 function kpi(k,i,ds,a,b){
  let report=finite(a[k])&&finite(b[k]),v=report?a[k]:(i===CITY&&ds.length?a[k]:stats(0,days)[k]);
- return `<button class="kpi" data-act="go" data-v="${k}"><div class="row">${icon(k==='rc'?'t':k,18)}${k==='rc'?'核销折算额':k==='a'?'双渠道成交额':nameMap[k]}<span>元</span></div><div class="between"><b>${fmt(v,k)}</b>${spark(report||i===CITY&&ds.length?ds:days,0,k)}</div><div class="row tiny">${report?shops[i]+' '+fmt(b[k],k)+'　'+diffText(v,b[k],k):(i===CITY&&ds.length?'泡泡同日 · 新店未核销':'泡泡所选时段 · 对照缺数据')}</div></button>`;
+ return `<button class="kpi" data-act="${k==='rc'?'incOpen':'go'}" data-v="${k}"><div class="row">${icon(k==='rc'?'t':k,18)}${k==='rc'?'线上核销估计':k==='a'?'双渠道成交额':nameMap[k]}<span>元</span></div><div class="between"><b>${fmt(v,k)}</b>${spark(report||i===CITY&&ds.length?ds:days,0,k)}</div><div class="row tiny">${report?shops[i]+' '+fmt(b[k],k)+'　'+diffText(v,b[k],k):(i===CITY&&ds.length?'泡泡同日 · 新店未核销':'泡泡所选时段 · 对照缺数据')}</div></button>`;
 }
 function standings(list,k){
  const vals=list.filter(a=>mature(a,k)).sort((a,b)=>b[k]-a[k]),missing=list.filter(a=>a.i!==CITY&&!ok(a,k));
@@ -396,8 +426,8 @@ function home(){
  let chart=head('逐日成交走势',seg('home',{a:'整体',l:'直播',v:'视频',cum:'累计差额'},homeKey))+lines+`<div class="between footnote">${hint(homeKey==='cum'?'从所选首日累计泡泡减对手的同日成交差额，缺任一店的日期跳过。':'灰底为周末。浅紫底为泡泡已确认的大场。缺记录处断开。')}${link('go','更多折线 →',homeKey==='cum'?'a':homeKey)}</div>`;
  let sub=launch(title,brief,`<div class="row">${action}${btn('weekOpen','周中 vs 周末','','primary')}${btn('cityOpen','新店观察 →','','soft')}</div>`);
  let focus=full?diagnose(a,b,ds):box(head('可用的单项记录')+table(['门店','直播额天数','视频额天数','直播销量天数','视频销量天数'],[0,i].map(j=>[shops[j],...['l','v','q','u'].map(k=>counts(k,j,days)+' / '+days.length)]))+hint('缺一项不能合计。'+link('page','核对各家数据',5)));
- return sub+(i===CITY?cityNote():'')+'<div class="kpis">'+cards+'</div>'+incMini(days)+quickView()+'<div class="columns big">'+box(chart)+box(standings(g,'a'))+'</div>'+focus+
- hint('此页核销折算额只表示成交额乘手填率的结果。泡泡实际核销请看“核销营收”。全店收入还受线下、办卡、跨期到店等影响。'+link('incOpen','查看实账与估算'));
+ return sub+(i===CITY?cityNote():'')+'<div class="kpis">'+cards+'</div>'+olMini(days)+quickView()+'<div class="columns big">'+box(chart)+box(standings(g,'a'))+'</div>'+focus+
+ hint('线上核销金额按同日同渠道件均价估算，实际到账还受退券及费用影响。'+link('incOpen','查看线上核销明细'))
 }
 function diagnose(a,b,ds){
  let nm=shops[peer],n=ds.length;
@@ -408,7 +438,7 @@ function diagnose(a,b,ds){
  const e=effWins(ds,peer),peakDays=peak(ds,0),tail=ds.slice(-7),v=stats(0,tail),u=stats(peer,tail),t=stats(0,peakDays),rem=ds.filter(d=>!peakDays.includes(d)),x=stats(0,rem),y=stats(peer,rem);
  const win=ds.filter(d=>row(d,0).l+row(d,0).v>row(d,peer).l+row(d,peer).v).length;
  const sentence=(h,body,linkTxt,act,val)=>`<div class="fact"><h3>${h}</h3><p>${body}</p>${link(act,linkTxt+' →',val)}</div>`;
- let facts=incFacts(tail)+
+ let facts=olFacts(tail)+
  (e.n?sentence('直播千次浏览产出胜出 '+e.wins+' / '+e.n+' 天','在双方浏览都大于零的日期中，泡泡有 '+e.xwins+' 天直播浏览更多。扩大触达后，需要重新验证新增流量能否带来成交。','对比浏览效率','go','lx'):sentence('直播浏览暂不可比','需要同一天的成交额和大于零的浏览量。','查看数据覆盖','page',5))+
  (n>=6?sentence('泡泡最高两天占 '+pct(div(t.a,a.a)),peakDays.map(md).join('、')+' 两天合计 '+cash(t.a)+'。两家都排除这两天后，剩余 '+rem.length+' 天泡泡与 '+nm+' 差额为 '+signed(x.a-y.a)+' 元。','同时排除这两天','omitPeak',peakDays.join(',')):sentence('共 '+n+' 个可比日','样本较少，建议扩大到相同星期构成的两个周期。','切换到两期对比','page',2));
  const decomposition=[['直播','l','q','lp'],['视频','v','u','vp']].map(([label,k,q,p])=>{
@@ -647,7 +677,7 @@ function calibration(ds){
 }
 const coeff=calibration(verifiedDates);
 const defaults=()=>shops.map((_,i)=>[1,3,5,6].includes(i)?[80,coeff.cover*100,coeff.net*100,coeff.l,coeff.v]:[null,coeff.cover*100,coeff.net*100,coeff.l,coeff.v]);
-let assumptions=defaults(),funnel=[100,30,35,299,109],skipFlag=false,ledgerView='income';
+let assumptions=defaults(),funnel=[100,30,35,299,109],skipFlag=false,ledgerView='online';
 function moneyRow(i,ds,drop=skipFlag){
  const s=stats(i,ds),[share,cover,net,ml,mv]=assumptions[i];
  const flagged=i===5&&ds.includes('2026-12-27')&&div(row('2026-12-27',5).v,row('2026-12-27',5).u)>400;
@@ -798,23 +828,108 @@ function incNote(a,b,ds){
  return hint(t+m)
 }
 function incTitle(v){return finite(v)?num(v):'—'}
-function incMini(ds){
- if(!ds.length)return '';
- const a=incomeCalc(0,ds),b=incomeCalc(peer,ds);
- const unit=(name,val,note,cl)=>'<div class="inc-mini-item '+cl+'"><span>'+name+'</span><b>'+incTitle(val)+'</b><small>'+note+'</small></div>';
- return box(head('到店后，两家能收多少',link('incOpen','核销与营收 →'))+
- '<div class="inc-mini">'+unit('泡泡 · 抖音核销实付',a.gross,incTag(a),'ia')+unit(shops[peer]+' · 抖音核销估计',b.gross,finite(b.gross)?'含跨日及其他渠道':peer===CITY?'仅预售':'暂不试算','ib')+unit('泡泡 · 全店业绩'+(a.extra.length?'参考':''),a.mid,incTag(a),'ia')+unit(shops[peer]+' · 全店试算',b.mid,finite(b.mid)?'抖音净额占比 '+incRatio(peer):'暂无估值','ib')+'</div>'+
- '<div class="inc-context">'+range(ds)+' · 同期 '+ds.length+' 天 · 单位元　'+(finite(b.mid)?'同行按净额占比 90% 至 70% 试算为 '+num(b.c90)+' 至 '+num(b.c70)+' 元。':'')+(b.flagged?'四分之一 12/27 视频异常，试算'+(skipFlag?'已暂扣。':'含原值。'):'')+'</div>'+incNote(a,b,ds),'inc-home')
+// Only use the supplied live/video fields for this view.
+let onlineMode='all', onlineTrend='raw';
+const onlineNames={all:'合计',l:'直播',v:'短视频'};
+const onlineSort=[0,1,3,5,6,2,4,CITY];
+const olMoney=x=>finite(x)?num(x,2):'—';
+const olYuan=x=>finite(x)?num(x,2)+' 元':'—';
+function onlineData(i,ds){
+ const l=incomeChannel(i,ds,'l'),v=incomeChannel(i,ds,'v'),amt=incPart(l.amt,v.amt),qty=incPart(l.qty,v.qty),used=incPart(l.used,v.used),raw=incPart(l.raw,v.raw);
+ const all={amt,qty,price:div(amt,qty),used,raw,unitRate:div(used,qty),rate:div(raw,amt),redeemPrice:div(raw,used)};
+ return {i,l,v,all}
 }
-function incFacts(ds){
- let a=incomeCalc(0,ds),b=incomeCalc(peer,ds),nm=shops[peer];
- const lead=(x,y)=>!incOk(x,y)?'暂不可比':Math.abs(x-y)<.005?'两店持平':'泡泡'+(x>y?'多 ':'少 ')+num(Math.abs(x-y))+' 元';
- let first='<div class="fact inc-fact"><h3>视频成交差额 '+signed(a.v.amt-b.v.amt)+' 元</h3><p>'+range(ds)+' 的 '+ds.length+' 个可比日，泡泡 '+incUnit(a.v.amt)+'，'+nm+' '+incUnit(b.v.amt)+'。泡泡有 '+ds.filter(d=>row(d,0).v<row(d,peer).v).length+' 天落后。</p>'+
- (incOk(a.v.raw,b.v.raw)?'<div class="inc-callout">视频按核销率折算后，'+lead(a.v.raw,b.v.raw)+'</div><p>泡泡 '+incUnit(a.v.raw,2)+'，'+nm+' '+incUnit(b.v.raw,2)+'。</p>':hint(incMissing(b,ds)||'本期缺少可比核销率。'))+link('go','查看视频走势 →','v')+'</div>';
- let second='<div class="fact inc-fact"><h3>同期核销和门店收入</h3><p>'+range(ds)+'，直播折算'+lead(a.l.raw,b.l.raw)+'，两渠道合计'+lead(a.raw,b.raw)+'。</p>'+
- (incOk(a.mid,b.mid)?'<div class="inc-callout">全店参考 · 泡泡 '+num(a.mid)+' 元<br>'+nm+' 试算 '+incUnit(b.mid)+'（净额占 '+incRatio(peer)+'）</div><p>泡泡 '+incTag(a)+'。全店含其他渠道和线下，不能归因给视频。'+(b.flagged?'四分之一有待核实记录。':'')+'</p>':hint(incMissing(b,ds)||'同期实账不足，暂不比较全店业绩。'))+link('incTail','查看这 '+ds.length+' 天的核销与营收 →')+'</div>';
- return first+second
+function olReason(i){
+ return i===CITY?'城市风尚仅预售，尚未核销。':shops[i]+' 在所选日期缺少部分成交额或核销率，合计留空。'
 }
+function olLead(a,b){
+ return !incOk(a,b)?'暂无可比数据':Math.abs(a-b)<.005?'泡泡与对方持平':'泡泡'+(a>b?'多 ':'少 ')+olYuan(Math.abs(a-b))
+}
+function olFacts(ds){
+ const a=onlineData(0,ds),b=onlineData(peer,ds),nm=shops[peer];
+ return '<div class="fact inc-fact"><h3>视频成交差额 '+signed(a.v.amt-b.v.amt)+' 元</h3><p>'+range(ds)+' 的 '+ds.length+' 个可比日，泡泡 '+incUnit(a.v.amt)+'，'+nm+' '+incUnit(b.v.amt)+'。泡泡有 '+ds.filter(d=>row(d,0).v<row(d,peer).v).length+' 天落后。</p>'+
+ (incOk(a.v.raw,b.v.raw)?'<div class="inc-callout">视频核销估算，'+olLead(a.v.raw,b.v.raw)+'</div><p>泡泡 '+olYuan(a.v.raw)+'，'+nm+' '+olYuan(b.v.raw)+'。</p>':hint(olReason(peer)))+link('incTail','看视频核销明细 →','v')+'</div>'+
+ '<div class="fact inc-fact"><h3>同期线上核销合计</h3><p>'+range(ds)+'，直播核销估算，'+olLead(a.l.raw,b.l.raw)+'。</p>'+
+ (incOk(a.all.raw,b.all.raw)?'<div class="inc-callout">加上短视频，'+olLead(a.all.raw,b.all.raw)+'</div><p>泡泡 '+olYuan(a.all.raw)+'，'+nm+' '+olYuan(b.all.raw)+'。只计算两项线上核销，未扣平台费用。</p>':hint(olReason(peer)))+link('incTail','看这 '+ds.length+' 天的线上核销 →','all')+'</div>'
+}
+function olSummary(a,b,k){
+ const x=a[k],y=b[k],g=incDiff(x.raw,y.raw),n=shops[b.i];
+ const card=(label,z,tone,who)=>'<div class="ol-card '+tone+'"><div>'+label+'</div><strong>'+olMoney(z.raw)+'</strong><small>'+(who===CITY?'未开始核销':finite(z.raw)?(finite(z.used)?'约 '+num(z.used,1)+' 份':'缺销量')+'　'+(finite(z.rate)?'金额占比 '+pct(z.rate,2):''):'数据不全')+'</small></div>';
+ return '<div class="ol-cards">'+card('超级泡泡',x,'ol-a',0)+card(n,y,'ol-b',b.i)+'<div class="ol-card ol-g"><div>泡泡 − '+n+'</div><strong>'+signed(g,2)+'</strong><small>'+(finite(g)?'线上成交差额 '+signed(x.amt-y.amt)+' 元':b.i===CITY?'新店仅预售':'数据不全，差额留空')+'</small></div></div>'
+}
+function olBreak(a,b){
+ return '<div class="inc-grid ol-grid">'+incHead(b.i)+incRow('直播核销',a.l.raw,b.l.raw,'money')+incRow('视频核销',a.v.raw,b.v.raw,'money')+incRow('核销合计',a.all.raw,b.all.raw,'money',true)+'</div>'
+}
+function olFlag(ds){
+ const d='2026-12-27';
+ if(!ds.includes(d))return '';
+ const z=onlineData(5,[d]).v;
+ return warn('四分之一 12/27 视频成交 99,000 元、仅 42 份。按手填率 '+pct(z.rate)+' 折算 '+num(z.raw)+' 元，数据待核。'+link('omitPeak','对所有门店排除这一天',d))
+}
+function olMini(ds){
+ const a=onlineData(0,ds),b=onlineData(peer,ds);
+ return box(head('线上核销估算 · 元',link('incOpen','查看各店线上业绩 →'))+olSummary(a,b,'all')+olBreak(a,b)+hint('按每天直播、短视频的成交额和手填核销率计算。金额占比为估计核销额 ÷ 对应成交额。未扣平台费用，不含其他渠道和线下收款。')+(peer===5?olFlag(ds):''),'ol-mini')
+}
+function olLeague(ds,k){
+ const rows=onlineSort.map(i=>onlineData(i,ds));
+ const rank=rows.filter(m=>finite(m[k].raw)).sort((a,b)=>b[k].raw-a[k].raw),mx=rank.length?rank[0][k].raw:0;
+ let part=rank.map(m=>{
+   const z=m[k],val=z.raw,bar=h=>mx>0?100*h/mx:0;
+   return '<button data-act="olPeer" data-v="'+m.i+'" class="ol-shop '+(m.i===0?'ol-self':m.i===peer?'ol-peer':'')+'"><span>'+shops[m.i]+'</span><i><em style="width:'+bar(k==='v'?0:m.l.raw)+'%"></em><em style="width:'+bar(k==='l'?0:m.v.raw)+'%"></em></i><b>'+olMoney(val)+'</b></button>'
+ }).join('');
+ const blank=rows.filter(m=>!finite(m[k].raw)&&m.i!==CITY).map(m=>shops[m.i]);
+ return box(head('各店线上核销估算 · 元',link('olExport','导出全部'))+
+ '<div class="ol-key">'+(k!=='v'?dot('#6350cd')+'直播':'')+(k!=='l'?dot('#05937f')+'短视频':'')+'<small>按估计金额排列</small></div>'+
+ (part||hint('筛选期间没有记录完整的门店。'))+
+ hint((blank.length?blank.join('、')+' 缺数据。':'')+'城市风尚尚未核销。点击同行名称切换对比。')+
+ (k!=='l'?olFlag(ds):''),'ol-league')
+}
+function olPair(a,b,k){
+ const x=a[k],y=b[k],i=b.i;
+ return box(head('销量、件均价与核销','<span class="muted">'+onlineNames[k]+'</span>')+
+ '<div class="inc-grid ol-grid">'+incHead(i)+incRow('售出份数',x.qty,y.qty)+incRow('件均价',x.price,y.price,'money')+incRow('成交金额',x.amt,y.amt,'money')+incRow('核销率¹',x.unitRate,y.unitRate,'pct')+incRow('估计核销份数',x.used,y.used,'qty')+incRow('核销件均价²',x.redeemPrice,y.redeemPrice,'money')+incRow('核销额估计',x.raw,y.raw,'money',true)+'</div>'+
+ hint('¹ 按销量加权，差额单位 pp 为百分点。² 估计核销金额除以估计核销份数。金额单位为元，份数保留一位小数，计算使用未取整值。')+
+ (!finite(y.raw)?hint(olReason(i)):!finite(y.qty)?hint('缺销量时件均价和份数留空，仍可用成交额乘核销率。'):'') ,'ol-pair')
+}
+function olChart(ds,k){
+ const selKey=onlineTrend==='rate'?'rate':onlineTrend==='amt'?'amt':onlineTrend==='used'?'used':'raw';
+ const ks={rate:'t',amt:'a',used:'n',raw:'rc'};
+ const parts=ds.map(d=>({days:[d],label:md(d),desc:md(d)+' '+wd[dow(d)]}));
+ const paths=[0,peer].map(i=>({i,title:shops[i],color:colors[i],values:ds.map(d=>onlineData(i,[d])[k][selKey])}));
+ const chart=addChart(parts,ks[selKey],[],'day','value',false,'onlinePlot',paths);
+ return box(head('逐日趋势 · '+onlineNames[k],sel('olTrend',{raw:'核销金额估计',used:'核销份数估计',rate:'核销金额占比',amt:'线上成交金额'},onlineTrend,'线上指标'))+chart+hint('按表中日期分组，缺数据处断开。手填率可能随退券、后续到店而变化，曲线不能还原实际到账日。'),'ol-chart')
+}
+function olRows(ds){
+ const arr=onlineSort.map(i=>onlineData(i,ds));
+ const rows=arr.map(m=>own([shops[m.i],olMoney(m.all.raw),olMoney(m.l.raw),olMoney(m.v.raw),olMoney(m.all.amt),pct(m.all.rate,2),num(m.all.used,1),olMoney(m.all.redeemPrice),m.i===CITY?'尚未核销':!finite(m.all.raw)?'记录不全':!finite(m.all.used)?'销量缺失':'按表估算'],m.i===0||m.i===peer));
+ return box(head('各店线上核销明细 · 元',link('olExport','导出明细'))+table(['门店','核销估算合计','直播核销估计','视频核销估计','线上成交','金额占比','估计核销份数','核销件均价','说明'],rows)+hint('金额均以元计。直播和视频分别计算，一项缺失时只保留另一项，合计留空。'),'ol-all')
+}
+function olDaily(ds,k){
+ const rows=ds.map(d=>{const a=onlineData(0,[d])[k],b=onlineData(peer,[d])[k];return own([md(d)+' '+wd[dow(d)],olMoney(a.raw),olMoney(b.raw),incSigned(a.raw,b.raw,2),olMoney(a.amt),olMoney(b.amt),pct(a.rate,2),pct(b.rate,2),num(a.used,1),num(b.used,1)],weekend(d))});
+ return box(head('逐日明细 · '+onlineNames[k],link('olDays','导出两家明细'))+table(['日期','泡泡估算','对手估算','泡泡差额','泡泡成交','对手成交','泡泡金额占比','对手金额占比','泡泡估计份数','对手估计份数'],rows)+hint('对手为 '+shops[peer]+'。浅紫底为周末。各门店按未取整结果汇总，合计可能有分差。'),'ol-daily')
+}
+function olDownload(daily){
+ const hdr=['起日','止日','门店','渠道','成交额元','售出份数','件均价元','按销量加权核销率%','估计核销份数','估计核销金额元','核销金额占比%','核销件均价元','说明','入选日期'];
+ const groups=daily?days.map(d=>[d]):[days],out=[hdr],f=(x,n=2)=>finite(x)?x.toFixed(n):'',rate=x=>finite(x)?f(100*x,4):'';
+ for(let ds of groups)for(let i of daily?[0,peer]:onlineSort){
+  const a=onlineData(i,ds);
+  for(let k of ['all','l','v']){
+   const p=a[k],note=i===CITY?'未核销':!finite(p.raw)?'核销所需数据不全':!finite(p.qty)?'缺销量，金额按成交额和手填率估算':'手填率折算，未扣费用';
+   out.push([ds[0],ds[ds.length-1],shops[i],onlineNames[k],f(p.amt),f(p.qty,0),f(p.price),rate(p.unitRate),f(p.used,4),f(p.raw,4),rate(p.rate),f(p.redeemPrice),note+(i===5&&k!=='l'&&ds.includes('2026-12-27')?'，12月27日视频异常待核':''),ds.join(' ')])
+  }
+ }
+ csvSave(out,(daily?'线上核销逐日_':'线上核销各店_')+start+'_'+end)
+}
+function olMain(){
+ const ds=days,k=onlineMode,a=onlineData(0,ds),b=onlineData(peer,ds);
+ const filters=seg('olChange',{all:'合计',l:'直播',v:'短视频'},k);
+ const scope=launch('线上核销业绩估算','按每天、每个渠道的核销率和件均价计算。仅含直播与短视频，未扣平台费用。','<div class="row">'+btn('olExport','导出各店估算','','primary')+btn('olDays','导出逐日明细')+'</div>');
+ const formula='<details class="ol-formula"><summary>估算方法与数据范围</summary><p>先算当日件均价＝渠道成交额 ÷ 售出份数。估计核销份数＝销量 × 手填核销率。两者相乘得到当日该渠道的估计核销金额，再按所选日期求和。等价于逐日成交额乘核销率后求和。</p><p>默认同一天、同一渠道核销的票与售出票均价接近。手填率的统计时点未核实，票型、跨日核销和退款都会影响结果。金额占比＝估计核销金额 ÷ 线上成交额。本页不加其他渠道、线下办卡或跨日修正，也不按泡泡实账放大。</p></details>';
+ return scope+incMenu()+
+ box('<div class="between ol-tools"><h2>'+range(ds)+' · '+ds.length+' 天 · 元</h2>'+filters+'</div>'+olSummary(a,b,k)+(k==='all'?olBreak(a,b):'')+formula,'ol-main')+
+ '<div class="ol-cols">'+olLeague(ds,k)+olPair(a,b,k)+'</div>'+olChart(ds,k)+olRows(ds)+olDaily(ds,k)
+}
+
 function incRow(name,x,y,kind='',highlight=false){
  const f=z=>!finite(z)?'—':kind==='pct'?pct(z,2):num(z,kind==='money'?2:kind==='qty'?1:0);
  const gap=!incOk(x,y)?'—':kind==='pct'?tint(x-y,signed((x-y)*100,2)+' pp'):incSigned(x,y,kind==='money'?2:kind==='qty'?1:0);
@@ -913,15 +1028,16 @@ function incExport(){
 function incMain(){
  const ds=days,a=incomeCalc(0,ds),b=incomeCalc(peer,ds);
  const choose=incBlank(ds).length&&incKnown(ds).length?btn('incTrim','只看有实账的 '+a.known.length+' 天','','primary'):'';
- const intro=launch('核销与门店营收','按同一日期对比两家店。全店业绩沿用经营看板收款口径，含办卡，未扣房租、人力等成本。','<div class="row">'+choose+btn('matched','核实的 28 天')+btn('incExport','导出比较')+'</div>');
+ const intro=launch('全店营收试算 · 补充参考','按同一日期对比两家店。全店业绩沿用经营看板收款口径，含办卡，未扣房租、人力等成本。','<div class="row">'+choose+btn('matched','核实的 28 天')+btn('incExport','导出比较')+'</div>');
  return intro+incMenu()+'<div class="inc-layout">'+incCompare(a,b,ds)+'<div class="inc-aside">'+incScenarios(a,b,ds)+incStore(a,ds)+'</div></div>'+
  '<div class="inc-layout inc-second">'+incChannelCard(a,b)+incChart(ds)+'</div>'+incLeague(ds)
 }
 function incMenu(){
- return '<div class="inc-menu">'+seg('ledger',{income:'核销与营收',model:'试算参数',actual:'逐日对账',evidence:'校准依据',member:'办卡增量'},ledgerView)+'</div>'
+ return '<div class="inc-menu">'+seg('ledger',{online:'线上核销',actual:'泡泡实账',income:'全店试算',model:'试算参数',evidence:'校准依据',member:'办卡增量'},ledgerView)+'</div>'
 }
 
 function revenue(){
+ if(ledgerView==='online')return olMain();
  if(ledgerView==='income')return incMain();
  return storeIntro()+({model:makeModels,actual:ledgerDetail,evidence:evidence,member:memberModel}[ledgerView])()
 }
@@ -1102,7 +1218,7 @@ function openBox(title,s){
 }
 const errorText=t=>{if($('#error'))$('#error').textContent=t;else msg(t)};
 function help(){
- openBox('读懂这些数字',`<h3>从核销到全店收入</h3><p>泡泡以门店实账为准。12/28 至 30 日未交账，按此前四组周一至周三全店业绩取中间两组同日均值作参考，可切换至有实账的日期。办卡已包含在线下净额。同行先按各日、各渠道的手填率折算，再用泡泡核实的 28 天校准跨日到店等影响。抖音净入账除以假设占比得到同行全店试算。同行真实比例未知，试算仅作经营参考。</p><h3>如何比较</h3><p>经营总览的差额按双方均有直播和视频成交的日期计算。趋势和排名要求每个时间段对应指标的输入齐全，其他店缺记录不影响本店。同行中位数至少需要两家同行。开业扶持期的城市风尚单列观察，不计排名、中位数与核销试算。</p><h3>周中与周末</h3><p>周中为周一至周五，周末为周六和周日，按自然星期划分。日均只除以对应有效天数，录入的零成交保留。件均价、核销率等按分组分子与分母重算。跨期比较优先看每个有效日的表现。名次按数值从高到低排列，并非经营好坏的判断。</p><h3>直播和视频</h3><p>成交额不含门店页、搜索、其他平台和线下收入。直播和视频销量是售出份数，无法直接当作订单、到店家庭或入园人数。客单价为成交额除销量，即件均价。浏览量按渠道相加，不作人数去重。</p><h3>时长和效率</h3><p>5.30 按 5.3 小时。每小时成交额按有正时长的对应直播总成交除以这些时长之和。开播日均时长只看有正时长的样本。千次浏览成交额用金额除以浏览次数再乘一千。短视频成交可能来自旧稿。</p><h3>核销与营业额</h3><p>按日、按渠道分别将成交额乘手填核销率，再汇总。综合核销率为折算额除成交额。按销量加权的另一种统计使用销量替代金额作为权重。未确定核销观察窗口、订单归属和实际票价，以上只能辅助比较。按到店日统计的同期实收需从后台另取。</p><h3>来源</h3><p>同行数据来自抖音来客统计表 Sheet1。门店实账取经营看板、周报与核销明细，11/30 至 12/27，实账为 28 天汇总。两渠道明细为 AQ 至 EH，使用原表品牌列。11/30 为重点观察起点。同行打法页保留随附数据的固定复盘，当前页面为分享快照，筛选不会改动原始数据。</p>`)
+ openBox('读懂这些数字',`<h3>线上核销估算</h3><p>逐日逐渠道用销量乘手填核销率，得到估计核销份数，再乘当日件均价。合计不含平台费用调整、办卡、其他渠道及跨日校正。仅在全店试算中使用额外假设。</p><h3>全店试算的补充假设</h3><p>泡泡以门店实账为准。12/28 至 30 日未交账，按此前四组周一至周三全店业绩取中间两组同日均值作参考，可切换至有实账的日期。办卡已包含在线下净额。同行先按各日、各渠道的手填率折算，再用泡泡核实的 28 天校准跨日到店等影响。抖音净入账除以假设占比得到同行全店试算。同行真实比例未知，试算仅作经营参考。</p><h3>如何比较</h3><p>经营总览的差额按双方均有直播和视频成交的日期计算。趋势和排名要求每个时间段对应指标的输入齐全，其他店缺记录不影响本店。同行中位数至少需要两家同行。开业扶持期的城市风尚单列观察，不计排名、中位数与核销试算。</p><h3>周中与周末</h3><p>周中为周一至周五，周末为周六和周日，按自然星期划分。日均只除以对应有效天数，录入的零成交保留。件均价、核销率等按分组分子与分母重算。跨期比较优先看每个有效日的表现。名次按数值从高到低排列，并非经营好坏的判断。</p><h3>直播和视频</h3><p>成交额不含门店页、搜索、其他平台和线下收入。直播和视频销量是售出份数，无法直接当作订单、到店家庭或入园人数。客单价为成交额除销量，即件均价。浏览量按渠道相加，不作人数去重。</p><h3>时长和效率</h3><p>5.30 按 5.3 小时。每小时成交额按有正时长的对应直播总成交除以这些时长之和。开播日均时长只看有正时长的样本。千次浏览成交额用金额除以浏览次数再乘一千。短视频成交可能来自旧稿。</p><h3>核销与营业额</h3><p>按日、按渠道分别将成交额乘手填核销率，再汇总。综合核销率为折算额除成交额。按销量加权的另一种统计使用销量替代金额作为权重。未确定核销观察窗口、订单归属和实际票价，以上只能辅助比较。按到店日统计的同期实收需从后台另取。</p><h3>来源</h3><p>同行数据来自抖音来客统计表 Sheet1。门店实账取经营看板、周报与核销明细，11/30 至 12/27，实账为 28 天汇总。两渠道明细为 AQ 至 EH，使用原表品牌列。11/30 为重点观察起点。同行打法页保留随附数据的固定复盘，当前页面为分享快照，筛选不会改动原始数据。</p>`)
 }
 function datesDialog(pair=false){
  let [a,b]=priorDates();
@@ -1138,7 +1254,7 @@ document.addEventListener('click',e=>{
  let el=e.target.closest('[data-act]');if(!el)return;
  let {act,v}=el.dataset,top=false;if(page===6&&['case','evKey','evRange','skipEv','scan','examine','evExport'].includes(act))return eventClick(act,v);
  switch(act){
- case 'page':modal.close();page=+v;if(page===3)ledgerView='income';top=true;if(page===7)week='all';break;
+ case 'page':modal.close();page=+v;if(page===3){ledgerView='online';onlineMode='all';onlineTrend='raw'}top=true;if(page===7)week='all';break;
  case 'weekMeasure':wkKey=v;break;
  case 'weekBasis':wkBasis=v;break;
  case 'weekExport':return exportWeek();
@@ -1152,7 +1268,7 @@ document.addEventListener('click',e=>{
  const url='https://z58479874.github.io/super-bubble-dashboard/peers/'+incRoute();
  const fallback=()=>{openBox('分享看板',hint('复制下方地址即可转发。持有链接的人可以查看包含门店实账的完整看板。')+'<input id="shareurl" readonly style="width:100%" aria-label="分享地址" value="'+esc(url)+'">');$('#shareurl').select()};
  if(!(navigator.clipboard||{}).writeText){fallback();return}
- navigator.clipboard.writeText(url).then(()=>msg(page===3?'已复制选期和对手，其他校准系数按默认值。含实账，请谨慎转发。':'已复制页面，打开后使用默认日期。含门店实账，请谨慎转发。')).catch(fallback);return
+ navigator.clipboard.writeText(url).then(()=>msg(page===3&&ledgerView==='online'?'已复制所选日期、对手和渠道。链接可查看完整看板及实账。':page===3?'已复制选期和对手，其他校准系数按默认值。含实账，请谨慎转发。':'已复制页面，打开后使用默认日期。含门店实账，请谨慎转发。')).catch(fallback);return
  }
  case 'help':return help();case 'close':return modal.close();
  case 'dates':return datesDialog(v==='pair');
@@ -1162,7 +1278,7 @@ document.addEventListener('click',e=>{
  [start,end]=t;prior=v==='pair'?t.slice(2):null;modal.close();break}
  case 'period':modal.close();preset(v);page=2;break;
  case 'preset':modal.close();preset(v);break;
- case 'reset':reset();ref(1);incChannel='all';incMetric='rc';skipFlag=false;assumptions=defaults();if(page===3)ledgerView='income';pairOnly=false;homeKey='a';wkKey='a';cityKey='a';wkBasis='day';break;
+ case 'reset':reset();ref(1);incChannel='all';incMetric='rc';skipFlag=false;assumptions=defaults();if(page===3)ledgerView='online';onlineMode='all';onlineTrend='raw';pairOnly=false;homeKey='a';wkKey='a';cityKey='a';wkBasis='day';break;
  case 'omit':return omitDialog();
  case 'setOmit':for(let c of document.querySelectorAll('input[name=omit]')){if(c.checked)omitted.add(c.value);else omitted.delete(c.value)}modal.close();break;
  case 'odd':v='2026-12-25,2026-12-27';
@@ -1189,8 +1305,12 @@ document.addEventListener('click',e=>{
   let a=pairDates(days).slice(-7);
   if(!a.length)return;
   start=a[0];end=a[a.length-1];omitted=new Set(datesOf(start,end).filter(d=>!a.includes(d)));week='all';prior=null;
-  incChannel='v';incMetric='rv';page=3;ledgerView='income';top=true;break}
- case 'incOpen':page=3;ledgerView='income';incMetric='rc';incChannel='all';top=true;break;
+  onlineMode=v==='v'?'v':'all';onlineTrend='raw';page=3;ledgerView='online';top=true;break}
+ case 'incOpen':page=3;ledgerView='online';onlineMode='all';onlineTrend='raw';top=true;break;
+ case 'olChange':onlineMode=v;break;
+ case 'olPeer':if(+v!==0){ref(+v);top=true}else return msg('超级泡泡始终作为对比基准');break;
+ case 'olExport':return olDownload(false);
+ case 'olDays':return olDownload(true);
  case 'incShare':if(+v>0&&+v<=100)assumptions[peer][0]=+v;break;
  case 'incPeer':ref(+v);top=true;break;
  case 'incTrim':{
@@ -1223,7 +1343,7 @@ document.addEventListener('change',e=>{
  switch(t.id){
  case 'scanW':trackWindow=+v;break;case 'scanS':scanShop=v;break;case 'scanT':scanType=v;break;
  case 'peer':ref(+v);break;case 'week':if(v==='split'){page=7;week='all';return render(true)}week=v;break;
- case 'incMetric':incMetric=v;break;case 'weekMetric':wkKey=v;break; case 'cityField':cityKey=v;break;
+ case 'olTrend':onlineTrend=v;break;case 'incMetric':incMetric=v;break;case 'weekMetric':wkKey=v;break; case 'cityField':cityKey=v;break;
  case 'mode':mode=v;if(v==='rank'){seriesSet.delete(CITY);seriesSet.delete(MID)}else if(peer===CITY)seriesSet.add(CITY);break;
  case 'cmp':cmp=v;break;default:return
  }render()
@@ -1232,6 +1352,14 @@ let waitResize;
 const hashes=['overview','trends','compare','ledger','cases','quality','events','week','city'];
 function incRoute(){
  if(page!==3)return page?'#'+hashes[page]:'';
+ if(ledgerView==='online'){
+  const tag=onlineMode==='all'?'':'-'+onlineMode;
+  if(peer===1&&week==='all'&&!omitted.size){
+   if(start==='2026-12-24'&&end==='2026-12-30')return '#online7'+tag;
+   if(start==='2026-12-01'&&end==='2026-12-30')return '#online'+tag;
+  }
+  return '#online/'+[peer,start,end,week,onlineMode,[...omitted].filter(d=>d>=start&&d<=end).join('.')||'-'].join('/')
+ }
  if(ledgerView==='income'&&peer===1&&week==='all'&&!omitted.size&&!skipFlag&&assumptions[1][0]===80){
   if(start==='2026-12-24'&&end==='2026-12-30')return '#ledger7';
   if(start==='2026-11-30'&&end==='2026-12-27')return '#ledger28';
@@ -1244,6 +1372,17 @@ function incRoute(){
 }
 function incLoad(){
  const frag=location.hash.slice(1), normal=hashes.indexOf(frag);
+ if(/^online7?(-[lv])?$/.test(frag)){
+  reset();ref(1);page=3;ledgerView='online';onlineMode=frag.split('-')[1]||'all';onlineTrend='raw';
+  if(frag.startsWith('online7'))preset(7);return
+ }
+ if(frag.startsWith('online/')){
+  const [,i,s,e,w,k,except]=frag.split('/'),cal=datesOf(first,last);
+  if(Object.keys(peerList).includes(i)&&cal.includes(s)&&cal.includes(e)&&s<=e&&Object.keys(weekText).includes(w)&&['l','v','all'].includes(k)){
+   reset();ref(+i);page=3;ledgerView='online';start=s;end=e;week=w;onlineMode=k;onlineTrend='raw';
+   if(except)omitted=new Set(except.split('.').filter(d=>cal.includes(d)&&d>=s&&d<=e));return
+  }
+ }
  if(['ledger','ledger7','ledger28','ledger27'].includes(frag)){
   reset();ref(1);page=3;ledgerView='income';assumptions=defaults();skipFlag=false;
   if(frag==='ledger7')preset(7);
